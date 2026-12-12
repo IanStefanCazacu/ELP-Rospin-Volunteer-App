@@ -24,7 +24,8 @@
     "postinstall": "prisma generate",
     "admin:grant": "tsx scripts/provision-admin.ts",
     "setup": "scripts/setup.sh",
-    "demo": "scripts/setup.sh && next dev"
+    "demo": "scripts/setup.sh && next dev",
+    "test:e2e": "scripts/e2e.sh"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
