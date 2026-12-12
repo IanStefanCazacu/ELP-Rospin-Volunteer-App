@@ -1,0 +1,61 @@
+'use server';
+/**
+ * Browser-callable mutations (owner O). Every action is a public entry point: input is validated
+ * with zod here, authorization happens in the services behind the facade — never in the UI.
+ */
+import { z } from 'zod';
+import {
+  levelUpdateInput, onboardingInput, reverseAwardInput, ruleUpdateInput, safeReturnPath,
+  simulatedActivityInput, visibilityInput, PROVIDERS,
+  type ActionResult, type AwardResult, type LevelDTO, type LinkedInFieldsDTO, type OnboardingDTO,
+  type PointRuleDTO, type ProfileSettingsDTO, type ReversalResult,
+} from '../../contracts/index.ts';
+import * as api from '../api.ts';
+import { run } from './run.ts';
+
+function parse<S extends z.ZodType>(schema: S, input: unknown): z.infer<S> | null {
+  const r = schema.safeParse(input);
+  return r.success ? r.data : null;
+}
+const invalid = { ok: false, code: 'VALIDATION_FAILED' } as const;
+
+export async function completeOnboardingAction(input: unknown): Promise<ActionResult<OnboardingDTO>> {
+  const v = parse(onboardingInput, input); if (!v) return invalid;
+  return run('completeOnboarding', () => api.completeOwnOnboarding(v));
+}
+
+export async function setVisibilityAction(input: unknown): Promise<ActionResult<ProfileSettingsDTO>> {
+  const v = parse(visibilityInput, input); if (!v) return invalid;
+  return run('setVisibility', () => api.setOwnProfileVisibility(v.visible));
+}
+
+export async function prepareLinkedInAction(input: unknown): Promise<ActionResult<LinkedInFieldsDTO>> {
+  const v = parse(z.object({ credentialId: z.string().min(1).max(64) }).strict(), input); if (!v) return invalid;
+  return run('prepareLinkedIn', () => api.prepareLinkedInCredential(v.credentialId));
+}
+
+/** Returns the provider URL; the client navigates to it (full-page redirect). */
+export async function beginAccountLinkAction(input: unknown): Promise<ActionResult<{ url: string }>> {
+  const v = parse(z.object({ provider: z.enum(PROVIDERS), returnPath: safeReturnPath }).strict(), input); if (!v) return invalid;
+  return run('beginAccountLink', async () => ({ url: await api.beginAccountLink(v.provider, v.returnPath) }));
+}
+
+export async function simulateActivityAction(input: unknown): Promise<ActionResult<AwardResult>> {
+  const v = parse(simulatedActivityInput, input); if (!v) return invalid;
+  return run('simulateActivity', () => api.simulateActivity(v));
+}
+
+export async function reverseAwardAction(input: unknown): Promise<ActionResult<ReversalResult>> {
+  const v = parse(reverseAwardInput, input); if (!v) return invalid;
+  return run('reverseAward', () => api.reverseAward(v.originalId, v.reason));
+}
+
+export async function updatePointRuleAction(input: unknown): Promise<ActionResult<PointRuleDTO>> {
+  const v = parse(ruleUpdateInput, input); if (!v) return invalid;
+  return run('updatePointRule', () => api.updatePointRule(v));
+}
+
+export async function updateLevelsAction(input: unknown): Promise<ActionResult<LevelDTO[]>> {
+  const v = parse(levelUpdateInput, input); if (!v) return invalid;
+  return run('updateLevels', () => api.updateLevels(v));
+}

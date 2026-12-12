@@ -27,6 +27,7 @@
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "next": "16.5.1",
+    "next-intl": "4.17.2",
     "openid-client": "6.9.1",
     "pg": "8.23.1",
     "react": "19.3.1",
@@ -35,9 +36,11 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@types/node": "22.20.8",
     "@types/pg": "8.23.1",
     "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "prisma": "7.10.1",
     "tsx": "4.23.15",
     "typescript": "5.9.3",
