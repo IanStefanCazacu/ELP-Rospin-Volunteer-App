@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getOwnDashboard, getOwnHistory } from '../../../server/api.ts';
+import { getOwnBadgesSummary, getOwnDashboard, getOwnHistory } from '../../../server/api.ts';
 import type { HistoryPageDTO } from '../../../contracts/index.ts';
 import { getT } from '../../../i18n/server.ts';
 import { load, redirectForSessionCode, type Loaded } from '../../_lib/load.ts';
@@ -8,6 +8,7 @@ import { ErrorState } from '../../../components/ErrorState.tsx';
 import { ProgressBar } from '../../../components/ProgressBar.tsx';
 import { HistoryTable } from '../../../components/HistoryTable.tsx';
 import { SpaceJourney } from '../../../components/SpaceJourney.tsx';
+import { BadgesSection } from '../../../components/BadgesSection.tsx';
 import { toProgressView } from '../../../view-models/progress.ts';
 import { toHistoryRows, readCursor } from '../../../view-models/history.ts';
 import { formatDate, pickLocalized } from '../../../view-models/format.ts';
@@ -30,6 +31,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     return <ErrorState code={dash.code} t={t} retryHref="/dashboard" />;
   }
   const d = dash.data;
+  const badgesSummary = await load(() => getOwnBadgesSummary(d.progress.balance));
   const progress = toProgressView(d.progress, locale);
   const history: Loaded<HistoryPageDTO> = older ?? { ok: true, data: d.history };
 
@@ -78,24 +80,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
       <SpaceJourney balance={d.progress.balance} locale={locale} />
 
-      <section className="card" aria-labelledby="badges-heading">
-        <h2 id="badges-heading">{t('dashboard.badgesHeading')}</h2>
-        {d.badges.length === 0 ? (
-          <p className="muted">{t('dashboard.noBadges')}</p>
-        ) : (
-          <ul className="plain-list" data-testid="badges">
-            {d.badges.map((b) => (
-              <li key={b.code}>
-                <strong>{pickLocalized(b, 'label', locale)}</strong>
-                <br />
-                <span>{pickLocalized(b, 'description', locale)}</span>
-                <br />
-                <span className="muted small">{t('dashboard.badgeEarned', { date: formatDate(b.issuedAt, locale) })}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      {badgesSummary.ok ? (
+        <BadgesSection summary={badgesSummary.data} locale={locale} />
+      ) : null}
 
       <section className="card" aria-labelledby="credentials-heading">
         <h2 id="credentials-heading">{t('dashboard.credentialsHeading')}</h2>

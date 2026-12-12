@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  getAccountStatus, listLevels, listPointRules, listRecentAwards, listSimulationTargets,
+  getAccountStatus, listAdminBadges, listLevels, listPointRules, listRecentAwards, listSimulationTargets,
 } from '../../../server/api.ts';
 import { getT } from '../../../i18n/server.ts';
 import { load, redirectForSessionCode } from '../../_lib/load.ts';
@@ -11,6 +11,7 @@ import { RuleEditor } from '../../../components/admin/RuleEditor.tsx';
 import { LevelsEditor } from '../../../components/admin/LevelsEditor.tsx';
 import { ReversalForm } from '../../../components/admin/ReversalForm.tsx';
 import { AdminSection } from '../../../components/admin/AdminSection.tsx';
+import { BadgeManager } from '../../../components/admin/BadgeManager.tsx';
 import { formatDateTime, formatSignedPoints, pickLocalized } from '../../../view-models/format.ts';
 import { toLevelDrafts } from '../../../view-models/levels.ts';
 
@@ -29,8 +30,8 @@ export default async function AdminPage() {
   }
   if (!status.data || !status.data.isAdmin) return <ErrorState code="FORBIDDEN" t={t} />;
 
-  const [targets, rules, levels, awards] = await Promise.all([
-    load(listSimulationTargets), load(listPointRules), load(listLevels), load(listRecentAwards),
+  const [targets, rules, levels, awards, adminBadges] = await Promise.all([
+    load(listSimulationTargets), load(listPointRules), load(listLevels), load(listRecentAwards), load(listAdminBadges),
   ]);
 
   return (
@@ -84,6 +85,24 @@ export default async function AdminPage() {
       <AdminSection id="levels" title={t('admin.levelsHeading')} intro={t('admin.levelsIntro')}>
         {!levels.ok ? <ErrorState code={levels.code} t={t} headingLevel={2} />
           : <LevelsEditor key={levels.data.map((l) => `${l.number}:${l.threshold}`).join('|')} initial={toLevelDrafts(levels.data)} />}
+      </AdminSection>
+
+      <AdminSection
+        id="admin-badges"
+        title={locale === 'ro' ? 'Administrare Insigne & Distincții' : 'Badge & Achievement Management'}
+        intro={locale === 'ro'
+          ? 'Vizualizează toate insignele, creează distincții personalizate și acordă sau retrage insigne manuale.'
+          : 'Inspect all badges, create custom awards, and grant or revoke manual user badges.'}
+      >
+        {!adminBadges.ok ? <ErrorState code={adminBadges.code} t={t} headingLevel={2} />
+          : !targets.ok ? <ErrorState code={targets.code} t={t} headingLevel={2} />
+          : (
+            <BadgeManager
+              initialBadges={adminBadges.data}
+              users={targets.data.map((u) => ({ id: u.id, name: u.name }))}
+              locale={locale}
+            />
+          )}
       </AdminSection>
       </div>
     </div>
