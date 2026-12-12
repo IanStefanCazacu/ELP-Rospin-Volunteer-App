@@ -35,7 +35,8 @@
     "accounts": "Linked accounts",
     "privacy": "Privacy",
     "admin": "Administration",
-    "events": "Events"
+    "events": "Events",
+    "leaderboard": "Leaderboard"
   },
   "locale": {
     "label": "Language",
@@ -409,5 +410,50 @@
     "newEventVolunteers": "Event created. Add its volunteers below.",
     "codeCopied": "Code copied to the clipboard.",
     "codeReusable": "This is the volunteer’s personal code: they use it to sign in for this and future events. It stays valid until you generate a new one. It is shown only now, so write it down or copy it."
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "intro": "Every public profile competes on points earned at ROSPIN. Badges and achievements do not count here.",
+    "periods": "Leaderboard period",
+    "all": "All time",
+    "month": "This month",
+    "week": "This week",
+    "points": "{value} pts",
+    "level": "Level {number}",
+    "rank": "#{rank}",
+    "podium": "Top three",
+    "others": "Rankings",
+    "empty": "Nobody has points in this period yet. Be the first star!",
+    "you": "You",
+    "yourPosition": "Your position",
+    "yourRank": "Rank #{rank} of {total}",
+    "lifetime": "Lifetime points",
+    "periodPoints": "Points in this period",
+    "gapToNext": "{points} pts to pass the next star",
+    "first": "You are the brightest star in the ROSPIN universe!",
+    "inTop10": "You are in the top 10.",
+    "gapToTop10": "{points} pts to reach the top 10",
+    "notRanked": "Your profile is private, so you are not on the leaderboard. Make it public to compete.",
+    "notRankedPeriod": "You have no points in this period yet.",
+    "privacyLink": "Privacy settings",
+    "climbed": "You climbed to #{rank}!",
+    "enteredTop10": "Welcome to the top 10!",
+    "reachedFirst": "You reached first place!",
+    "updated": "Updated {time} · refreshes automatically",
+    "viewProfile": "View profile of {name}",
+    "tieRule": "Ties: whoever reached the total first ranks higher."
+  },
+  "profile": {
+    "title": "Profile",
+    "rank": "Global rank",
+    "rankValue": "#{rank} of {total}",
+    "notRanked": "Not ranked (private profile)",
+    "points": "Total points",
+    "level": "Level",
+    "badges": "Badges",
+    "noBadges": "No badges yet.",
+    "badgesNote": "Badges are separate from the leaderboard and never change rankings.",
+    "back": "Leaderboard",
+    "you": "This is you"
   }
 }

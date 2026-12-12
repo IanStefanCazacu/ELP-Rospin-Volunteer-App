@@ -29,6 +29,8 @@ import * as eventSettings from './events/settings.ts';
 import * as work from './volunteering/time.ts';
 import * as rewards from './events/rewards.ts';
 import * as volunteers from './volunteers/service.ts';
+import * as leaderboard from './leaderboard/service.ts';
+import type { LeaderboardDTO, MemberProfileDTO } from '../contracts/leaderboard.ts';
 import type {
   CreateEventInput, EventStatusInput, AssignVolunteerInput, SubmitTimeInput, ReviewTimeInput,
   ManagerBonusInput, TimedMultiplierInput, ImportanceTierInput, EventSettingsInput,
@@ -275,4 +277,18 @@ export async function revokeManualBadge(input: {
   const ok = await revokeManualBadgeAdmin(prisma, { ...input, adminId });
   if (!ok) throw new DomainError('NOT_FOUND', 'manual badge assignment not found');
   return { ok: true };
+}
+
+// ---- global leaderboard (points ledger only; achievements/badges have no influence)
+export async function getLeaderboardView(period: unknown): Promise<LeaderboardDTO> {
+  if (await debug.isDebugMode()) {
+    const now = new Date().toISOString();
+    return { period: 'all', periodStart: null, periodEnd: now, totalRanked: 0, entries: [], generatedAt: now,
+      viewer: { eligible: false, ranked: false, rank: null, lifetimePoints: 0, periodPoints: 0, gapToNext: null, gapToTop10: null } };
+  }
+  return leaderboard.getLeaderboard(prisma, await actor(), period);
+}
+export async function getMemberProfileView(userId: string): Promise<MemberProfileDTO> {
+  if (await debug.isDebugMode()) throw new DomainError('NOT_FOUND', 'profile not found');
+  return leaderboard.getMemberProfile(prisma, await actor(), userId);
 }

@@ -9,6 +9,7 @@ import { z } from 'zod';
 
 export const CONTRACT_VERSION = '2.0.0';
 export * from './events.ts';
+export * from './leaderboard.ts';
 
 // ------------------------------------------------------------------ errors
 

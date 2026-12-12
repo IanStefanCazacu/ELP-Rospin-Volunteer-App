@@ -35,7 +35,8 @@
     "accounts": "Conturi conectate",
     "privacy": "Confidențialitate",
     "admin": "Administrare",
-    "events": "Evenimente"
+    "events": "Evenimente",
+    "leaderboard": "Clasament"
   },
   "locale": {
     "label": "Limba",
@@ -409,5 +410,50 @@
     "newEventVolunteers": "Evenimentul a fost creat. Adaugă voluntarii mai jos.",
     "codeCopied": "Codul a fost copiat în clipboard.",
     "codeReusable": "Acesta este codul personal al voluntarului: îl folosește ca să se autentifice pentru acest eveniment și pentru cele viitoare. Rămâne valabil până generezi unul nou. Este afișat doar acum, așa că notează-l sau copiază-l."
+  },
+  "leaderboard": {
+    "title": "Clasament",
+    "intro": "Toate profilurile publice concurează pe punctele câștigate la ROSPIN. Insignele și realizările nu contează aici.",
+    "periods": "Perioada clasamentului",
+    "all": "Din totdeauna",
+    "month": "Luna aceasta",
+    "week": "Săptămâna aceasta",
+    "points": "{value} pct",
+    "level": "Nivelul {number}",
+    "rank": "#{rank}",
+    "podium": "Primii trei",
+    "others": "Clasament",
+    "empty": "Nimeni nu are puncte în această perioadă. Fii prima stea!",
+    "you": "Tu",
+    "yourPosition": "Poziția ta",
+    "yourRank": "Locul #{rank} din {total}",
+    "lifetime": "Puncte totale",
+    "periodPoints": "Puncte în această perioadă",
+    "gapToNext": "Încă {points} pct ca să depășești următoarea stea",
+    "first": "Ești cea mai strălucitoare stea din universul ROSPIN!",
+    "inTop10": "Ești în top 10.",
+    "gapToTop10": "Încă {points} pct până la top 10",
+    "notRanked": "Profilul tău este privat, așa că nu apari în clasament. Fă-l public ca să concurezi.",
+    "notRankedPeriod": "Nu ai încă puncte în această perioadă.",
+    "privacyLink": "Setări de confidențialitate",
+    "climbed": "Ai urcat pe locul #{rank}!",
+    "enteredTop10": "Bine ai venit în top 10!",
+    "reachedFirst": "Ai ajuns pe primul loc!",
+    "updated": "Actualizat la {time} · se reîmprospătează automat",
+    "viewProfile": "Vezi profilul lui {name}",
+    "tieRule": "La egalitate, urcă mai sus cine a atins primul totalul."
+  },
+  "profile": {
+    "title": "Profil",
+    "rank": "Locul în clasament",
+    "rankValue": "#{rank} din {total}",
+    "notRanked": "Nu apare în clasament (profil privat)",
+    "points": "Puncte totale",
+    "level": "Nivel",
+    "badges": "Insigne",
+    "noBadges": "Încă nicio insignă.",
+    "badgesNote": "Insignele sunt separate de clasament și nu schimbă niciodată pozițiile.",
+    "back": "Clasament",
+    "you": "Acesta ești tu"
   }
 }

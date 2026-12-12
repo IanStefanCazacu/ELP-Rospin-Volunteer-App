@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getOwnBadgesSummary, getOwnDashboard, getOwnHistory } from '../../../server/api.ts';
+import { getLeaderboardView, getOwnBadgesSummary, getOwnDashboard, getOwnHistory } from '../../../server/api.ts';
 import type { HistoryPageDTO } from '../../../contracts/index.ts';
 import { getT } from '../../../i18n/server.ts';
 import { load, redirectForSessionCode, type Loaded } from '../../_lib/load.ts';
@@ -31,7 +31,9 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     return <ErrorState code={dash.code} t={t} retryHref="/dashboard" />;
   }
   const d = dash.data;
-  const badgesSummary = await load(() => getOwnBadgesSummary(d.progress.balance));
+  const [badgesSummary, ranking] = await Promise.all([
+    load(() => getOwnBadgesSummary(d.progress.balance)), load(() => getLeaderboardView('all')),
+  ]);
   const progress = toProgressView(d.progress, locale);
   const history: Loaded<HistoryPageDTO> = older ?? { ok: true, data: d.history };
 
@@ -53,6 +55,18 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
             {t('dashboard.levelLabel', { number: progress.currentLevelNumber, label: progress.currentLevelLabel })}
           </p>
         </section>
+        {ranking.ok && (
+          <section className="card" aria-labelledby="rank-label" data-testid="dashboard-rank">
+            <h2 id="rank-label" className="stat__label">{t('leaderboard.yourPosition')}</h2>
+            {ranking.data.viewer.rank !== null ? (
+              <p className="stat__value">
+                <span className={`rank-emblem rank-emblem--${ranking.data.viewer.rank <= 3 ? ['gold', 'silver', 'bronze'][ranking.data.viewer.rank - 1] : ranking.data.viewer.rank <= 10 ? 'top10' : 'star'}`} aria-hidden="true">★</span>{' '}
+                {t('leaderboard.rank', { rank: ranking.data.viewer.rank })}
+              </p>
+            ) : <p className="small">{t('leaderboard.notRanked')}</p>}
+            <p className="small"><Link href="/leaderboard">{t('nav.leaderboard')} →</Link></p>
+          </section>
+        )}
       </div>
 
       <section className="card stack" aria-labelledby="progress-heading">

@@ -9,6 +9,7 @@ export function MemberNav({ isAdmin }: { isAdmin: boolean }) {
   const items = [
     { href: '/dashboard', label: t('dashboard') },
     { href: '/events', label: t('events') },
+    { href: '/leaderboard', label: t('leaderboard') },
     { href: '/settings/accounts', label: t('accounts') },
     { href: '/settings/privacy', label: t('privacy') },
     ...(isAdmin ? [{ href: '/admin', label: t('admin') }] : []),

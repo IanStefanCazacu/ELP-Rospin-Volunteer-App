@@ -45,7 +45,7 @@ export function AddVolunteerForm({ eventId, tiers }: { eventId: string; tiers: I
       <div className="grid">
         <EventField label={t('volunteerName')}>{(id) => <input id={id} name="name" type="text" autoComplete="off" minLength={2} maxLength={120} required />}</EventField>
         <EventField label={t('volunteerEmail')}>{(id) => <input id={id} name="email" type="email" autoComplete="off" maxLength={254} required />}</EventField>
-        <EventField label={t('volunteerPhone')}>{(id) => <input id={id} name="phone" type="tel" autoComplete="off" inputMode="tel" maxLength={25} pattern="[+]?[0-9 ().\/\-]{7,25}" required />}</EventField>
+        <EventField label={t('volunteerPhone')}>{(id) => <input id={id} name="phone" type="tel" autoComplete="off" inputMode="tel" maxLength={25} pattern="\+?[0-9 \(\)\.\/\-]{7,25}" required />}</EventField>
         <EventField label={t('volunteerBranch')}>{(id) => <select id={id} name="branch" required defaultValue=""><option value="">{t('choose')}</option>{BRANCHES.map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select>}</EventField>
         <div className="field">
           <label htmlFor="add-volunteer-birth">{t('volunteerBirthDate')}</label>
