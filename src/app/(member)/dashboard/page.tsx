@@ -7,6 +7,7 @@ import { load, redirectForSessionCode, type Loaded } from '../../_lib/load.ts';
 import { ErrorState } from '../../../components/ErrorState.tsx';
 import { ProgressBar } from '../../../components/ProgressBar.tsx';
 import { HistoryTable } from '../../../components/HistoryTable.tsx';
+import { SpaceJourney } from '../../../components/SpaceJourney.tsx';
 import { toProgressView } from '../../../view-models/progress.ts';
 import { toHistoryRows, readCursor } from '../../../view-models/history.ts';
 import { formatDate, pickLocalized } from '../../../view-models/format.ts';
@@ -74,6 +75,8 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </>
         )}
       </section>
+
+      <SpaceJourney balance={d.progress.balance} locale={locale} />
 
       <section className="card" aria-labelledby="badges-heading">
         <h2 id="badges-heading">{t('dashboard.badgesHeading')}</h2>
