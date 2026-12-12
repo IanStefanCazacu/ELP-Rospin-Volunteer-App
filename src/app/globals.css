@@ -987,3 +987,138 @@ button.journey-node:hover .celestial-svg {
     height: 48px;
   }
 }
+
+/* ---------- 4-category cosmic chapters & progression ---------- */
+.journey-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.journey-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.journey-chapter {
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.journey-chapter--solar {
+  background:
+    radial-gradient(480px 260px at 80% 10%, rgba(20, 180, 228, 0.09), transparent 68%),
+    radial-gradient(420px 240px at 18% 92%, rgba(255, 209, 45, 0.07), transparent 68%),
+    rgba(14, 16, 20, 0.72);
+}
+
+.journey-chapter--deep {
+  background:
+    radial-gradient(460px 260px at 20% 14%, rgba(244, 108, 52, 0.09), transparent 65%),
+    radial-gradient(480px 260px at 85% 88%, rgba(20, 180, 228, 0.07), transparent 65%),
+    rgba(8, 8, 12, 0.88);
+}
+
+.journey-chapter--galactic {
+  background:
+    radial-gradient(500px 280px at 78% 20%, rgba(196, 44, 34, 0.14), transparent 64%),
+    radial-gradient(460px 260px at 18% 78%, rgba(20, 180, 228, 0.12), transparent 64%),
+    rgba(12, 10, 16, 0.9);
+}
+
+.journey-chapter--beyond {
+  background:
+    radial-gradient(520px 300px at 50% 14%, rgba(255, 209, 45, 0.14), transparent 64%),
+    radial-gradient(480px 260px at 22% 85%, rgba(20, 180, 228, 0.11), transparent 64%),
+    radial-gradient(440px 240px at 82% 80%, rgba(244, 108, 52, 0.1), transparent 64%),
+    rgba(6, 6, 10, 0.94);
+}
+
+.journey-chapter--active {
+  border-color: rgba(255, 209, 45, 0.25);
+}
+
+.journey-chapter__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.25rem 0.9rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.journey-chapter__kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-yellow);
+  margin-bottom: 0.2rem;
+}
+
+.journey-chapter__name {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.journey-chapter__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.journey-chapter__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.journey-node--milestone .journey-pill {
+  border-color: rgba(255, 209, 45, 0.45);
+  box-shadow: 0 0 18px rgba(255, 209, 45, 0.14);
+}
+
+.celestial-svg--silhouette {
+  filter: brightness(0.22) contrast(1.1) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+  opacity: 0.55;
+}
+
+.journey-detail__hero--deep {
+  background: radial-gradient(circle at 50% 50%, rgba(244, 108, 52, 0.14), rgba(6, 6, 10, 0.92));
+}
+.journey-detail__hero--galactic {
+  background: radial-gradient(circle at 50% 50%, rgba(196, 44, 34, 0.18), rgba(10, 8, 14, 0.92));
+}
+.journey-detail__hero--beyond {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 209, 45, 0.18), rgba(6, 6, 10, 0.94));
+}
+
+.journey-milestone-note {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 209, 45, 0.08);
+  border: 1px solid rgba(255, 209, 45, 0.25);
+  color: var(--c-yellow);
+  font-weight: 600;
+}
