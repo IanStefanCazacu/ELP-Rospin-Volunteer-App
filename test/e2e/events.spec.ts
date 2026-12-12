@@ -1,5 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { BASE_URL, signInAs, type SeedUserKey } from './support/session.ts';
+import { openAdminSections } from './support/admin.ts';
 
 test.describe.configure({ mode: 'serial' });
 test.skip(process.env.E2E_SESSIONS !== '1', 'requires isolated seeded sessions');
@@ -95,11 +96,13 @@ test('admin volunteering settings and 100 levels are usable on mobile; member ca
   const admin = await pageAs(browser, 'admin');
   await admin.setViewportSize({ width: 360, height: 740 });
   await admin.goto('/admin/events');
+  await openAdminSections(admin);
   await expect(admin.getByTestId('event-settings-form').getByLabel('Base points per hour')).toHaveValue('60');
   await expect(admin.getByTestId('event-manager-form')).toContainText('Mihai Manager');
   expect(await admin.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   await admin.screenshot({ path: testInfo.outputPath('admin-events-mobile.png'), fullPage: true });
   await admin.goto('/admin');
+  await openAdminSections(admin);
   const levels = admin.getByTestId('levels-form');
   await expect(levels.locator('fieldset')).toHaveCount(10);
   await expect(levels.getByRole('status').first()).toHaveText('Levels 1–10 of 100');

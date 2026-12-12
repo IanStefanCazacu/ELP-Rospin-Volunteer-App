@@ -33,10 +33,14 @@ export async function isDebugMode(): Promise<boolean> {
 }
 
 const debugLevels: LevelDTO[] = [
-  { number: 1, labelRo: 'Cadet', labelEn: 'Cadet', threshold: 0, credentialMilestone: false },
-  { number: 2, labelRo: 'Explorator', labelEn: 'Explorer', threshold: 150, credentialMilestone: true },
-  { number: 3, labelRo: 'Navigator', labelEn: 'Navigator', threshold: 400, credentialMilestone: true },
-  { number: 4, labelRo: 'Pionier', labelEn: 'Pioneer', threshold: 800, credentialMilestone: true },
+  { number: 1, labelRo: 'Pământul', labelEn: 'Earth', threshold: 0, credentialMilestone: false },
+  { number: 2, labelRo: 'Luna', labelEn: 'The Moon', threshold: 150, credentialMilestone: true },
+  { number: 3, labelRo: 'Marte', labelEn: 'Mars', threshold: 400, credentialMilestone: true },
+  { number: 4, labelRo: 'Jupiter', labelEn: 'Jupiter', threshold: 750, credentialMilestone: true },
+  { number: 5, labelRo: 'Saturn', labelEn: 'Saturn', threshold: 1200, credentialMilestone: true },
+  { number: 6, labelRo: 'Uranus', labelEn: 'Uranus', threshold: 1800, credentialMilestone: true },
+  { number: 7, labelRo: 'Neptun', labelEn: 'Neptune', threshold: 2600, credentialMilestone: true },
+  { number: 8, labelRo: 'Pluto', labelEn: 'Pluto', threshold: 3600, credentialMilestone: true },
 ];
 
 const debugRules: PointRuleDTO[] = [
@@ -150,6 +154,7 @@ export function debugAccountStatus(): AccountStatusDTO {
     onboardingStatus: 'ACTIVE',
     linkedProviders: ['google'],
     isAdmin: true,
+    isEventManager: false,
   };
 }
 

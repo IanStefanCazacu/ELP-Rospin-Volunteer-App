@@ -10,6 +10,7 @@ import { SimulatorForm } from '../../../components/admin/SimulatorForm.tsx';
 import { RuleEditor } from '../../../components/admin/RuleEditor.tsx';
 import { LevelsEditor } from '../../../components/admin/LevelsEditor.tsx';
 import { ReversalForm } from '../../../components/admin/ReversalForm.tsx';
+import { AdminSection } from '../../../components/admin/AdminSection.tsx';
 import { formatDateTime, formatSignedPoints, pickLocalized } from '../../../view-models/format.ts';
 import { toLevelDrafts } from '../../../view-models/levels.ts';
 
@@ -38,9 +39,8 @@ export default async function AdminPage() {
       <p className="muted">{t('admin.intro')}</p>
       <Link className="button" href="/admin/events">{t('events.adminHeading')}</Link>
 
-      <section className="card stack" aria-labelledby="sim-heading">
-        <h2 id="sim-heading">{t('admin.simHeading')}</h2>
-        <p className="muted">{t('admin.simIntro')}</p>
+      <div className="admin-sections">
+      <AdminSection id="sim" title={t('admin.simHeading')} intro={t('admin.simIntro')}>
         {!targets.ok ? <ErrorState code={targets.code} t={t} headingLevel={2} />
           : !rules.ok ? <ErrorState code={rules.code} t={t} headingLevel={2} />
           : targets.data.length === 0 ? <p>{t('admin.simNoTargets')}</p>
@@ -54,11 +54,9 @@ export default async function AdminPage() {
               }))}
             />
           )}
-      </section>
+      </AdminSection>
 
-      <section className="card stack" aria-labelledby="reversal-heading">
-        <h2 id="reversal-heading">{t('admin.reversalHeading')}</h2>
-        <p className="muted">{t('admin.reversalIntro')}</p>
+      <AdminSection id="reversal" title={t('admin.reversalHeading')} intro={t('admin.reversalIntro')}>
         {!awards.ok ? <ErrorState code={awards.code} t={t} headingLevel={2} />
           : awards.data.length === 0 ? <p>{t('admin.reversalNone')}</p>
           : (
@@ -75,22 +73,19 @@ export default async function AdminPage() {
               }))}
             />
           )}
-      </section>
+      </AdminSection>
 
-      <section className="card stack" aria-labelledby="rules-heading">
-        <h2 id="rules-heading">{t('admin.rulesHeading')}</h2>
-        <p className="muted">{t('admin.rulesNote')}</p>
+      <AdminSection id="rules" title={t('admin.rulesHeading')} intro={t('admin.rulesNote')}>
         {!rules.ok ? <ErrorState code={rules.code} t={t} headingLevel={2} />
           : rules.data.length === 0 ? <p>{t('admin.noRules')}</p>
           : rules.data.filter((r) => !r.pricingMode || r.pricingMode === 'FIXED').map((r) => <RuleEditor key={`${r.code}:${r.version}`} rule={r} />)}
-      </section>
+      </AdminSection>
 
-      <section className="card stack" aria-labelledby="levels-heading">
-        <h2 id="levels-heading">{t('admin.levelsHeading')}</h2>
-        <p className="muted">{t('admin.levelsIntro')}</p>
+      <AdminSection id="levels" title={t('admin.levelsHeading')} intro={t('admin.levelsIntro')}>
         {!levels.ok ? <ErrorState code={levels.code} t={t} headingLevel={2} />
           : <LevelsEditor key={levels.data.map((l) => `${l.number}:${l.threshold}`).join('|')} initial={toLevelDrafts(levels.data)} />}
-      </section>
+      </AdminSection>
+      </div>
     </div>
   );
 }

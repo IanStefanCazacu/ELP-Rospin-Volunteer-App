@@ -11,6 +11,7 @@
  */
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { BASE_URL, signInAs, type SeedUserKey } from './support/session.ts';
+import { openAdminSections } from './support/admin.ts';
 
 test.describe.configure({ mode: 'serial' });
 test.skip(process.env.E2E_SESSIONS !== '1', 'needs seeded sessions: set E2E_SESSIONS=1 (DB seeded, app running)');
@@ -155,6 +156,7 @@ test('admin simulator: new award, replay, then full reversal with snapshot kept'
 
   const admin = await pageAs(browser, 'admin');
   await admin.goto('/admin');
+  await openAdminSections(admin);
   await expect(admin.getByRole('heading', { level: 1, name: 'Administration' })).toBeVisible();
   await simulate(admin, 'voluntar', 'Event check-in', `e2e-${run}-event`);
   await expect(admin.getByTestId('simulator-result')).toContainText('Newly awarded: +40');
@@ -171,6 +173,7 @@ test('admin simulator: new award, replay, then full reversal with snapshot kept'
   const credentialsBefore = await member.getByTestId('credentials').getByRole('listitem').count().catch(() => 0);
 
   await admin.goto('/admin');
+  await openAdminSections(admin);
   await selectByText(admin, 'Award', new RegExp(`Victor Voluntar.*e2e-${run}-event`));
   await admin.getByLabel('Reason', { exact: true }).fill('E2E fictional correction');
   await admin.getByRole('button', { name: 'Reverse award' }).click();
@@ -214,6 +217,7 @@ test('signed-in pages switch language and fit 360 px', async ({ browser }) => {
   const admin = await pageAs(browser, 'admin');
   await admin.setViewportSize({ width: 360, height: 740 });
   await admin.goto('/admin');
+  await openAdminSections(admin);
   const overflow = await admin.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
