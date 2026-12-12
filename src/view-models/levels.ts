@@ -47,6 +47,42 @@ export function buildLevelUpdate(drafts: LevelDraft[]): { ok: true; input: Level
   return { ok: true, input: { levels } };
 }
 
+/**
+ * Applies an admin's edit of level `index` from `previous` to the threshold now in drafts[index]:
+ * later levels move by the same amount (their step costs are kept), then any later step that is no
+ * longer more expensive than the one before is raised just enough (keeping its original margin over
+ * the previous step, at least 1 point). Returns the new drafts and the 1-based numbers of the levels
+ * that were changed besides the edited one. Invalid or unchanged input leaves drafts untouched.
+ */
+export function cascadeThresholdEdit(
+  drafts: LevelDraft[], index: number, previous: string,
+): { drafts: LevelDraft[]; adjusted: number[] } {
+  const raw = drafts[index]?.threshold.trim() ?? '';
+  if (!/^\d{1,8}$/.test(raw) || !/^\d{1,8}$/.test(previous.trim())) return { drafts, adjusted: [] };
+  const delta = Number(raw) - Number(previous.trim());
+  if (delta === 0 || index === 0) return { drafts, adjusted: [] };
+  if (drafts.some((d, i) => i !== index && !/^\d{1,8}$/.test(d.threshold.trim()))) return { drafts, adjusted: [] };
+  const original = drafts.map((d, i) => (i === index ? Number(previous.trim()) : Number(d.threshold.trim())));
+  const origCost = (j: number) => original[j] - original[j - 1];
+  const next = original.slice();
+  next[index] = Number(raw);
+  for (let j = index + 1; j < next.length; j++) {
+    let cost = origCost(j); // keep the later step's cost (= move by the same amount)
+    if (j >= 2) {
+      const prevCost = next[j - 1] - next[j - 2];
+      if (cost <= prevCost) cost = prevCost + Math.max(1, origCost(j) - origCost(j - 1));
+    }
+    next[j] = next[j - 1] + cost;
+  }
+  const adjusted: number[] = [];
+  const out = drafts.map((d, i) => {
+    if (i <= index) return d;
+    if (next[i] !== original[i]) adjusted.push(i + 1);
+    return next[i] === Number(d.threshold.trim()) ? d : { ...d, threshold: String(next[i]) };
+  });
+  return { drafts: out, adjusted };
+}
+
 /** Parses an optional positive integer input ('' → null). Returns undefined when invalid. */
 export function parseOptionalPositiveInt(value: string): number | null | undefined {
   const v = value.trim();

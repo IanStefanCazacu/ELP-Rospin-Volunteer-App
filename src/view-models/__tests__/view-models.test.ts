@@ -8,7 +8,7 @@ import { toProgressView } from '../progress.ts';
 import { historyRowKind, readCursor, sourceKey, toHistoryRows } from '../history.ts';
 import { absoluteVerifyUrl, credentialReturnPath, sharingState } from '../credential.ts';
 import { isDomainErrorCode, linkResult, signInErrorKey } from '../errors.ts';
-import { buildLevelUpdate, parseOptionalPositiveInt, toLevelDrafts } from '../levels.ts';
+import { buildLevelUpdate, cascadeThresholdEdit, parseOptionalPositiveInt, toLevelDrafts, type LevelDraft } from '../levels.ts';
 import { safeReturnPath } from '../../contracts/index.ts';
 
 const L1: LevelDTO = { number: 1, labelRo: 'Fictiv Unu', labelEn: 'Fictional One', threshold: 0, credentialMilestone: false };
@@ -176,5 +176,54 @@ describe('levels editor', () => {
     expect(parseOptionalPositiveInt('0')).toBeUndefined();
     expect(parseOptionalPositiveInt('-1')).toBeUndefined();
     expect(parseOptionalPositiveInt('abc')).toBeUndefined();
+  });
+});
+
+describe('cascadeThresholdEdit (admin levels editor)', () => {
+  // Default curve: step costs 100, 125, 150, … (thresholds 0, 100, 225, 375, 550, …).
+  const curve = (n: number): LevelDraft[] => {
+    const out: LevelDraft[] = [];
+    let t = 0;
+    for (let i = 0; i < n; i++) {
+      if (i > 0) t += 100 + 25 * (i - 1);
+      out.push({ labelRo: `N${i + 1}`, labelEn: `L${i + 1}`, threshold: String(t), credentialMilestone: false });
+    }
+    return out;
+  };
+  const edit = (drafts: LevelDraft[], index: number, value: number) => {
+    const previous = drafts[index].threshold;
+    const typed = drafts.map((d, i) => (i === index ? { ...d, threshold: String(value) } : d));
+    return cascadeThresholdEdit(typed, index, previous);
+  };
+
+  it.each([3, 8, 50, 98])('a large raise of level index %i still produces a savable 100-level set', (index: number) => {
+    const base = curve(100);
+    const raised = Number(base[index].threshold) + 1000;
+    const { drafts, adjusted } = edit(base, index, raised);
+    expect(drafts[index].threshold).toBe(String(raised));
+    expect(drafts.slice(0, index)).toEqual(base.slice(0, index)); // earlier levels untouched
+    expect(adjusted[0]).toBe(index + 2);
+    expect(buildLevelUpdate(drafts).ok).toBe(true);
+  });
+
+  it('a small raise moves later levels by the same amount (their step costs kept)', () => {
+    const base = curve(100);
+    const { drafts } = edit(base, 8, 1510); // level 9: 1500 → 1510
+    expect(drafts[9].threshold).toBe('1810');
+    expect(drafts[99].threshold).toBe(String(Number(base[99].threshold) + 10));
+    expect(buildLevelUpdate(drafts).ok).toBe(true);
+  });
+
+  it('lowering below the previous step cost is left for validation to refuse', () => {
+    const { drafts } = edit(curve(100), 8, 1300); // step 9 would cost 75 < step 8 (250)
+    expect(buildLevelUpdate(drafts)).toEqual({ ok: false, error: 'stepCostsIncrease' });
+  });
+
+  it('no change, level 1, or invalid input leaves drafts untouched', () => {
+    const base = curve(100);
+    expect(edit(base, 5, Number(base[5].threshold)).adjusted).toEqual([]);
+    expect(cascadeThresholdEdit(base, 0, '0').adjusted).toEqual([]);
+    const typed = base.map((d, i) => (i === 5 ? { ...d, threshold: 'abc' } : d));
+    expect(cascadeThresholdEdit(typed, 5, base[5].threshold).drafts).toBe(typed);
   });
 });

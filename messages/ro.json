@@ -240,6 +240,7 @@
     "levelRemove": "Elimină ultimul nivel",
     "levelsSave": "Salvează nivelurile",
     "levelsSaved": "Nivelurile au fost salvate.",
+    "levelsAdjusted": "Nivelurile {from}–{to} au fost mutate odată cu modificarea ta, astfel încât fiecare pas să coste în continuare mai mult decât cel anterior. Verifică și apasă Salvează.",
     "levelsErrors": {
       "firstThresholdZero": "Primul prag trebuie să fie 0.",
       "thresholdsIncrease": "Fiecare prag trebuie să fie mai mare decât precedentul.",

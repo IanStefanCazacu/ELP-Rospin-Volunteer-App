@@ -1,11 +1,11 @@
 'use client';
-import { useState, useTransition, type FormEvent } from 'react';
+import { useRef, useState, useTransition, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { updateLevelsAction } from '../../server/actions/index.ts';
 import type { DomainErrorCode } from '../../contracts/index.ts';
 import { useErrorMessage } from '../useErrorMessage.ts';
-import { buildLevelUpdate, type LevelDraft, type LevelDraftError } from '../../view-models/levels.ts';
+import { buildLevelUpdate, cascadeThresholdEdit, type LevelDraft, type LevelDraftError } from '../../view-models/levels.ts';
 
 /** Full-set replacement editor (numbers are positional 1..n). */
 export function LevelsEditor({ initial }: { initial: LevelDraft[] }) {
@@ -20,6 +20,22 @@ export function LevelsEditor({ initial }: { initial: LevelDraft[] }) {
   const [error, setError] = useState<DomainErrorCode | null>(null);
   const [saved, setSaved] = useState(false);
   const [pending, startTransition] = useTransition();
+  const [adjusted, setAdjusted] = useState<{ from: number; to: number } | null>(null);
+  /** Threshold value when the admin started editing a field (the cascade runs when editing ends). */
+  const editing = useRef<{ index: number; previous: string } | null>(null);
+
+  /** Moves later levels to follow an edited threshold; returns the drafts to use from now on. */
+  function commitThresholdEdit(): LevelDraft[] {
+    const edit = editing.current;
+    editing.current = null;
+    if (!edit) return drafts;
+    const result = cascadeThresholdEdit(drafts, edit.index, edit.previous);
+    if (result.adjusted.length > 0) {
+      setDrafts(result.drafts);
+      setAdjusted({ from: result.adjusted[0], to: result.adjusted[result.adjusted.length - 1] });
+    }
+    return result.drafts;
+  }
 
   function update(i: number, patch: Partial<LevelDraft>) {
     setSaved(false);
@@ -30,7 +46,7 @@ export function LevelsEditor({ initial }: { initial: LevelDraft[] }) {
     e.preventDefault();
     setSaved(false);
     setError(null);
-    const built = buildLevelUpdate(drafts);
+    const built = buildLevelUpdate(commitThresholdEdit());
     if (!built.ok) {
       setLocalError(built.error);
       return;
@@ -40,6 +56,7 @@ export function LevelsEditor({ initial }: { initial: LevelDraft[] }) {
       const res = await updateLevelsAction(built.input);
       if (res.ok) {
         setSaved(true);
+        setAdjusted(null);
         router.refresh();
       } else {
         setError(res.code);
@@ -64,7 +81,9 @@ export function LevelsEditor({ initial }: { initial: LevelDraft[] }) {
             <div className="grid">
               <div className="field">
                 <label htmlFor={id('threshold')}>{t('levelThreshold')}</label>
-                <input id={id('threshold')} type="number" inputMode="numeric" min={0} step={1} required value={d.threshold} onChange={(e) => update(i, { threshold: e.target.value })} />
+                <input id={id('threshold')} type="number" inputMode="numeric" min={0} step={1} required value={d.threshold} onFocus={() => { editing.current = { index: i, previous: d.threshold }; }}
+                  onBlur={() => { commitThresholdEdit(); }}
+                  onChange={(e) => update(i, { threshold: e.target.value })} />
               </div>
               <div className="field">
                 <label htmlFor={id('ro')}>{t('levelLabelRo')}</label>
@@ -89,6 +108,7 @@ export function LevelsEditor({ initial }: { initial: LevelDraft[] }) {
       </div>
       <div role="status" aria-live="polite" className="status">
         {saved ? <p className="alert alert--success">{t('levelsSaved')}</p> : null}
+        {adjusted && !saved ? <p className="alert" data-testid="levels-adjusted">{t('levelsAdjusted', adjusted)}</p> : null}
       </div>
       <div role="alert" className="status">
         {localError ? <p className="alert alert--error">{t(`levelsErrors.${localError}`)}</p> : null}
