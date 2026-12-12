@@ -11,6 +11,7 @@ import { PrismaClient } from '../src/generated/prisma/client.ts';
 import { createLedger } from '../src/server/points/ledger.ts';
 import { awardKey } from '../src/server/points/keys.ts';
 import type { Branch, Role } from '../src/contracts/index.ts';
+import { defaultLevelThresholds } from '../src/server/achievements/levels.ts';
 
 try { process.loadEnvFile(); } catch { /* real environment */ }
 const url = process.env.MIGRATION_DATABASE_URL;
@@ -24,11 +25,12 @@ const RULES = [
   { code: 'volunteering.shift', source: 'volunteering', points: 50, labelRo: 'Tură de voluntariat', labelEn: 'Volunteering shift' },
 ];
 
-const LEVELS = [
-  { number: 1, labelRo: 'Cadet', labelEn: 'Cadet', threshold: 0, credentialMilestone: false },
-  { number: 2, labelRo: 'Explorator', labelEn: 'Explorer', threshold: 100, credentialMilestone: true },
-  { number: 3, labelRo: 'Navigator', labelEn: 'Navigator', threshold: 250, credentialMilestone: false },
-];
+const LEVELS = defaultLevelThresholds().map((threshold, i) => ({
+  number: i + 1,
+  labelRo: ['Cadet', 'Explorator', 'Navigator'][i] ?? `Nivel ${i + 1}`,
+  labelEn: ['Cadet', 'Explorer', 'Navigator'][i] ?? `Level ${i + 1}`,
+  threshold, credentialMilestone: [2, 5, 10, 20, 50, 100].includes(i + 1),
+}));
 
 const BADGES = [
   { code: 'first_event', ruleType: 'FIRST_ACTIVITY', ruleParams: { source: 'events' },
@@ -53,6 +55,7 @@ const USERS: SeedUser[] = [
   { id: 'seed_editor_curs', name: 'Elena Editor Curs (fictiv)', email: 'editor.curs@example.com', role: 'EDITOR_CURS', branch: 'TIMISOARA', birthDate: '1995-05-30', status: 'ACTIVE', profilePublic: false },
   { id: 'seed_editor_stiri', name: 'Ștefan Editor Știri (fictiv)', email: 'editor.stiri@example.com', role: 'EDITOR_STIRI', branch: 'PITESTI', birthDate: '1993-09-12', status: 'ACTIVE', profilePublic: false },
   { id: 'seed_staff', name: 'Sorina Staff Eveniment (fictiv)', email: 'staff@example.com', role: 'STAFF_EVENIMENT', branch: 'BUZAU', roleBranch: 'BUZAU', birthDate: '1999-12-01', status: 'ACTIVE', profilePublic: false },
+  { id: 'seed_manager', name: 'Mihai Manager (fictiv)', email: 'manager@example.com', role: 'EVENT_MANAGER', branch: 'CLUJ_NAPOCA', birthDate: '1994-06-10', status: 'ACTIVE', profilePublic: false },
   { id: 'seed_voluntar', name: 'Victor Voluntar (fictiv)', email: 'voluntar@example.com', role: 'VOLUNTAR', branch: 'CLUJ_NAPOCA', birthDate: '2001-04-18', status: 'ACTIVE', profilePublic: true },
   { id: 'seed_participant', name: 'Ana Participant (fictiv)', email: 'participant@example.com', role: 'PARTICIPANT', branch: 'CLUJ_NAPOCA', birthDate: '2003-06-25', status: 'ACTIVE', profilePublic: true },
   // Minors (fictional policy states): 17 → active but private by default; 15 → blocked pending guardian consent.

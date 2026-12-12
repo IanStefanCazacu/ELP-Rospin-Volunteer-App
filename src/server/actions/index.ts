@@ -12,6 +12,10 @@ import {
 } from '../../contracts/index.ts';
 import * as api from '../api.ts';
 import { run } from './run.ts';
+import {
+  createEventInput, eventStatusInput, assignVolunteerInput, submitTimeInput, reviewTimeInput,
+  managerBonusInput, timedMultiplierInput, importanceTierInput, eventSettingsInput, grantEventManagerInput,
+} from '../../contracts/events.ts';
 
 function parse<S extends z.ZodType>(schema: S, input: unknown): z.infer<S> | null {
   const r = schema.safeParse(input);
@@ -58,4 +62,45 @@ export async function updatePointRuleAction(input: unknown): Promise<ActionResul
 export async function updateLevelsAction(input: unknown): Promise<ActionResult<LevelDTO[]>> {
   const v = parse(levelUpdateInput, input); if (!v) return invalid;
   return run('updateLevels', () => api.updateLevels(v));
+}
+
+export async function createEventAction(input: unknown) {
+  const v = parse(createEventInput, input); if (!v) return invalid;
+  return run('createEvent', () => api.createEvent(v));
+}
+export async function setEventStatusAction(input: unknown) {
+  const v = parse(eventStatusInput, input); if (!v) return invalid;
+  return run('setEventStatus', () => api.setEventStatus(v));
+}
+export async function assignVolunteerAction(input: unknown) {
+  const v = parse(assignVolunteerInput, input); if (!v) return invalid;
+  return run('assignVolunteer', () => api.assignVolunteer(v));
+}
+export async function submitTimeAction(input: unknown) {
+  const v = parse(submitTimeInput, input); if (!v) return invalid;
+  return run('submitTime', () => api.submitTime(v));
+}
+export async function reviewTimeAction(input: unknown) {
+  const v = parse(reviewTimeInput, input); if (!v) return invalid;
+  return run('reviewTime', () => api.reviewTime(v));
+}
+export async function awardManagerBonusAction(input: unknown) {
+  const v = parse(managerBonusInput, input); if (!v) return invalid;
+  return run('awardManagerBonus', () => api.awardManagerBonus(v));
+}
+export async function createTimedMultiplierAction(input: unknown) {
+  const v = parse(timedMultiplierInput, input); if (!v) return invalid;
+  return run('createTimedMultiplier', () => api.createTimedMultiplier(v));
+}
+export async function updateImportanceTierAction(input: unknown) {
+  const v = parse(importanceTierInput, input); if (!v) return invalid;
+  return run('updateImportanceTier', () => api.updateImportanceTier(v));
+}
+export async function updateEventSettingsAction(input: unknown) {
+  const v = parse(eventSettingsInput, input); if (!v) return invalid;
+  return run('updateEventSettings', () => api.updateEventSettings(v));
+}
+export async function grantEventManagerAction(input: unknown) {
+  const v = parse(grantEventManagerInput, input); if (!v) return invalid;
+  return run('grantEventManager', () => api.grantEventManager(v.userId));
 }

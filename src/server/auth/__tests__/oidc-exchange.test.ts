@@ -68,18 +68,18 @@ beforeAll(async () => {
 });
 afterAll(() => new Promise<void>((r) => server.close(() => r())));
 
-async function authorize(grant: Partial<Grant> = {}, opts: { tamperChallenge?: boolean } = {}) {
+async function authorize(grant: Partial<Grant> = {}, opts: { tamperChallenge?: boolean; useNonce?: boolean } = {}) {
   const config = await discoverProvider(issuer, CLIENT, { allowInsecure: true });
-  const req = await buildAuthorizationRequestWith(config, REDIRECT);
+  const req = await buildAuthorizationRequestWith(config, REDIRECT, { useNonce: opts.useNonce });
   const q = req.url.searchParams;
   expect(q.get('scope')).toBe('openid profile email');
   expect(q.get('response_type')).toBe('code');
   expect(q.get('redirect_uri')).toBe(REDIRECT);
   expect(q.get('state')).toBe(req.state);
-  expect(q.get('nonce')).toBe(req.nonce);
+  expect(q.get('nonce')).toBe(opts.useNonce === false ? null : req.nonce);
   const code = `code-${Math.random().toString(36).slice(2)}`;
   grants.set(code, {
-    nonce: q.get('nonce')!,
+    nonce: q.get('nonce') ?? '',
     challenge: q.get('code_challenge') ? (opts.tamperChallenge ? 'x' : q.get('code_challenge')!) : undefined,
     claims: { sub: 'subject-1', email: 'Ana@Example.com', email_verified: true, name: 'Ana Test' },
     key: goodKey.privateKey,
@@ -98,10 +98,15 @@ describe('openid-client exchange against a local issuer', () => {
     expect(claims).toEqual({ provider: 'google', subject: 'subject-1', email: 'Ana@Example.com', emailVerified: true, name: 'Ana Test' });
   });
 
-  test('without advertised PKCE (LinkedIn-style discovery) the flow uses state + nonce only', async () => {
+  test('LinkedIn-style: no PKCE advertised and no nonce echoed — state, secret and signed ID token still enforced', async () => {
+    // Live LinkedIn ID tokens carry no `nonce` claim (seen 2026-12-12), so none is sent or expected.
     pkceAdvertised = false;
     try {
-      const { config, req, callbackUrl } = await authorize({ claims: { sub: 'li-1', email_verified: 'true', email: 'x@example.com', given_name: 'Li', family_name: 'User' } });
+      const { config, req, callbackUrl } = await authorize(
+        { omitNonce: true, claims: { sub: 'li-1', email_verified: 'true', email: 'x@example.com', given_name: 'Li', family_name: 'User' } },
+        { useNonce: false },
+      );
+      expect(req.url.searchParams.has('nonce')).toBe(false);
       expect(req.url.searchParams.has('code_challenge')).toBe(false);
       expect(req.codeVerifier).toBeUndefined();
       const claims = await exchangeCodeWith(config, 'linkedin', callbackUrl, { state: req.state, nonce: req.nonce });

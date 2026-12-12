@@ -4,7 +4,7 @@
  * database and a running app at E2E_BASE_URL. Skipped unless E2E_SESSIONS=1.
  *
  * Seed facts used (prisma/seed.ts): rules event 40 / course 30 / game 30 / volunteering 50;
- * levels 1/2/3 at 0/100/250 (credential at level 2); participant has 40+30+30 = 100 and a public
+ * levels 1..100 at increasing step costs (first thresholds 0/100/225) (credential at level 2); participant has 40+30+30 = 100 and a public
  * profile; voluntar has 50 and a public profile; minor15 is BLOCKED_CONSENT.
  * The ledger is append-only, so mutating tests use unique activity IDs and relative assertions;
  * the Google-only sharing check expects a fresh seed (participant without LinkedIn).
@@ -17,13 +17,14 @@ test.skip(process.env.E2E_SESSIONS !== '1', 'needs seeded sessions: set E2E_SESS
 
 const NAMES: Record<SeedUserKey, string> = {
   admin: 'Ada Admin (fictiv)',
+  manager: 'Mihai Manager (fictiv)',
   participant: 'Ana Participant (fictiv)',
   voluntar: 'Victor Voluntar (fictiv)',
   minor17: 'Mara Minoră 17 (fictiv)',
   minor15: 'Matei Minor 15 (fictiv)',
 };
 const run = Date.now().toString(36);
-const levelFor = (balance: number) => (balance >= 250 ? 3 : balance >= 100 ? 2 : 1);
+const levelFor = (balance: number) => Array.from({ length: 100 }, (_, i) => 100 * i + 25 * i * (i - 1) / 2).filter((threshold) => threshold <= Math.max(0, balance)).length;
 
 async function pageAs(browser: Browser, user: SeedUserKey, opts: { locale?: 'ro' | 'en'; linkedIn?: boolean } = {}): Promise<Page> {
   const context = await browser.newContext({ baseURL: BASE_URL });
@@ -71,7 +72,7 @@ test('seeded participant: balance 100, level 2, one credential, three awards', a
   await expect(page.getByTestId('current-level')).toContainText('Level 2: Explorer');
   await expect(page.getByTestId('credentials').getByRole('listitem')).toHaveCount(1);
   await expect(page.getByTestId('history').locator('tbody tr[data-kind="award"]')).toHaveCount(3);
-  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '100 of 250 points toward level 3');
+  await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '100 of 225 points toward level 3');
   // Non-admins: no admin entry, and the page itself is refused.
   await expect(page.getByRole('navigation').getByRole('link', { name: 'Administration' })).toHaveCount(0);
   await page.goto('/admin');
@@ -198,7 +199,7 @@ test('consent-blocked minor sees only the blocked onboarding state', async ({ br
 test('signed-in pages switch language and fit 360 px', async ({ browser }) => {
   const page = await pageAs(browser, 'participant', { locale: 'ro' });
   await page.setViewportSize({ width: 360, height: 740 });
-  for (const path of ['/dashboard', '/settings/accounts', '/settings/privacy']) {
+  for (const path of ['/dashboard', '/events', '/settings/accounts', '/settings/privacy']) {
     await page.goto(path);
     await expect(page.locator('html')).toHaveAttribute('lang', 'ro');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

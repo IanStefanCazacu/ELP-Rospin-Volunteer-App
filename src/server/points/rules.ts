@@ -15,18 +15,26 @@ export interface PointRuleSnapshot {
   /** Positive-points budget per user per business day; null = uncapped. */
   dailyCap: number | null;
   version: number;
+  /** Omitted only in historical in-memory fixtures; persisted rules always carry a mode. */
+  pricingMode?: string;
 }
 
 /**
  * Checks a positive award against the rule row read under its shared lock.
  * `expectedVersion` is the version the trusted adapter derived `points` from; a mismatch means
  * the rule changed between adapter read and award, so the caller may retry once (RULE_CHANGED).
+ * Variable adapters pass the current approval-time version and validate their immutable
+ * pricing evidence separately; their historical amount is intentionally not the nominal rate.
  */
-export function checkRuleForAward(rule: PointRuleSnapshot, points: number, expectedVersion: number): void {
+export function checkRuleForAward(rule: PointRuleSnapshot, points: number, expectedVersion: number, variableMode?: 'HOURLY' | 'MANUAL'): void {
   if (!rule.enabled) {
     throw new DomainError('VALIDATION_FAILED', 'rule is disabled', { rule: rule.code });
   }
-  if (rule.version !== expectedVersion || rule.points !== points) {
+  const actualMode = rule.pricingMode ?? 'FIXED';
+  if (actualMode !== (variableMode ?? 'FIXED')) {
+    throw new DomainError('VALIDATION_FAILED', 'this rule requires its dedicated activity service', { rule: rule.code });
+  }
+  if (rule.version !== expectedVersion || (!variableMode && rule.points !== points)) {
     throw new DomainError('RULE_CHANGED', 'rule changed since the award was prepared', {
       rule: rule.code, expectedVersion, currentVersion: rule.version,
     });

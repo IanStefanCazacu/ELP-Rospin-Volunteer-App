@@ -14,6 +14,8 @@ export function LevelsEditor({ initial }: { initial: LevelDraft[] }) {
   const errorMessage = useErrorMessage();
   const router = useRouter();
   const [drafts, setDrafts] = useState<LevelDraft[]>(initial);
+  const [page, setPage] = useState(0);
+  const pageSize = 10;
   const [localError, setLocalError] = useState<LevelDraftError | null>(null);
   const [error, setError] = useState<DomainErrorCode | null>(null);
   const [saved, setSaved] = useState(false);
@@ -47,11 +49,18 @@ export function LevelsEditor({ initial }: { initial: LevelDraft[] }) {
 
   return (
     <form onSubmit={onSubmit} noValidate data-testid="levels-form">
-      {drafts.map((d, i) => {
+      <div className="button-row" aria-label={t('levelsHeading')}>
+        <button type="button" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>{t('levelsPrevious')}</button>
+        <p role="status">{t('levelsPage', { start: page * pageSize + 1, end: Math.min((page + 1) * pageSize, drafts.length), total: drafts.length })}</p>
+        <button type="button" disabled={(page + 1) * pageSize >= drafts.length} onClick={() => setPage((p) => p + 1)}>{t('levelsNext')}</button>
+      </div>
+      {drafts.slice(page * pageSize, (page + 1) * pageSize).map((d, offset) => {
+        const i = page * pageSize + offset;
         const id = (s: string) => `level-${i}-${s}`;
         return (
           <fieldset key={i}>
             <legend>{t('levelCaption', { number: i + 1 })}</legend>
+            {i > 0 && <p className="muted small">{t('levelStepCost', { points: Number(d.threshold) - Number(drafts[i - 1].threshold) })}</p>}
             <div className="grid">
               <div className="field">
                 <label htmlFor={id('threshold')}>{t('levelThreshold')}</label>
@@ -74,12 +83,6 @@ export function LevelsEditor({ initial }: { initial: LevelDraft[] }) {
         );
       })}
       <div className="button-row">
-        <button type="button" onClick={() => { setSaved(false); setDrafts((ds) => [...ds, { labelRo: '', labelEn: '', threshold: '', credentialMilestone: false }]); }}>
-          {t('levelAdd')}
-        </button>
-        <button type="button" onClick={() => { setSaved(false); setDrafts((ds) => ds.slice(0, -1)); }} disabled={drafts.length <= 1} aria-disabled={drafts.length <= 1}>
-          {t('levelRemove')}
-        </button>
         <button type="submit" className="button--primary" disabled={pending} aria-disabled={pending}>
           {pending ? tc('saving') : t('levelsSave')}
         </button>

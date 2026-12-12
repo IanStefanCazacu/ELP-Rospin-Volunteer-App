@@ -14,6 +14,15 @@ export const PROVIDER_ISSUERS: Record<Provider, string> = {
   linkedin: 'https://www.linkedin.com/oauth',
 };
 
+/**
+ * Whether the provider echoes the OIDC `nonce` in its ID token. LinkedIn does not (its discovery
+ * `claims_supported` has no `nonce`, and live ID tokens omit it), so for LinkedIn no nonce is sent
+ * or expected. That is valid for the authorization-code flow (OIDC Core 3.1.2.1: nonce OPTIONAL):
+ * the ID token comes straight from the token endpoint, redeemed with the client secret, bound to
+ * the state in the sealed HttpOnly cookie, and its signature/iss/aud/exp are still verified.
+ */
+export const PROVIDER_USES_NONCE: Record<Provider, boolean> = { google: true, linkedin: false };
+
 /** Minimal scopes only — no profile-write scopes, no offline access / refresh tokens. */
 export const OIDC_SCOPE = 'openid profile email';
 
@@ -81,7 +90,11 @@ export interface AuthorizationRequest {
   codeVerifier?: string;
 }
 
-export async function buildAuthorizationRequestWith(config: oidc.Configuration, redirectUri: string): Promise<AuthorizationRequest> {
+export async function buildAuthorizationRequestWith(
+  config: oidc.Configuration,
+  redirectUri: string,
+  opts: { useNonce?: boolean } = {},
+): Promise<AuthorizationRequest> {
   const state = oidc.randomState();
   const nonce = oidc.randomNonce();
   const params: Record<string, string> = {
@@ -89,8 +102,8 @@ export async function buildAuthorizationRequestWith(config: oidc.Configuration, 
     response_type: 'code',
     scope: OIDC_SCOPE,
     state,
-    nonce,
   };
+  if (opts.useNonce !== false) params.nonce = nonce;
   let codeVerifier: string | undefined;
   // Use PKCE whenever discovery advertises S256 (Google does). LinkedIn's discovery does not
   // advertise PKCE for web clients; there the flow relies on state + nonce + the client secret.
@@ -103,7 +116,9 @@ export async function buildAuthorizationRequestWith(config: oidc.Configuration, 
 }
 
 export async function buildAuthorizationRequest(provider: Provider): Promise<AuthorizationRequest> {
-  return buildAuthorizationRequestWith(await getProviderConfiguration(provider), callbackUrlFor(provider));
+  return buildAuthorizationRequestWith(await getProviderConfiguration(provider), callbackUrlFor(provider), {
+    useNonce: PROVIDER_USES_NONCE[provider],
+  });
 }
 
 export interface ExchangeChecks { state: string; nonce: string; codeVerifier?: string }
@@ -150,7 +165,7 @@ export async function exchangeCodeWith(
 ): Promise<VerifiedClaims> {
   const tokens = await oidc.authorizationCodeGrant(config, callbackUrl, {
     expectedState: checks.state,
-    expectedNonce: checks.nonce,
+    ...(PROVIDER_USES_NONCE[provider] ? { expectedNonce: checks.nonce } : {}),
     idTokenExpected: true,
     ...(checks.codeVerifier ? { pkceCodeVerifier: checks.codeVerifier } : {}),
   });

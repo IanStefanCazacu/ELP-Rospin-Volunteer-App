@@ -1,4 +1,9 @@
-# File ownership and lane interfaces (frozen at G0, contract 1.0.0)
+# File ownership and lane interfaces (contract 2.0.0)
+
+The event-extension wave in AGENT_EXECUTION_PLAN.md §12 supersedes the initial lane allocation:
+O owns schema/contracts/API/actions/migrations; A owns events and volunteering services except
+events/rewards.ts; B owns points/achievements and events/rewards.ts; C owns UI/catalogs/browser
+tests. All test execution is centralized through O because Vitest recreates a shared test template.
 
 All lanes share one working tree. Edit only files you own; request anything else from O.
 Never run `npm install`, change `package.json`/lockfile, Prisma schema/migrations, or reset

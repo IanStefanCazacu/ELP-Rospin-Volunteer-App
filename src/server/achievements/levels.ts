@@ -24,6 +24,26 @@ export interface LevelProgress {
 
 const LABEL_MAX = 80;
 
+/** Production progression: 99 transitions, each 25 points harder than the previous one. */
+export function defaultLevelThresholds(): number[] {
+  return Array.from({ length: 100 }, (_, index) => 100 * index + 25 * index * (index - 1) / 2);
+}
+
+/** Admin configuration is complete and progressively harder; small historical/test sets remain readable. */
+export function validateProductionLevels(levels: readonly LevelSnapshot[]): LevelSnapshot[] {
+  const sorted = validateLevels(levels);
+  if (sorted.length !== 100) throw new DomainError('VALIDATION_FAILED', 'exactly 100 levels are required');
+  let previousCost = 0;
+  for (let index = 1; index < sorted.length; index++) {
+    const cost = sorted[index].threshold - sorted[index - 1].threshold;
+    if (cost <= previousCost) {
+      throw new DomainError('VALIDATION_FAILED', 'each next level must require more points than the previous transition', { level: sorted[index].number });
+    }
+    previousCost = cost;
+  }
+  return sorted;
+}
+
 /**
  * Validates a complete level set (they are always replaced atomically as a whole).
  * Returns the set sorted by threshold. Thresholds start at zero and strictly increase;

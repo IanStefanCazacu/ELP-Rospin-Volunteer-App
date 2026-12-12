@@ -21,7 +21,7 @@ export async function simulateActivity(db: Db, actor: ActorContext | null, input
 
   for (let attempt = 1; ; attempt++) {
     const rule = await db.pointRule.findUnique({ where: { code: input.ruleCode } });
-    if (!rule || !isPointSource(rule.source)) throw new DomainError('VALIDATION_FAILED', 'unknown activity rule');
+    if (!rule || !isPointSource(rule.source) || rule.pricingMode !== 'FIXED') throw new DomainError('VALIDATION_FAILED', 'unknown or non-simulated activity rule');
     const source: PointSource = rule.source;
     const key = awardKey(source, input.activityId, input.targetUserId);
 

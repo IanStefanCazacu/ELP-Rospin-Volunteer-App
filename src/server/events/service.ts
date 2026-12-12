@@ -1,0 +1,138 @@
+import 'server-only';
+import {
+  DomainError, isGlobalAdmin, createEventInput, eventStatusInput, assignVolunteerInput,
+  MAX_CONCURRENT_MANAGER_EVENTS,
+  type ActorContext, type CreateEventInput, type EventStatusInput, type AssignVolunteerInput,
+  type EventsPageDTO, type EventDetailDTO, type EventSummaryDTO, type EventUserOptionDTO,
+} from '../../contracts/index.ts';
+import type { Db, Tx } from '../db.ts';
+import { writeAudit } from '../audit.ts';
+import { lockActiveUser } from '../points/ledger.ts';
+import { activeActor, canCreateEvent, canManageEvent, requireManagedEvent, transaction } from './access.ts';
+import { assertInterval, maxConcurrency } from './policy.ts';
+import { settingsDTO, summaryDTO, tierDTO, timeDTO } from './dto.ts';
+import { readEventSettings } from './settings.ts';
+
+const summaryInclude = { manager: { select: { name: true } }, _count: { select: { assignments: true } } } as const;
+
+export async function listEvents(db: Db, actorOrNull: ActorContext | null): Promise<EventsPageDTO> {
+  const actor = activeActor(actorOrNull);
+  const [events, own] = await Promise.all([
+    db.event.findMany({ where: isGlobalAdmin(actor) ? {} : { OR: [
+      { managerId: actor.userId }, { assignments: { some: { userId: actor.userId } } },
+    ] }, include: summaryInclude, orderBy: { startsAt: 'desc' }, take: 200 }),
+    db.eventAssignment.findMany({ where: { userId: actor.userId }, include: { tier: true, event: { select: { id: true, title: true } } },
+      orderBy: { createdAt: 'desc' }, take: 200 }),
+  ]);
+  // A removed/scoped manager grant must not continue exposing unassigned events.
+  const visible = events.filter((event) => canManageEvent(actor, event) || own.some((a) => a.eventId === event.id));
+  return { canCreate: canCreateEvent(actor), events: visible.map((event) => summaryDTO(event, actor)),
+    ownAssignments: own.map((a) => ({ id: a.id, eventId: a.event.id, eventTitle: a.event.title, tier: tierDTO(a.tier) })) };
+}
+
+export async function getEvent(db: Db | Tx, actorOrNull: ActorContext | null, eventId: string): Promise<EventDetailDTO> {
+  const actor = activeActor(actorOrNull);
+  const event = await db.event.findUnique({ where: { id: eventId }, include: summaryInclude });
+  if (!event) throw new DomainError('NOT_FOUND', 'event not found');
+  const canManage = canManageEvent(actor, event);
+  if (!canManage && !await db.eventAssignment.findUnique({ where: { eventId_userId: { eventId, userId: actor.userId } } })) {
+    throw new DomainError('FORBIDDEN', 'event membership required');
+  }
+  const [assignments, tiers, settings] = await Promise.all([
+    db.eventAssignment.findMany({ where: { eventId, ...(canManage ? {} : { userId: actor.userId }) },
+      include: { user: { select: { name: true } }, tier: true,
+        timeEntries: { orderBy: { createdAt: 'desc' }, take: 200 },
+        bonuses: { orderBy: { createdAt: 'desc' }, take: 100 },
+        multipliers: { orderBy: { startsAt: 'desc' }, take: 100 } }, orderBy: { createdAt: 'asc' } }),
+    db.importanceTier.findMany({ where: canManage ? {} : { enabled: true }, orderBy: { multiplierBps: 'asc' } }),
+    readEventSettings(db),
+  ]);
+  return { ...summaryDTO(event, actor), settings: settingsDTO(settings), tiers: tiers.map(tierDTO),
+    assignments: assignments.map((a) => ({
+      id: a.id, userId: a.userId, userName: a.user.name, tier: tierDTO(a.tier), isViewer: a.userId === actor.userId,
+      timeEntries: a.timeEntries.map(timeDTO),
+      bonuses: a.bonuses.map((b) => ({ id: b.id, assignmentId: b.assignmentId, points: b.points, reason: b.reason, createdAt: b.createdAt.toISOString() })),
+      multipliers: a.multipliers.map((m) => ({ id: m.id, assignmentId: m.assignmentId,
+        startsAt: m.startsAt.toISOString(), endsAt: m.endsAt.toISOString(), multiplierBps: m.multiplierBps, reason: m.reason })),
+    })) };
+}
+
+export async function createEvent(db: Db, actorOrNull: ActorContext | null, raw: CreateEventInput): Promise<EventSummaryDTO> {
+  const actor = activeActor(actorOrNull);
+  if (!canCreateEvent(actor)) throw new DomainError('FORBIDDEN', 'event manager role required');
+  const parsed = createEventInput.safeParse(raw);
+  if (!parsed.success) throw new DomainError('VALIDATION_FAILED', 'invalid event');
+  const input = parsed.data;
+  const interval = { startsAt: new Date(input.startsAt), endsAt: new Date(input.endsAt) };
+  assertInterval(interval);
+  const branch = input.branch ?? null;
+  if (!isGlobalAdmin(actor) && !actor.roles.some((r) => r.role === 'EVENT_MANAGER' && (r.branch === null || r.branch === branch))) {
+    throw new DomainError('FORBIDDEN', 'manager grant does not cover this branch');
+  }
+  return transaction(db, async (tx) => {
+    // Serialize every schedule write for this manager, including the empty-schedule case.
+    await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtextextended(${`event-schedule:${actor.userId}`}, 0))`;
+    const existing = await tx.event.findMany({ where: { managerId: actor.userId, status: { not: 'CANCELLED' },
+      startsAt: { lt: interval.endsAt }, endsAt: { gt: interval.startsAt } }, select: { startsAt: true, endsAt: true } });
+    if (maxConcurrency([...existing, interval]) > MAX_CONCURRENT_MANAGER_EVENTS) {
+      throw new DomainError('EVENT_LIMIT_EXCEEDED', 'a manager can run at most two concurrent events');
+    }
+    const event = await tx.event.create({ data: { ...input, ...interval, branch, managerId: actor.userId }, include: summaryInclude });
+    await writeAudit(tx, { actorId: actor.userId, action: 'event.created', entity: 'Event', entityId: event.id,
+      details: { startsAt: input.startsAt, endsAt: input.endsAt, branch } });
+    return summaryDTO(event, actor);
+  });
+}
+
+export async function setEventStatus(db: Db, actorOrNull: ActorContext | null, raw: EventStatusInput): Promise<EventSummaryDTO> {
+  const actor = activeActor(actorOrNull);
+  const parsed = eventStatusInput.safeParse(raw);
+  if (!parsed.success) throw new DomainError('VALIDATION_FAILED', 'invalid status');
+  const input = parsed.data;
+  return transaction(db, async (tx) => {
+    const current = await requireManagedEvent(tx, actor, input.eventId, { scheduled: false });
+    if (current.status === input.status) {
+      return summaryDTO((await tx.event.findUniqueOrThrow({ where: { id: current.id }, include: summaryInclude })), actor);
+    }
+    if (current.status !== 'SCHEDULED') throw new DomainError('VALIDATION_FAILED', 'event status is final');
+    const [{ now }] = await tx.$queryRaw<Array<{ now: Date }>>`SELECT clock_timestamp() AS now`;
+    if (input.status === 'COMPLETED' && current.endsAt > now) {
+      throw new DomainError('VALIDATION_FAILED', 'event has not ended');
+    }
+    const event = await tx.event.update({ where: { id: current.id }, data: { status: input.status }, include: summaryInclude });
+    await writeAudit(tx, { actorId: actor.userId, action: 'event.statusChanged', entity: 'Event', entityId: event.id,
+      details: { before: current.status, after: input.status } });
+    return summaryDTO(event, actor);
+  });
+}
+
+export async function assignVolunteer(db: Db, actorOrNull: ActorContext | null, raw: AssignVolunteerInput): Promise<EventDetailDTO> {
+  const actor = activeActor(actorOrNull);
+  const parsed = assignVolunteerInput.safeParse(raw);
+  if (!parsed.success) throw new DomainError('VALIDATION_FAILED', 'invalid assignment');
+  const input = parsed.data;
+  return transaction(db, async (tx) => {
+    await lockActiveUser(tx, input.userId);
+    const event = await requireManagedEvent(tx, actor, input.eventId);
+    if (input.userId === event.managerId || input.userId === actor.userId) throw new DomainError('FORBIDDEN', 'managers cannot assign themselves');
+    await tx.$queryRaw`SELECT "id" FROM "ImportanceTier" WHERE "id" = ${input.tierId} FOR SHARE`;
+    const tier = await tx.importanceTier.findUnique({ where: { id: input.tierId } });
+    if (!tier?.enabled) throw new DomainError('VALIDATION_FAILED', 'an enabled importance tier is required');
+    const current = await tx.eventAssignment.findUnique({ where: { eventId_userId: { eventId: event.id, userId: input.userId } } });
+    if (current?.tierId !== input.tierId) {
+      const assignment = await tx.eventAssignment.upsert({
+        where: { eventId_userId: { eventId: event.id, userId: input.userId } },
+        create: { eventId: event.id, userId: input.userId, tierId: tier.id }, update: { tierId: tier.id },
+      });
+      await writeAudit(tx, { actorId: actor.userId, action: 'event.volunteerAssigned', entity: 'EventAssignment', entityId: assignment.id,
+        details: { eventId: event.id, userId: input.userId, tierId: tier.id, previousTierId: current?.tierId ?? null } });
+    }
+    return getEvent(tx, actor, event.id);
+  });
+}
+
+export async function listEventUsers(db: Db, actor: ActorContext | null, eventId: string): Promise<EventUserOptionDTO[]> {
+  const event = await requireManagedEvent(db, actor, eventId, { lock: false });
+  return db.user.findMany({ where: { profileSettings: { onboardingStatus: 'ACTIVE' }, id: { not: event.managerId } },
+    orderBy: { name: 'asc' }, take: 200, select: { id: true, name: true } });
+}

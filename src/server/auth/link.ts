@@ -14,7 +14,7 @@ import {
 } from './config.ts';
 import { randomToken, sha256Hex } from './crypto.ts';
 import { sealTransaction } from './oauth-transaction.ts';
-import { buildAuthorizationRequestWith, getProviderConfiguration } from './providers.ts';
+import { PROVIDER_USES_NONCE, buildAuthorizationRequestWith, getProviderConfiguration } from './providers.ts';
 import { toSafeReturnPath } from './return-path.ts';
 
 export type LinkIntentResult =
@@ -99,7 +99,7 @@ export async function beginAccountLink(actor: ActorContext | null, provider: Pro
     return `${origin}/api/auth/signin/${intent.provider}?${q.toString()}`;
   }
 
-  const req = await buildAuthorizationRequestWith(config, callbackUrlFor(provider));
+  const req = await buildAuthorizationRequestWith(config, callbackUrlFor(provider), { useNonce: PROVIDER_USES_NONCE[provider] });
   const sealed = sealTransaction({
     provider, intent: 'LINK', state: req.state, nonce: req.nonce,
     ...(req.codeVerifier ? { codeVerifier: req.codeVerifier } : {}),

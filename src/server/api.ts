@@ -23,6 +23,14 @@ import * as queries from './points/queries.ts';
 import * as settings from './points/settings.ts';
 import { simulateActivity as simulate } from './points/simulate.ts';
 import { reverseAward as reverse, requireActiveAdmin } from './points/reversal.ts';
+import * as events from './events/service.ts';
+import * as eventSettings from './events/settings.ts';
+import * as work from './volunteering/time.ts';
+import * as rewards from './events/rewards.ts';
+import type {
+  CreateEventInput, EventStatusInput, AssignVolunteerInput, SubmitTimeInput, ReviewTimeInput,
+  ManagerBonusInput, TimedMultiplierInput, ImportanceTierInput, EventSettingsInput,
+} from '../contracts/events.ts';
 
 const actor = () => session.getActor();
 
@@ -96,3 +104,19 @@ export async function listSimulationTargets(): Promise<AdminUserOptionDTO[]> {
 export async function listRecentAwards(): Promise<Array<{ id: string; userName: string; points: number; reason: string; sourceId: string; createdAt: string; reversed: boolean }>> {
   return settings.listRecentAwards(prisma, await actor());
 }
+
+// ---- scoped event management and volunteering
+export async function getEventsPage() { return events.listEvents(prisma, await actor()); }
+export async function getEventDetail(eventId: string) { return events.getEvent(prisma, await actor(), eventId); }
+export async function listEventVolunteerOptions(eventId: string) { return events.listEventUsers(prisma, await actor(), eventId); }
+export async function createEvent(input: CreateEventInput) { return events.createEvent(prisma, await actor(), input); }
+export async function setEventStatus(input: EventStatusInput) { return events.setEventStatus(prisma, await actor(), input); }
+export async function assignVolunteer(input: AssignVolunteerInput) { return events.assignVolunteer(prisma, await actor(), input); }
+export async function submitTime(input: SubmitTimeInput) { return work.submitTime(prisma, await actor(), input); }
+export async function reviewTime(input: ReviewTimeInput) { return work.reviewTime(prisma, await actor(), input); }
+export async function awardManagerBonus(input: ManagerBonusInput) { return rewards.awardManagerBonus(prisma, await actor(), input); }
+export async function createTimedMultiplier(input: TimedMultiplierInput) { return rewards.addTimedMultiplier(prisma, await actor(), input); }
+export async function getEventAdmin() { return eventSettings.getEventAdmin(prisma, await actor()); }
+export async function updateImportanceTier(input: ImportanceTierInput) { return eventSettings.saveImportanceTier(prisma, await actor(), input); }
+export async function updateEventSettings(input: EventSettingsInput) { return eventSettings.updateEventSettings(prisma, await actor(), input); }
+export async function grantEventManager(userId: string) { await eventSettings.grantEventManager(prisma, await actor(), userId); return { userId }; }

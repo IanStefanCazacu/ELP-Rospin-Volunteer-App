@@ -1,8 +1,10 @@
 # ROSPIN Module 6 — agent execution plan
 
-Status: planning only; implementation has not started.
+Status: the baseline and event-management extension are implemented in the workspace; automated integration and browser verification passed. Live Google/LinkedIn sign-in is a separate provider-dependent gate.
 
-Repository: https://github.com/torjex/code-cokkies-rospin6
+Repository: https://github.com/IanStefanCazacu/ELP-Rospin-Volunteer-App
+
+Previous repository: https://github.com/torjex/code-cokkies-rospin6 (retained locally as remote `torjex`; `origin` points to the new repository).
 
 Workspace: `/home/app/Documents/code cokkies hack`
 
@@ -19,7 +21,7 @@ The user’s decisions override conflicting brief instructions:
 - Hiding a profile also hides identifying information on public credential-verification pages. Minors start hidden.
 - Use editable demo scoring and a restrained ROSPIN space theme. Romanian is the default language; English is supported.
 - Only synthetic activity data and fictional seed profiles belong in the repository. Real OAuth tester identities stay in the local database and must never appear in committed seeds, screenshots, logs, or database exports.
-- No deployment or publication is part of this plan. The repository and provider applications have not yet been verified or configured.
+- No deployment or publication is part of this plan. The local checkout now tracks the new repository; live provider configuration and sign-in still require verification rather than inference from the code.
 
 “Add to LinkedIn” means sharing an earned credential, not synchronizing the numeric points balance. The linked-account prerequisite is a product requirement; it does not grant profile-write capabilities. LinkedIn documents a user-completed form with manual credential entry, so implement copy fields plus Add to profile, without promising autofill or automatic updates. [LinkedIn Add to Profile](https://www.linkedin.com/help/learning/answer/a528030)
 
@@ -286,3 +288,64 @@ Defer: account unlinking/merging, email-verification service, parental-consent v
 If the deadline is tight, simplify visual embellishments and admin ergonomics first. Do not cut OAuth/linking correctness, public privacy enforcement, transaction safety, or the acceptance tests. Report provider-product approval/configuration as an external dependency, not an engineering task the agents can guarantee will finish within the time window.
 
 O delivers the integrated source, checks/results, clean-start instructions, documented auth configuration, brief acceptance steps and five-minute demo, license/dependency list, known issues and next steps. OAuth configuration, live sign-in, and externally reachable verification must never be reported as completed without evidence; local verification URLs are not externally usable LinkedIn proof until a separately authorized hosting step.
+
+## 12. New change request: event managers and volunteer time
+
+This request intentionally extends the original Module 6 scope into event/volunteer administration. It does not imply implementing the full QR check-in module. Preserve the existing OAuth, privacy, ledger, and historical-credential behavior.
+
+Baseline before this extension:
+
+- Credential details already contain a LinkedIn connection/share panel, copy fields, and Add to profile link. The server requires credential ownership and a stored LinkedIn identity. This shares an earned level credential; it does not synchronize a numeric balance to LinkedIn.
+- Seed rules award 40 for event check-in, 30 for a course completion, 30 for a validated game, and 50 for a volunteering shift. These are demo values, not point amounts mandated by the brief.
+- The schema has no Event, EventAssignment, or volunteer time-entry models, no importance weighting, and no dedicated event-manager role. Existing STAFF_EVENIMENT and branch coordinator grants must not silently acquire new manager permissions.
+
+Requested capabilities:
+
+1. A dedicated event-manager permission, assigned by ADMIN through the existing application identity system, using the existing Google/LinkedIn login.
+2. A maximum of two managed events at a time.
+3. Event-specific volunteer assignments and importance/responsibility settings.
+4. A global sixteen-hour maximum per volunteer per business day across all events.
+5. Extra points awarded by a manager only within the manager's authorized volunteer/event scope.
+
+Confirmed policy and implementation choices:
+
+- A manager may have any number of scheduled events, with no more than two overlapping at an instant; adjacent end/start times do not overlap. Include completed historical schedules and exclude cancelled schedules.
+- Importance uses admin-configured point multipliers; initial tiers are Standard ×1, Important ×1.5, Critical ×2. Global base rate starts at 60 points/hour, adjustable by ADMIN from 1 to 60.
+- Daily time is capped at sixteen elapsed hours across every event in Europe/Bucharest. Pending and approved entries reserve the budget, overlaps/future/out-of-event work are rejected, and a single submission is also bounded to sixteen hours. Rejection releases pending time; a ledger reversal does not release approved time.
+- Volunteers submit completed intervals; the event manager approves or rejects with a reason. Submission snapshots pricing and award computation. Approval commits work review, ledger, achievements and audit together.
+- Managers may grant a one-off bonus or a prospective timed multiplier on their own event assignments, with a reason and no self-award. Initial ADMIN-editable limits are 200 per bonus, 1,000 manager bonus points/day across events, a ×3 temporary multiplier, and a 24-hour boost window. Boosts cannot stack and must remain inside the event. These numeric reward defaults are implementation choices; the sixteen-hour cap and two-event overlap cap are fixed user requirements.
+- Levels run from 1 through 100. Transition cost is 100 points plus 25 per preceding transition: thresholds 0,100,225,375,…131175. Production updates require all 100 levels and increasing marginal costs. Credential snapshots remain immutable; initial milestones are 2,5,10,20,50,100.
+
+Implemented technical contracts:
+
+- Module-owned Event, EventAssignment, VolunteerTimeEntry, ImportanceTier, EventSettings, ManagerBonus and TimedMultiplier records carry explicit states, foreign keys, uniqueness, manager ownership, and server-side validation. EVENT_MANAGER extends the role enum compatibly; existing common fields and roles remain intact.
+- Enforce event allocation and any overlap rule inside a database transaction with a stable manager lock; counting then inserting without a shared lock is insufficient under concurrent requests. Define a global lock order where operations touch both manager and volunteer rows.
+- Treat importance and scoring settings as versioned data. If importance changes earnings, preserve the effective rate/weight on approved work so later edits cannot rewrite history. Calculate using integer minutes and fixed-point weights with a documented rounding rule; splitting one shift into multiple entries must not increase points.
+- Validate start/end order, event membership, overlapping time entries, timezone/day boundaries, cross-midnight work, and the chosen aggregate daily cap. Reuse the business timezone and per-volunteer serialization strategy. Do not equate the existing positive-points dailyCap with an hours cap.
+- Award work-related points only from authorized, validated time approval. Commit the approval, ledger entry, award metadata, achievements, and audit together; retries must not pay twice. Prevent awarding a shift's legacy fixed points in addition to its new time-based points unless explicitly intended.
+- The existing ledger validates points against a fixed PointRule amount. Hourly/weighted awards and bounded discretionary bonuses therefore require an explicit pricing-mode extension and trusted server calculation, not bypassing RULE_CHANGED or exposing arbitrary awardPoints to the browser. Preserve the common positional signature and extract a private transaction-aware writer if necessary to avoid separately committed nested transactions.
+- Manager bonuses require a unique bonus operation, assigned volunteer and owned event, positive integer amount, reason, configured budget/cap, and no self-award. Scope, allowance consumption, ledger write, and audit are checked atomically. Duplicate retries do not consume allowance twice. Reversals do not replenish manager bonus allowance.
+- Existing global ADMIN privileges remain separate. Event-manager access must not permit global scoring edits, other managers' events, unrelated accounts, role grants, or identity management.
+
+Extension agent dispatch (supersedes the original lane file allocation only for this wave):
+
+| Owner | Scope |
+| --- | --- |
+| O | Final policy decisions, schema/migrations/DB grants, shared DTOs/errors, mutation adapters, integration gates |
+| A | New event/assignment/time services and concurrency/day-boundary integration tests |
+| B | Pricing-mode extension, scoped manager authorization and bonus service, ledger/approval atomicity tests |
+| C | Manager dashboard, event volunteer assignments, importance controls, time and bonus forms, RO/EN and browser flows |
+
+Freeze A/B's shared transaction interface and file ownership before dispatch. Gate the work with tests for simultaneous attempts to exceed two events; unauthorized cross-manager access; duplicate/overlapping/cross-midnight time; global daily limits; historical weighting; bonus budget races; approval/bonus rollback on audit failure; and retained LinkedIn/privacy/credential behavior.
+
+Acceptance evidence is recorded in the implementation handoff after final integrated checks; do not infer real provider login success from test-only seeded sessions. See README for the operational manager/volunteer flow and scoring configuration.
+
+## 13. Extension verification — December 12, 2026
+
+- Prisma schema validation passed. Migration 0004 and restricted-runtime grants applied successfully to the local development database; fictional seeds re-run safely with 100 levels.
+- TypeScript checking passed.
+- Complete Vitest suite: 14 files, 203 tests passed, including real-PostgreSQL concurrency, idempotency, privacy, pricing snapshots, reversal and audit-rollback tests.
+- Production-build Playwright suite: 20 tests passed, including the manager→volunteer→approval→bonus→timed-multiplier flow, unauthorized access, 100-level editor pagination, translations and 360 px layouts.
+- Manager detail and mobile manager/admin screenshots visually inspected; no clipping or horizontal overflow observed.
+- Tests use isolated databases and fictional session injection through the test CLI, not a public login bypass. Real provider sign-in and externally reachable LinkedIn verification remain unverified by these tests.
+- No commit, push or deployment performed. An unrelated concurrent change to OAuth error diagnostics was left intact.

@@ -1,6 +1,6 @@
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
-import { levelFor, progressFor, validateLevels, type LevelSnapshot } from '../levels.ts';
+import { defaultLevelThresholds, levelFor, progressFor, validateLevels, validateProductionLevels, type LevelSnapshot } from '../levels.ts';
 import { badgesToIssue, parseBadgeRule, type BadgeDefinition, type EligibleActivity } from '../badges.ts';
 import { isWellFormedPublicId, milestonesToIssue, newPublicId } from '../credentials.ts';
 import { DomainError } from '../../../contracts/index.ts';
@@ -56,6 +56,23 @@ test('level set validation', () => {
   assert.equal(code(() => validateLevels([LEVELS[0], { ...LEVELS[1], labelEn: ' ' }])), 'VALIDATION_FAILED');
   assert.equal(code(() => validateLevels([LEVELS[0], { ...LEVELS[1], id: 'L1' }])), 'VALIDATION_FAILED');
   assert.equal(code(() => validateLevels([LEVELS[0], { ...LEVELS[1], threshold: 99.5 }])), 'VALIDATION_FAILED');
+});
+
+test('production progression covers levels 1 to 100 and increases every transition cost', () => {
+  const thresholds = defaultLevelThresholds();
+  const levels = thresholds.map((threshold, index) => ({ ...LEVELS[0], id: `L${index + 1}`, number: index + 1, threshold }));
+  assert.equal(validateProductionLevels(levels).length, 100);
+  assert.deepEqual(thresholds.slice(0, 4), [0, 100, 225, 375]);
+  assert.equal(thresholds[99], 131175);
+  assert.equal(levelFor(131175, levels).number, 100);
+  assert.equal(progressFor(999999, levels).next, null);
+  assert.equal(code(() => validateProductionLevels(LEVELS)), 'VALIDATION_FAILED');
+  // Strictly increasing totals alone are insufficient: each marginal cost must increase too.
+  const flatCosts = levels.map((level, index) => ({ ...level, threshold: index * 100 }));
+  assert.equal(code(() => validateProductionLevels(flatCosts)), 'VALIDATION_FAILED');
+  const descendingCost = levels.map((level) => ({ ...level }));
+  descendingCost[2].threshold = 190;
+  assert.equal(code(() => validateProductionLevels(descendingCost)), 'VALIDATION_FAILED');
 });
 
 test('a single large award issues every jumped milestone, in order, once', () => {

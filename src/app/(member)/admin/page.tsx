@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import {
   getAccountStatus, listLevels, listPointRules, listRecentAwards, listSimulationTargets,
 } from '../../../server/api.ts';
@@ -35,6 +36,7 @@ export default async function AdminPage() {
     <div className="stack">
       <h1>{t('admin.title')}</h1>
       <p className="muted">{t('admin.intro')}</p>
+      <Link className="button" href="/admin/events">{t('events.adminHeading')}</Link>
 
       <section className="card stack" aria-labelledby="sim-heading">
         <h2 id="sim-heading">{t('admin.simHeading')}</h2>
@@ -45,7 +47,7 @@ export default async function AdminPage() {
           : (
             <SimulatorForm
               targets={targets.data.map((u) => ({ id: u.id, name: u.name }))}
-              rules={rules.data.map((r) => ({
+              rules={rules.data.filter((r) => !r.pricingMode || r.pricingMode === 'FIXED').map((r) => ({
                 code: r.code,
                 label: `${pickLocalized(r, 'label', locale)} (${formatSignedPoints(r.points, locale)})`,
                 enabled: r.enabled,
@@ -80,7 +82,7 @@ export default async function AdminPage() {
         <p className="muted">{t('admin.rulesNote')}</p>
         {!rules.ok ? <ErrorState code={rules.code} t={t} headingLevel={2} />
           : rules.data.length === 0 ? <p>{t('admin.noRules')}</p>
-          : rules.data.map((r) => <RuleEditor key={`${r.code}:${r.version}`} rule={r} />)}
+          : rules.data.filter((r) => !r.pricingMode || r.pricingMode === 'FIXED').map((r) => <RuleEditor key={`${r.code}:${r.version}`} rule={r} />)}
       </section>
 
       <section className="card stack" aria-labelledby="levels-heading">

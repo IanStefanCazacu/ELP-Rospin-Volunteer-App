@@ -168,7 +168,7 @@ describe('actor resolution and guards', () => {
   test('account status is minimal and available to pending users', async () => {
     const u = await user('PENDING_AGE');
     const s = await getAccountStatusFor(db.prisma, u.actor);
-    expect(s).toEqual({ userId: u.userId, name: u.name, onboardingStatus: 'PENDING_AGE', linkedProviders: ['google'], isAdmin: false });
+    expect(s).toEqual({ userId: u.userId, name: u.name, onboardingStatus: 'PENDING_AGE', linkedProviders: ['google'], isAdmin: false, isEventManager: false });
     expect(await getOwnProfileSettings(db.prisma, u.actor)).toEqual({ profilePublic: false, onboardingStatus: 'PENDING_AGE' });
   });
 });

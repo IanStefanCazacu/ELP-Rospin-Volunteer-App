@@ -35,6 +35,13 @@ interface StoredTx {
   id: string; userId: string; points: number; reason: string; source: string; sourceId: string; idempotencyKey: string;
 }
 
+/** Private server integration path; never expose this amount-taking primitive as an action. */
+export interface VariablePricingContext {
+  mode: 'HOURLY' | 'MANUAL';
+  /** Current rule version at approval; historical hourly pricing stays in immutable work evidence. */
+  expectedRuleVersion: number;
+}
+
 export function createLedger(db: Db, ctx: LedgerContext) {
   return {
     awardPoints: (userId: string, points: number, reason: string, source: string, sourceId: string, idempotencyKey: string) =>
@@ -62,7 +69,21 @@ async function awardPointsImpl(db: Db, ctx: LedgerContext, payload: AwardPayload
   }
 }
 
-async function awardInTransaction(tx: Tx, ctx: LedgerContext, payload: AwardPayload, idempotencyKey: string): Promise<AwardResult> {
+/**
+ * Used only by trusted adapters after deriving variable points from validated work evidence
+ * or a bounded manager bonus. Historical work keeps its submitted pricing after config edits;
+ * the current rule still governs enablement, source, mode and the positive daily budget.
+ * Kept inside the caller's transaction so its work/bonus evidence and ledger commit together.
+ * It shares the exact replay, cap, audit and achievement behavior of fixed awards.
+ */
+export async function applyVariableAwardInTransaction(
+  tx: Tx, ctx: LedgerContext, payload: AwardPayload, idempotencyKey: string, pricing: VariablePricingContext,
+): Promise<AwardResult> {
+  validateAwardArgs({ ...payload, idempotencyKey });
+  return awardInTransaction(tx, ctx, payload, idempotencyKey, pricing);
+}
+
+async function awardInTransaction(tx: Tx, ctx: LedgerContext, payload: AwardPayload, idempotencyKey: string, pricing?: VariablePricingContext): Promise<AwardResult> {
   await lockActiveUser(tx, payload.userId);
 
   // Replay comparison happens before any current-rule evaluation (inv. 10).
@@ -79,7 +100,7 @@ async function awardInTransaction(tx: Tx, ctx: LedgerContext, payload: AwardPayl
   if (rule.source !== payload.source) {
     throw new DomainError('VALIDATION_FAILED', 'source does not match the rule', { rule: rule.code });
   }
-  checkRuleForAward(rule, payload.points, ctx.expectedRuleVersion ?? rule.version);
+  checkRuleForAward(rule, payload.points, pricing?.expectedRuleVersion ?? ctx.expectedRuleVersion ?? rule.version, pricing?.mode);
 
   // One wall-clock instant, captured after the lock, for createdAt and the cap window (inv. 9).
   const [{ now }] = await tx.$queryRaw<Array<{ now: Date }>>`SELECT clock_timestamp() AS now`;
@@ -150,7 +171,7 @@ async function findByKey(tx: Tx | Db, idempotencyKey: string): Promise<StoredTx 
 
 async function lockRule(tx: Tx, code: string): Promise<PointRuleSnapshot> {
   const rows = await tx.$queryRaw<PointRuleSnapshot[]>`
-    SELECT "id", "code", "source", "points", "enabled", "dailyCap", "version"
+    SELECT "id", "code", "source", "points", "enabled", "dailyCap", "version", "pricingMode"
     FROM "PointRule" WHERE "code" = ${code} FOR SHARE`;
   if (rows.length === 0) throw new DomainError('VALIDATION_FAILED', 'no point rule for this reason', { reason: code });
   return rows[0];
