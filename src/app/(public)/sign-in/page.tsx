@@ -4,6 +4,7 @@ import { getAccountStatus } from '../../../server/api.ts';
 import { getT } from '../../../i18n/server.ts';
 import { load } from '../../_lib/load.ts';
 import { signInErrorKey } from '../../../view-models/errors.ts';
+import { DebugSkipLogin } from './DebugSkipLogin.tsx';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
@@ -38,6 +39,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         <a className="button button--block" href="/api/auth/signin/linkedin" data-testid="sign-in-linkedin">
           {t('signIn.linkedin')}
         </a>
+        <DebugSkipLogin />
       </div>
       <p className="muted small">{t('signIn.note')}</p>
     </section>
