@@ -15,9 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AccountsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { t } = await getT();
-  const query = await searchParams;
-  const link = linkResult(query.link);
-  const welcomeCode = query.welcome === 'code';
+  const link = linkResult((await searchParams).link);
   const status = await load(getAccountStatus);
   if (!status.ok) {
     redirectForSessionCode(status.code);
@@ -30,7 +28,6 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
     <div className="stack narrow">
       <h1>{t('accounts.title')}</h1>
       <p>{t('accounts.intro')}</p>
-      {welcomeCode && !link ? <p className="alert alert--info" role="status" data-testid="welcome-code">{t('accounts.welcomeCode')}</p> : null}
       <LinkResultNotice result={link} t={t} />
       <section className="card" aria-labelledby="providers-heading">
         <h2 id="providers-heading" className="visually-hidden">{t('accounts.listLabel')}</h2>

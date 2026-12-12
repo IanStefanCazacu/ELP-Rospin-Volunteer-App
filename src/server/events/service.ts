@@ -33,12 +33,12 @@ export async function listEvents(db: Db, actorOrNull: ActorContext | null): Prom
 
 /** Contact details and code eligibility: for managers/admins of the event only. */
 function managerView(canManage: boolean, user: {
-  email?: string; roles?: Array<{ role: string }>; volunteerContact?: { phone: string } | null; _count?: { identities: number };
+  email?: string; roles?: Array<{ role: string }>; volunteerContact?: { phone: string } | null;
 }): { contact: { email: string; phone: string | null } | null; canIssueCode: boolean } {
   if (!canManage || user.email === undefined) return { contact: null, canIssueCode: false };
   return {
     contact: { email: user.email, phone: user.volunteerContact?.phone ?? null },
-    canIssueCode: codeEligible({ hasContact: !!user.volunteerContact, identityCount: user._count?.identities ?? 1, roles: (user.roles ?? []).map((r) => r.role) }),
+    canIssueCode: codeEligible({ hasContact: !!user.volunteerContact, roles: (user.roles ?? []).map((r) => r.role) }),
   };
 }
 
@@ -53,8 +53,7 @@ export async function getEvent(db: Db | Tx, actorOrNull: ActorContext | null, ev
   const [assignments, tiers, settings] = await Promise.all([
     db.eventAssignment.findMany({ where: { eventId, ...(canManage ? {} : { userId: actor.userId }) },
       include: { user: { select: { name: true, ...(canManage ? {
-          email: true, roles: { select: { role: true } }, volunteerContact: { select: { phone: true } },
-          _count: { select: { identities: true } } } : {}) } }, tier: true,
+          email: true, roles: { select: { role: true } }, volunteerContact: { select: { phone: true } } } : {}) } }, tier: true,
         timeEntries: { orderBy: { createdAt: 'desc' }, take: 200 },
         bonuses: { orderBy: { createdAt: 'desc' }, take: 100 },
         multipliers: { orderBy: { startsAt: 'desc' }, take: 100 } }, orderBy: { createdAt: 'asc' } }),

@@ -1,12 +1,12 @@
 /**
- * POST /api/auth/code — sign in with a one-time code issued by an event manager.
+ * POST /api/auth/code — sign in with the personal code an event manager issued (reusable).
  * Same-origin form post (`<form method="post" action="/api/auth/code">`, field `code`). On success
- * sets the session cookie and sends the volunteer to connect Google or LinkedIn; every failure
- * (unknown, expired, used, revoked) gives the same `?authError=CODE_INVALID`.
+ * sets the session cookie and continues to the dashboard (connecting Google/LinkedIn is optional);
+ * every failure (unknown, replaced, ineligible) gives the same `?authError=CODE_INVALID`.
  */
 import { NextResponse, type NextRequest } from 'next/server';
 import { prisma } from '@/server/db';
-import { DEFAULT_LINK_RETURN_PATH, SIGN_IN_PAGE, appOrigin } from '@/server/auth/config';
+import { DEFAULT_SIGN_IN_RETURN_PATH, SIGN_IN_PAGE, appOrigin } from '@/server/auth/config';
 import { isSameOriginRequest } from '@/server/auth/same-origin';
 import { sessionCookie } from '@/server/auth/session';
 import { redeemSignInCode } from '@/server/volunteers/service';
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
   }
   if (!result) return fail('CODE_INVALID');
   const cookie = sessionCookie(result.token, result.expiresAt);
-  const res = NextResponse.redirect(`${origin}${DEFAULT_LINK_RETURN_PATH}?welcome=code`, { status: 303, headers: noStore });
+  const res = NextResponse.redirect(`${origin}${DEFAULT_SIGN_IN_RETURN_PATH}`, { status: 303, headers: noStore });
   res.cookies.set(cookie.name, cookie.value, cookie.options);
   return res;
 }

@@ -113,7 +113,7 @@ test('admin volunteering settings and 100 levels are usable on mobile; member ca
   await expect(member.locator('[data-error-code="FORBIDDEN"]')).toBeVisible();
 });
 
-test('manager adds a new volunteer with a one-time code; the code signs in once and leads to connecting a provider', async ({ browser }) => {
+test('manager adds a new volunteer with a personal code; the code is reusable until replaced, no provider needed', async ({ browser }) => {
   const manager = await pageAs(browser, 'manager');
   const start = new Date(); start.setDate(start.getDate() + 40); start.setHours(9, 0, 0, 0);
   const end = new Date(start.getTime() + 6 * 3600000);
@@ -147,29 +147,33 @@ test('manager adds a new volunteer with a one-time code; the code signs in once 
   await expect(card.getByTestId('volunteer-contact')).toContainText(email);
   await expect(card.getByTestId('volunteer-contact')).toContainText('+40700000123');
 
-  // A fresh browser signs in with the code (typed in lower case with a space).
-  const context = await browser.newContext({ baseURL: BASE_URL });
-  await context.addCookies([{ name: 'NEXT_LOCALE', value: 'en', url: BASE_URL }]);
-  const volunteer = await context.newPage();
-  await volunteer.goto('/sign-in');
-  await volunteer.getByLabel('Sign-in code', { exact: true }).fill(code.toLowerCase().replace('-', ' '));
-  await volunteer.getByRole('button', { name: 'Sign in with code' }).click();
-  await expect(volunteer).toHaveURL(/\/settings\/accounts\?welcome=code$/);
-  await expect(volunteer.getByTestId('welcome-code')).toBeVisible();
+  // A fresh browser signs in with the code (typed in lower case with a space): straight to the dashboard.
+  const signInWithCode = async (value: string) => {
+    const context = await browser.newContext({ baseURL: BASE_URL });
+    await context.addCookies([{ name: 'NEXT_LOCALE', value: 'en', url: BASE_URL }]);
+    const page = await context.newPage();
+    await page.goto('/sign-in');
+    await page.getByLabel('Sign-in code', { exact: true }).fill(value);
+    await page.getByRole('button', { name: 'Sign in with code' }).click();
+    return page;
+  };
+  const volunteer = await signInWithCode(code.toLowerCase().replace('-', ' '));
+  await expect(volunteer).toHaveURL(/\/dashboard$/);
   await volunteer.goto('/events');
   await expect(volunteer.getByText(/Code onboarding/).first()).toBeVisible();
 
-  // The same code does not work a second time.
-  const again = await browser.newContext({ baseURL: BASE_URL });
-  await again.addCookies([{ name: 'NEXT_LOCALE', value: 'en', url: BASE_URL }]);
-  const second = await again.newPage();
-  await second.goto('/sign-in');
-  await second.getByLabel('Sign-in code', { exact: true }).fill(code);
-  await second.getByRole('button', { name: 'Sign in with code' }).click();
-  await expect(second.getByTestId('sign-in-error')).toContainText('not valid');
+  // The same code works again later (e.g. another device, a future event).
+  const again = await signInWithCode(code);
+  await expect(again).toHaveURL(/\/dashboard$/);
 
-  // A new code can be generated after the fact; it replaces the old one.
+  // A new code replaces the old one.
   await card.getByText('Generate a new sign-in code').first().click();
   await card.getByTestId('issue-code').click();
-  await expect(card.getByTestId('sign-in-code')).toHaveText(/^[A-Z2-9]{5}-[A-Z2-9]{5}$/);
+  const newCode = (await card.getByTestId('sign-in-code').innerText()).trim();
+  expect(newCode).toMatch(/^[A-Z2-9]{5}-[A-Z2-9]{5}$/);
+  expect(newCode).not.toBe(code);
+  const refused = await signInWithCode(code);
+  await expect(refused.getByTestId('sign-in-error')).toContainText('not valid');
+  const accepted = await signInWithCode(newCode);
+  await expect(accepted).toHaveURL(/\/dashboard$/);
 });

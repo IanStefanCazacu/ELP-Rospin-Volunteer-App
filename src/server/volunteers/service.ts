@@ -14,15 +14,14 @@ import { localDateOf } from '../points/business-day.ts';
 import { codeEligible } from './eligibility.ts';
 
 /**
- * Manager-created volunteer accounts and one-time sign-in codes.
+ * Manager-created volunteer accounts and their personal sign-in codes.
  *
- * A code signs its account in once, then the volunteer connects Google or LinkedIn for later
- * sign-ins. Codes exist only for accounts created here (VolunteerContact row) that have no provider
- * identity and no role beyond VOLUNTAR/PARTICIPANT, so a manager can never use a code to sign in as
- * someone who already has a real login or any privileged role.
+ * The code is the volunteer's reusable way to sign in, for this and future events; connecting
+ * Google or LinkedIn is optional (LinkedIn is needed only to add credentials to a LinkedIn profile).
+ * A code stays valid until the manager issues a new one. Codes exist only for accounts created here
+ * (VolunteerContact row) with no role beyond VOLUNTAR/PARTICIPANT, so a manager can never use a code
+ * to sign in as a self-registered user or as anyone with a privileged role.
  */
-
-export const SIGN_IN_CODE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 /** 32 symbols without look-alikes (no I, O, 0, 1); 10 symbols = 50 bits. */
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const CODE_LENGTH = 10;
@@ -42,12 +41,11 @@ export function normalizeCode(input: string): string | null {
 const hashCode = (raw: string) => sha256Hex(`rospin-sign-in-code:${raw}`);
 
 async function issueCode(tx: Tx, userId: string, issuerId: string, now: Date): Promise<SignInCodeDTO> {
-  await tx.signInCode.updateMany({ where: { userId, consumedAt: null, revokedAt: null }, data: { revokedAt: now } });
+  await tx.signInCode.updateMany({ where: { userId, revokedAt: null }, data: { revokedAt: now } });
   const raw = generateCode();
-  const expiresAt = new Date(now.getTime() + SIGN_IN_CODE_TTL_MS);
-  const row = await tx.signInCode.create({ data: { codeHash: hashCode(raw), userId, createdById: issuerId, createdAt: now, expiresAt } });
+  const row = await tx.signInCode.create({ data: { codeHash: hashCode(raw), userId, createdById: issuerId, createdAt: now, expiresAt: null } });
   await writeAudit(tx, { actorId: issuerId, action: 'volunteer.code_issued', entity: 'SignInCode', entityId: row.id, details: { userId } });
-  return { code: formatCode(raw), expiresAt: expiresAt.toISOString() };
+  return { code: formatCode(raw) };
 }
 
 function isUniqueViolation(e: unknown): boolean {
@@ -102,7 +100,7 @@ export async function createVolunteerAccount(
 }
 
 
-/** Issues a new one-time code (revoking unused ones) for a volunteer the actor may manage. */
+/** Issues a new personal code for a volunteer the actor may manage; the previous code stops working. */
 export async function issueSignInCode(
   db: Db, actorOrNull: ActorContext | null, raw: { userId: string }, now: Date = new Date(),
 ): Promise<SignInCodeDTO> {
@@ -116,7 +114,6 @@ export async function issueSignInCode(
       where: { id: parsed.data.userId },
       select: {
         id: true, roles: { select: { role: true } }, volunteerContact: { select: { createdById: true } },
-        _count: { select: { identities: true } },
         eventAssignments: { select: { event: { select: { managerId: true, branch: true } } } },
       },
     });
@@ -124,16 +121,16 @@ export async function issueSignInCode(
     const inScope = isGlobalAdmin(actor) || target.volunteerContact?.createdById === actor.userId
       || target.eventAssignments.some((a) => canManageEvent(actor, a.event));
     if (!inScope) throw new DomainError('FORBIDDEN', 'not a volunteer of your events');
-    if (!codeEligible({ hasContact: !!target.volunteerContact, identityCount: target._count.identities, roles: target.roles.map((r) => r.role) })) {
-      throw new DomainError('CODE_NOT_ALLOWED', 'codes are only for manager-created volunteer accounts without a provider login');
+    if (!codeEligible({ hasContact: !!target.volunteerContact, roles: target.roles.map((r) => r.role) })) {
+      throw new DomainError('CODE_NOT_ALLOWED', 'codes are only for manager-created volunteer accounts');
     }
     return issueCode(tx, target.id, actor.userId, now);
   });
 }
 
 /**
- * Consumes a code and opens a session for its account (provider null). Null for every failure —
- * unknown, mistyped, expired, revoked, used, or the account meanwhile connected a provider — so
+ * Opens a session (provider null) for the account of a valid code; the code stays valid. Null for
+ * every failure (unknown, mistyped, expired, replaced, or the account is no longer eligible), so
  * the response never tells which.
  */
 export async function redeemSignInCode(
@@ -143,14 +140,15 @@ export async function redeemSignInCode(
   if (!raw) return null;
   return db.$transaction(async (tx) => {
     const code = await tx.signInCode.findUnique({ where: { codeHash: hashCode(raw) } });
-    if (!code || code.consumedAt || code.revokedAt || code.expiresAt <= now) return null;
+    if (!code || code.revokedAt || (code.expiresAt && code.expiresAt <= now)) return null;
     const target = await tx.user.findUnique({ where: { id: code.userId },
-      select: { roles: { select: { role: true } }, volunteerContact: { select: { userId: true } }, _count: { select: { identities: true } } } });
-    if (!target || !codeEligible({ hasContact: !!target.volunteerContact, identityCount: target._count.identities, roles: target.roles.map((r) => r.role) })) {
-      await tx.signInCode.updateMany({ where: { id: code.id, consumedAt: null, revokedAt: null }, data: { revokedAt: now } });
+      select: { roles: { select: { role: true } }, volunteerContact: { select: { userId: true } } } });
+    if (!target || !codeEligible({ hasContact: !!target.volunteerContact, roles: target.roles.map((r) => r.role) })) {
+      await tx.signInCode.updateMany({ where: { id: code.id, revokedAt: null }, data: { revokedAt: now } });
       return null;
     }
-    const used = await tx.signInCode.updateMany({ where: { id: code.id, consumedAt: null, revokedAt: null }, data: { consumedAt: now } });
+    // Conditional: a code replaced concurrently does not open a session.
+    const used = await tx.signInCode.updateMany({ where: { id: code.id, revokedAt: null }, data: { lastUsedAt: now } });
     if (used.count !== 1) return null;
     const session = await createSession(tx, code.userId, null, now);
     await writeAudit(tx, { actorId: code.userId, action: 'auth.code_sign_in', entity: 'SignInCode', entityId: code.id, details: {} });

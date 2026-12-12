@@ -89,7 +89,7 @@ export interface EventAssignmentDTO {
   id: string; userId: string; userName: string; tier: ImportanceTierDTO;
   /** Managers and admins only (null for the volunteer's own view). */
   contact: { email: string; phone: string | null } | null;
-  /** True when a manager may issue a one-time sign-in code for this volunteer. */
+  /** True when a manager may issue a (new) personal sign-in code for this volunteer. */
   canIssueCode: boolean;
   isViewer: boolean; timeEntries: TimeEntryDTO[]; bonuses: BonusDTO[]; multipliers: MultiplierDTO[];
 }
@@ -106,8 +106,8 @@ export interface EventAdminDTO {
   users: Array<{ id: string; name: string; isEventManager: boolean }>;
 }
 
-/** A one-time sign-in code, shown to the manager once; only its hash is stored. */
-export interface SignInCodeDTO { code: string; expiresAt: string }
+/** A volunteer's personal sign-in code, shown to the manager once; only its hash is stored. */
+export interface SignInCodeDTO { code: string }
 export interface AddedVolunteerDTO extends SignInCodeDTO {
   userId: string; name: string;
   onboardingStatus: 'ACTIVE' | 'BLOCKED_CONSENT';

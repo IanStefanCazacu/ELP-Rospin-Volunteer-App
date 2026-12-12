@@ -47,6 +47,7 @@ describe('creating volunteer accounts', () => {
     expect(JSON.stringify(audit)).not.toMatch(/Ioana|example\.com|712|2000-05-17/);
     // Only the hash is stored.
     const raw = normalizeCode(v.code)!;
+    expect(raw).toHaveLength(10);
     expect(JSON.stringify(await db.prisma.signInCode.findMany({ where: { userId: v.userId } }))).not.toContain(raw);
   });
 
@@ -70,52 +71,64 @@ describe('creating volunteer accounts', () => {
   });
 });
 
-describe('one-time sign-in codes', () => {
-  test('a code signs in once (session without provider); typed with spaces/lowercase works', async () => {
+describe('personal sign-in codes', () => {
+  test('the code signs in repeatedly (sessions without provider); typed with spaces/lowercase works', async () => {
     const v = await createVolunteerAccount(db.prisma, mgr, volunteer(), NOW);
     const typed = ` ${v.code.toLowerCase().replace('-', ' ')} `;
-    const session = await redeemSignInCode(db.prisma, typed, NOW);
-    expect(session?.userId).toBe(v.userId);
-    const actor = await resolveActor(db.prisma, session!.token, NOW);
-    expect(actor?.userId).toBe(v.userId);
-    const row = await db.prisma.session.findFirstOrThrow({ where: { userId: v.userId } });
-    expect(row.authProvider).toBeNull();
-    expect(await redeemSignInCode(db.prisma, v.code, NOW)).toBeNull(); // used
+    const first = await redeemSignInCode(db.prisma, typed, NOW);
+    expect(first?.userId).toBe(v.userId);
+    expect((await resolveActor(db.prisma, first!.token, NOW))?.userId).toBe(v.userId);
+    // Months later, for another event: the same code still works.
+    const later = await redeemSignInCode(db.prisma, v.code, new Date(NOW.getTime() + 200 * 86_400_000));
+    expect(later?.userId).toBe(v.userId);
+    expect(later?.token).not.toBe(first?.token);
+    const sessions = await db.prisma.session.findMany({ where: { userId: v.userId } });
+    expect(sessions).toHaveLength(2);
+    expect(sessions.every((x) => x.authProvider === null)).toBe(true);
+    const row = await db.prisma.signInCode.findFirstOrThrow({ where: { userId: v.userId } });
+    expect(row.expiresAt).toBeNull();
+    expect(row.lastUsedAt?.toISOString()).toBe(new Date(NOW.getTime() + 200 * 86_400_000).toISOString());
   });
 
-  test('expired, revoked (by a newer code), unknown and malformed codes fail alike', async () => {
+  test('a new code replaces the old one; unknown and malformed codes fail alike', async () => {
     const v = await createVolunteerAccount(db.prisma, mgr, volunteer(), NOW);
-    expect(await redeemSignInCode(db.prisma, v.code, new Date(NOW.getTime() + 8 * 86_400_000))).toBeNull();
-    const e = await event();
-    await assignVolunteer(db.prisma, mgr, { eventId: e.id, userId: v.userId, tierId: 'tier_standard' });
-    const second = await issueSignInCode(db.prisma, mgr, { userId: v.userId }, NOW);
-    expect(await redeemSignInCode(db.prisma, v.code, NOW)).toBeNull(); // revoked by the new one
+    const second = await issueSignInCode(db.prisma, mgr, { userId: v.userId }, NOW); // creator may reissue
+    expect(await redeemSignInCode(db.prisma, v.code, NOW)).toBeNull();
     expect(await redeemSignInCode(db.prisma, formatCode('ABCDEFGHJK'), NOW)).toBeNull();
     expect(await redeemSignInCode(db.prisma, 'not a code', NOW)).toBeNull();
     expect((await redeemSignInCode(db.prisma, second.code, NOW))?.userId).toBe(v.userId);
+    expect(await db.prisma.signInCode.count({ where: { userId: v.userId, revokedAt: null } })).toBe(1);
   });
 
-  test('concurrent redemption of one code opens exactly one session', async () => {
+  test('a code replaced at the same moment does not open a session', async () => {
     const v = await createVolunteerAccount(db.prisma, mgr, volunteer(), NOW);
-    const results = await Promise.allSettled([1, 2, 3, 4].map(() => redeemSignInCode(db.prisma, v.code, NOW)));
-    const sessions = results.filter((r) => r.status === 'fulfilled' && r.value).length;
-    expect(sessions).toBe(1);
-    expect(await db.prisma.session.count({ where: { userId: v.userId } })).toBe(1);
+    const [redeemed, reissued] = await Promise.allSettled([
+      redeemSignInCode(db.prisma, v.code, NOW), issueSignInCode(db.prisma, mgr, { userId: v.userId }, NOW),
+    ]);
+    expect(reissued.status).toBe('fulfilled');
+    // Either the sign-in happened before the replacement, or it was refused — never after it.
+    if (redeemed.status === 'fulfilled' && redeemed.value) {
+      const used = await db.prisma.signInCode.findFirstOrThrow({ where: { userId: v.userId, lastUsedAt: { not: null } } });
+      expect(used.lastUsedAt!.getTime()).toBeLessThanOrEqual(used.revokedAt!.getTime());
+    }
+    expect(await redeemSignInCode(db.prisma, v.code, NOW)).toBeNull();
   });
 
-  test('no codes for accounts with a provider login, privileged roles, or not created by a manager', async () => {
+  test('connecting Google or LinkedIn keeps the code working', async () => {
     const v = await createVolunteerAccount(db.prisma, mgr, volunteer(), NOW);
-    await db.prisma.identity.create({ data: { userId: v.userId, provider: 'google', subject: `g-${v.userId}` } });
-    expect(await codeOf(issueSignInCode(db.prisma, mgr, { userId: v.userId }, NOW))).toBe('CODE_NOT_ALLOWED');
-    expect(await redeemSignInCode(db.prisma, v.code, NOW)).toBeNull(); // the outstanding code also stops working
+    await db.prisma.identity.create({ data: { userId: v.userId, provider: 'linkedin', subject: `li-${v.userId}` } });
+    expect((await redeemSignInCode(db.prisma, v.code, NOW))?.userId).toBe(v.userId);
+    expect((await issueSignInCode(db.prisma, mgr, { userId: v.userId }, NOW)).code).toMatch(/^[A-Z2-9]{5}-[A-Z2-9]{5}$/);
+  });
 
-    // A seeded/self-registered account assigned to the manager's event: no contact row → no code.
+  test('no codes for self-registered/seeded accounts or anyone with a privileged role', async () => {
+    // A self-registered/seeded account assigned to the manager's event: no contact row → no code.
     const other = await createUser(db);
     const e = await event();
     await assignVolunteer(db.prisma, mgr, { eventId: e.id, userId: other.userId, tierId: 'tier_standard' });
     expect(await codeOf(issueSignInCode(db.prisma, mgr, { userId: other.userId }, NOW))).toBe('CODE_NOT_ALLOWED');
 
-    // Privileged role added later → no code (a manager can never sign in as an admin).
+    // Privileged role added later → no new code, and the existing code stops working.
     const w = await createVolunteerAccount(db.prisma, mgr, volunteer(), NOW);
     await db.ownerQuery(`INSERT INTO "UserRole" (id, "userId", role) VALUES ('r_${w.userId}', '${w.userId}', 'ADMIN')`);
     expect(await codeOf(issueSignInCode(db.prisma, mgr, { userId: w.userId }, NOW))).toBe('CODE_NOT_ALLOWED');
@@ -126,6 +139,11 @@ describe('one-time sign-in codes', () => {
     const v = await createVolunteerAccount(db.prisma, mgr, volunteer(), NOW);
     const otherMgr = await createUser(db, { roles: [{ role: 'EVENT_MANAGER', branch: null }] });
     expect(await codeOf(issueSignInCode(db.prisma, otherMgr, { userId: v.userId }, NOW))).toBe('FORBIDDEN');
+  });
+
+  test('the runtime role cannot delete codes', async () => {
+    const v = await createVolunteerAccount(db.prisma, mgr, volunteer(), NOW);
+    await expect(db.prisma.signInCode.deleteMany({ where: { userId: v.userId } })).rejects.toThrow();
   });
 });
 

@@ -271,7 +271,7 @@ model Session {
   expiresAt       DateTime @db.Timestamptz(3)
   /// Last time the user completed a provider login in this session (for link reauthentication).
   authenticatedAt DateTime @db.Timestamptz(3)
-  /// null = signed in with a one-time invite code (no provider login behind the session).
+  /// null = signed in with a volunteer's personal sign-in code (no provider login behind the session).
   authProvider    Provider?
   user            User     @relation(fields: [userId], references: [id], onDelete: Restrict)
 
@@ -468,16 +468,17 @@ model VolunteerContact {
   @@index([createdById])
 }
 
-/// One-time sign-in code for an account that has no Google/LinkedIn identity yet. Only the
-/// SHA-256 of the code is stored. Issuing a new code revokes the previous unused ones.
+/// Personal sign-in code of a manager-created volunteer account (reusable; Google/LinkedIn are
+/// optional). Only the SHA-256 of the code is stored. Issuing a new code revokes the previous one.
+/// expiresAt null = valid until revoked.
 model SignInCode {
   id          String    @id @default(cuid())
   codeHash    String    @unique
   userId      String
   createdById String
   createdAt   DateTime  @default(now()) @db.Timestamptz(3)
-  expiresAt   DateTime  @db.Timestamptz(3)
-  consumedAt  DateTime? @db.Timestamptz(3)
+  expiresAt   DateTime? @db.Timestamptz(3)
+  lastUsedAt  DateTime? @db.Timestamptz(3)
   revokedAt   DateTime? @db.Timestamptz(3)
   user        User      @relation("CodeFor", fields: [userId], references: [id])
   createdBy   User      @relation("CodeIssuer", fields: [createdById], references: [id])

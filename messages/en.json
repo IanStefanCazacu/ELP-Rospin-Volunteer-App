@@ -81,12 +81,13 @@
       "stale_request": "The sign-in request expired or was already used. Please try again.",
       "temporary_failure": "The service is temporarily unavailable. Please try again later.",
       "generic": "Sign-in was not completed. Please try again.",
-      "code_invalid": "This code is not valid, has expired or was already used. Ask your event manager for a new one."
+      "code_invalid": "This code is not valid or was replaced by a newer one. Ask your event manager for your current code."
     },
     "codeHeading": "Have a sign-in code?",
     "codeLabel": "Sign-in code",
-    "codeHint": "The code from your event manager, for example ABCDE-FGHJK. It works once.",
-    "codeSubmit": "Sign in with code"
+    "codeHint": "Your personal code from your event manager, for example ABCDE-FGHJK.",
+    "codeSubmit": "Sign in with code",
+    "codeNote": "Connecting Google or LinkedIn is optional. LinkedIn is needed only to add your credentials to your LinkedIn profile."
   },
   "onboarding": {
     "title": "Finish setting up your account",
@@ -183,8 +184,7 @@
     "linked": "Linked",
     "notLinked": "Not linked",
     "linkInfo": "Connecting LinkedIn keeps the same ROSPIN account, points and credentials. You may be asked to confirm your current sign-in first.",
-    "noUnlink": "Unlinking or merging accounts is not available.",
-    "welcomeCode": "You signed in with a one-time code. Connect Google or LinkedIn now, within 10 minutes, so you can sign in again later. The code will not work a second time."
+    "noUnlink": "Unlinking or merging accounts is not available."
   },
   "link": {
     "ok": "LinkedIn is now connected to your ROSPIN account.",
@@ -386,7 +386,7 @@
     "privateList": "Only managers see other volunteers. Your personal entries remain private.",
     "member": "Member",
     "addVolunteer": "Add a new volunteer",
-    "addVolunteerIntro": "Creates the volunteer’s account and a one-time sign-in code. Give the code to the volunteer in person or by phone.",
+    "addVolunteerIntro": "Creates the volunteer’s account and a personal sign-in code. Give the code to the volunteer in person or by phone; they can use it for future events too.",
     "volunteerName": "Full name",
     "volunteerEmail": "Email",
     "volunteerPhone": "Phone number",
@@ -395,15 +395,15 @@
     "volunteerBirthDateHint": "Needed for the rules for minors (under 16 and under 18).",
     "addVolunteerSave": "Create account and code",
     "codeFor": "Sign-in code for {name}",
-    "codeExpires": "Works once, until {date}. It is shown only now: write it down or copy it.",
     "addedAssigned": "{name} was added to this event.",
     "addedNotAssigned": "{name}’s account was created but not added to the event: choose a tier and add them from the list above.",
     "addedBlocked": "{name} is under 16: the account was created but stays blocked until a parent or guardian consents, so they were not added to the event.",
     "issueCode": "Generate a new sign-in code",
-    "issueCodeNote": "Any earlier unused code for this volunteer stops working.",
+    "issueCodeNote": "The volunteer’s current code stops working; give them the new one.",
     "contactEmail": "Email: {email}",
     "contactPhone": "Phone: {phone}",
     "newEventVolunteers": "Event created. Add its volunteers below.",
-    "codeCopied": "Code copied to the clipboard."
+    "codeCopied": "Code copied to the clipboard.",
+    "codeReusable": "This is the volunteer’s personal code: they use it to sign in for this and future events. It stays valid until you generate a new one. It is shown only now, so write it down or copy it."
   }
 }

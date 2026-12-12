@@ -142,7 +142,7 @@ export async function updateImportanceTier(input: ImportanceTierInput) { return 
 export async function updateEventSettings(input: EventSettingsInput) { return eventSettings.updateEventSettings(prisma, await actor(), input); }
 export async function grantEventManager(userId: string) { await eventSettings.grantEventManager(prisma, await actor(), userId); return { userId }; }
 
-// ---- manager-created volunteer accounts + one-time sign-in codes
+// ---- manager-created volunteer accounts + personal (reusable) sign-in codes
 /**
  * Creates the account (always, once valid) and then tries to assign it to the event. The code is
  * returned even when the assignment is not possible (under 16, tier missing), because it is shown once.

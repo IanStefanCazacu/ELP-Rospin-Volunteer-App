@@ -24,7 +24,7 @@ export interface CreatedSession {
 
 /**
  * Creates a session for `userId` after a successful provider login, or with `provider` null after
- * a one-time invite code. Call inside the finalization transaction (or with a root client in
+ * a personal sign-in code. Call inside the finalization transaction (or with a root client in
  * tests/scripts). `authenticatedAt` = now.
  */
 export async function createSession(tx: DbOrTx, userId: string, provider: Provider | null, now: Date = new Date()): Promise<CreatedSession> {

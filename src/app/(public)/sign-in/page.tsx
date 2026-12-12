@@ -46,10 +46,11 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         <div className="field">
           <label htmlFor="sign-in-code">{t('signIn.codeLabel')}</label>
           <p className="field__hint" id="sign-in-code-hint">{t('signIn.codeHint')}</p>
-          <input id="sign-in-code" name="code" type="text" required autoComplete="one-time-code" autoCapitalize="characters"
+          <input id="sign-in-code" name="code" type="text" required autoComplete="off" autoCapitalize="characters"
             spellCheck={false} maxLength={20} aria-describedby="sign-in-code-hint" />
         </div>
         <button type="submit" className="button--block">{t('signIn.codeSubmit')}</button>
+        <p className="muted small">{t('signIn.codeNote')}</p>
       </form>
       <p className="muted small">{t('signIn.note')}</p>
     </section>

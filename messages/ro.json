@@ -81,12 +81,13 @@
       "stale_request": "Cererea de autentificare a expirat sau a fost deja folosită. Încearcă din nou.",
       "temporary_failure": "Serviciul este temporar indisponibil. Încearcă din nou mai târziu.",
       "generic": "Autentificarea nu a fost finalizată. Încearcă din nou.",
-      "code_invalid": "Codul nu este valid, a expirat sau a fost deja folosit. Cere managerului evenimentului un cod nou."
+      "code_invalid": "Codul nu este valid sau a fost înlocuit cu unul nou. Cere managerului evenimentului codul tău actual."
     },
     "codeHeading": "Ai un cod de autentificare?",
     "codeLabel": "Cod de autentificare",
-    "codeHint": "Codul primit de la managerul evenimentului, de exemplu ABCDE-FGHJK. Funcționează o singură dată.",
-    "codeSubmit": "Autentificare cu cod"
+    "codeHint": "Codul tău personal primit de la managerul evenimentului, de exemplu ABCDE-FGHJK.",
+    "codeSubmit": "Autentificare cu cod",
+    "codeNote": "Conectarea cu Google sau LinkedIn este opțională. LinkedIn este necesar doar ca să adaugi recunoașterile în profilul tău LinkedIn."
   },
   "onboarding": {
     "title": "Finalizează configurarea contului",
@@ -183,8 +184,7 @@
     "linked": "Conectat",
     "notLinked": "Neconectat",
     "linkInfo": "Conectarea LinkedIn păstrează același cont ROSPIN, aceleași puncte și credențiale. Este posibil să ți se ceară mai întâi să confirmi autentificarea curentă.",
-    "noUnlink": "Deconectarea sau unificarea conturilor nu este disponibilă.",
-    "welcomeCode": "Te-ai autentificat cu un cod de unică folosință. Conectează acum Google sau LinkedIn, în cel mult 10 minute, ca să te poți autentifica și data viitoare. Codul nu mai funcționează a doua oară."
+    "noUnlink": "Deconectarea sau unificarea conturilor nu este disponibilă."
   },
   "link": {
     "ok": "LinkedIn este acum conectat la contul tău ROSPIN.",
@@ -386,7 +386,7 @@
     "privateList": "Doar managerii văd ceilalți voluntari. Înregistrările tale personale rămân private.",
     "member": "Membru",
     "addVolunteer": "Adaugă un voluntar nou",
-    "addVolunteerIntro": "Creează contul voluntarului și un cod de autentificare de unică folosință. Dă-i codul voluntarului personal sau la telefon.",
+    "addVolunteerIntro": "Creează contul voluntarului și un cod personal de autentificare. Dă-i codul voluntarului personal sau la telefon; îl poate folosi și la evenimentele viitoare.",
     "volunteerName": "Nume și prenume",
     "volunteerEmail": "Email",
     "volunteerPhone": "Număr de telefon",
@@ -395,15 +395,15 @@
     "volunteerBirthDateHint": "Necesară pentru regulile pentru minori (sub 16 și sub 18 ani).",
     "addVolunteerSave": "Creează contul și codul",
     "codeFor": "Cod de autentificare pentru {name}",
-    "codeExpires": "Funcționează o singură dată, până la {date}. Este afișat doar acum: notează-l sau copiază-l.",
     "addedAssigned": "{name} a fost adăugat(ă) la acest eveniment.",
     "addedNotAssigned": "Contul pentru {name} a fost creat, dar nu a fost adăugat la eveniment: alege o treaptă și adaugă-l din lista de mai sus.",
     "addedBlocked": "{name} are sub 16 ani: contul a fost creat, dar rămâne blocat până la acordul unui părinte sau tutore, așa că nu a fost adăugat(ă) la eveniment.",
     "issueCode": "Generează un cod nou de autentificare",
-    "issueCodeNote": "Orice cod anterior nefolosit al acestui voluntar nu mai funcționează.",
+    "issueCodeNote": "Codul actual al voluntarului nu mai funcționează; dă-i-l pe cel nou.",
     "contactEmail": "Email: {email}",
     "contactPhone": "Telefon: {phone}",
     "newEventVolunteers": "Evenimentul a fost creat. Adaugă voluntarii mai jos.",
-    "codeCopied": "Codul a fost copiat în clipboard."
+    "codeCopied": "Codul a fost copiat în clipboard.",
+    "codeReusable": "Acesta este codul personal al voluntarului: îl folosește ca să se autentifice pentru acest eveniment și pentru cele viitoare. Rămâne valabil până generezi unul nou. Este afișat doar acum, așa că notează-l sau copiază-l."
   }
 }

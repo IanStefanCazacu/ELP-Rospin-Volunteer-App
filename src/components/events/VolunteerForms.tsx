@@ -3,21 +3,21 @@ import { useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import type { AddedVolunteerDTO, ImportanceTierDTO, SignInCodeDTO } from '../../contracts/index.ts';
 import { addVolunteerAction, issueSignInCodeAction } from '../../server/actions/index.ts';
-import { formatDateTime, pickLocalized } from '../../view-models/format.ts';
+import { pickLocalized } from '../../view-models/format.ts';
 import { EventField, useEventMutation } from './EventForms.tsx';
 
 const BRANCHES = [
   ['BUCURESTI', 'București'], ['CLUJ_NAPOCA', 'Cluj-Napoca'], ['TIMISOARA', 'Timișoara'], ['PITESTI', 'Pitești'], ['BUZAU', 'Buzău'],
 ] as const;
 
-/** The one-time code, shown once, large and copyable. */
+/** The volunteer's personal code, shown once, large and copyable. */
 function CodeCard({ name, code }: { name: string; code: SignInCodeDTO }) {
-  const t = useTranslations('events'); const tc = useTranslations('common'); const locale = useLocale();
+  const t = useTranslations('events'); const tc = useTranslations('common');
   const [copied, setCopied] = useState(false);
   return <div className="alert alert--success stack" data-testid="sign-in-code-card">
     <p>{t('codeFor', { name })}</p>
     <p className="sign-in-code" data-testid="sign-in-code">{code.code}</p>
-    <p className="small">{t('codeExpires', { date: formatDateTime(code.expiresAt, locale) })}</p>
+    <p className="small">{t('codeReusable')}</p>
     <button type="button" onClick={() => { void navigator.clipboard?.writeText(code.code).then(() => setCopied(true)); }}>
       {tc('copy')}
     </button>
@@ -25,7 +25,7 @@ function CodeCard({ name, code }: { name: string; code: SignInCodeDTO }) {
   </div>;
 }
 
-/** Manager: create a volunteer account (+ first code) and add it to this event. */
+/** Manager: create a volunteer account (+ personal code) and add it to this event. */
 export function AddVolunteerForm({ eventId, tiers }: { eventId: string; tiers: ImportanceTierDTO[] }) {
   const t = useTranslations('events'); const tc = useTranslations('common'); const locale = useLocale();
   const m = useEventMutation();

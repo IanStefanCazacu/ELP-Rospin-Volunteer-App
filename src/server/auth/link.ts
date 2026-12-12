@@ -51,9 +51,9 @@ export async function createLinkIntent(
   if (existing) return { kind: 'ALREADY_LINKED', returnPath: path };
 
   if (now.getTime() - session.authenticatedAt.getTime() > LINK_REAUTH_WINDOW_MS) {
-    // An invite-code session has no provider to re-authenticate with: linking is only possible
-    // right after the code was used; afterwards the manager must issue a new code.
-    if (!session.authProvider) throw new DomainError('UNAUTHENTICATED', 'invite-code session is too old to link a provider');
+    // A code session has no provider to re-authenticate with: the volunteer signs in with their
+    // code again (sign-in page), then links within the window.
+    if (!session.authProvider) throw new DomainError('UNAUTHENTICATED', 'sign in with your code again to link a provider');
     // The session's own provider is by construction an identity already linked to this user.
     return { kind: 'REAUTH_REQUIRED', provider: session.authProvider as Provider, returnPath: path };
   }
