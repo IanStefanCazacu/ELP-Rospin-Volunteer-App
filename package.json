@@ -20,8 +20,9 @@
     "db:local": "scripts/pg-local.sh start",
     "db:bootstrap": "tsx scripts/db-bootstrap.ts",
     "db:migrate": "tsx scripts/db-migrate.ts",
-    "db:seed": "tsx prisma/seed.ts",
-    "postinstall": "prisma generate"
+    "db:seed": "tsx --conditions=react-server prisma/seed.ts",
+    "postinstall": "prisma generate",
+    "admin:grant": "tsx scripts/provision-admin.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
