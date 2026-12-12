@@ -104,3 +104,68 @@ export async function grantEventManagerAction(input: unknown) {
   const v = parse(grantEventManagerInput, input); if (!v) return invalid;
   return run('grantEventManager', () => api.grantEventManager(v.userId));
 }
+
+const badgeIconEnum = z.enum([
+  'calendar', 'flame', 'clock', 'sunrise', 'moon', 'rocket', 'planet', 'compass',
+  'star', 'sparkles', 'trophy', 'crown', 'diamond', 'shield', 'award', 'gem',
+]);
+const badgeRarityEnum = z.enum(['common', 'rare', 'epic', 'legendary']);
+
+export async function acknowledgeBadgeNotificationsAction(input: unknown): Promise<ActionResult<{ ok: true }>> {
+  const v = parse(z.object({ badgeIds: z.array(z.string().min(1).max(64)).max(50) }).strict(), input);
+  if (!v) return invalid;
+  return run('acknowledgeBadgeNotifications', () => api.acknowledgeOwnBadgeNotifications(v.badgeIds));
+}
+
+export async function createCustomBadgeAction(input: unknown): Promise<ActionResult<unknown>> {
+  const v = parse(z.object({
+    nameRo: z.string().trim().min(2).max(80),
+    nameEn: z.string().trim().min(2).max(80),
+    descriptionRo: z.string().trim().min(3).max(240),
+    descriptionEn: z.string().trim().min(3).max(240),
+    icon: badgeIconEnum,
+    rarity: badgeRarityEnum,
+    hidden: z.boolean().optional(),
+  }).strict(), input);
+  if (!v) return invalid;
+  return run('createCustomBadge', () => api.createAdminBadge(v));
+}
+
+export async function updateBadgeAction(input: unknown): Promise<ActionResult<unknown>> {
+  const v = parse(z.object({
+    badgeId: z.string().min(1).max(64),
+    nameRo: z.string().trim().min(2).max(80),
+    nameEn: z.string().trim().min(2).max(80),
+    descriptionRo: z.string().trim().min(3).max(240),
+    descriptionEn: z.string().trim().min(3).max(240),
+    icon: badgeIconEnum,
+    rarity: badgeRarityEnum,
+  }).strict(), input);
+  if (!v) return invalid;
+  return run('updateBadge', () => api.updateAdminBadge(v));
+}
+
+export async function grantManualBadgeAction(input: unknown): Promise<ActionResult<unknown>> {
+  const v = parse(z.object({
+    targetUserId: z.string().min(1).max(64),
+    badgeId: z.string().min(1).max(64),
+    reason: z.string().trim().max(240).optional(),
+  }).strict(), input);
+  if (!v) return invalid;
+  return run('grantManualBadge', () => api.grantManualBadge(v));
+}
+
+export async function revokeManualBadgeAction(input: unknown): Promise<ActionResult<{ ok: true }>> {
+  const v = parse(z.object({
+    targetUserId: z.string().min(1).max(64),
+    badgeId: z.string().min(1).max(64),
+  }).strict(), input);
+  if (!v) return invalid;
+  return run('revokeManualBadge', () => api.revokeManualBadge(v));
+}
+
+export async function listUserBadgesForAdminAction(input: unknown): Promise<ActionResult<unknown>> {
+  const v = parse(z.object({ targetUserId: z.string().min(1).max(64) }).strict(), input);
+  if (!v) return invalid;
+  return run('listUserBadgesForAdmin', () => api.listUserBadgesForAdmin(v.targetUserId));
+}

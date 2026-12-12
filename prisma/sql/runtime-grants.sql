@@ -23,3 +23,11 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON "Session", "AccountLinkIntent" TO :runti
 GRANT SELECT, INSERT, UPDATE ON "Event", "EventAssignment", "ImportanceTier", "EventSettings" TO :runtime_role;
 GRANT SELECT, INSERT ON "VolunteerTimeEntry", "ManagerBonus", "TimedMultiplier" TO :runtime_role;
 GRANT UPDATE ("status", "transactionId", "reviewerId", "reviewedAt", "reviewReason") ON "VolunteerTimeEntry" TO :runtime_role;
+
+-- Space-journey achievements: definitions editable by admins (never deleted); awards are revoked
+-- by setting revokedAt, never deleted; login days only ever gain morning/evening flags.
+GRANT SELECT, INSERT, UPDATE ON "AchievementBadge" TO :runtime_role;
+GRANT SELECT, INSERT ON "AchievementAward" TO :runtime_role;
+GRANT UPDATE ("notifiedAt", "revokedAt", "revokedById", "reason", "awardedById") ON "AchievementAward" TO :runtime_role;
+GRANT SELECT, INSERT ON "UserLoginDay" TO :runtime_role;
+GRANT UPDATE ("morning", "evening") ON "UserLoginDay" TO :runtime_role;

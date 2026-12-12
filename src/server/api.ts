@@ -139,3 +139,110 @@ export async function getEventAdmin() { return eventSettings.getEventAdmin(prism
 export async function updateImportanceTier(input: ImportanceTierInput) { return eventSettings.saveImportanceTier(prisma, await actor(), input); }
 export async function updateEventSettings(input: EventSettingsInput) { return eventSettings.updateEventSettings(prisma, await actor(), input); }
 export async function grantEventManager(userId: string) { await eventSettings.grantEventManager(prisma, await actor(), userId); return { userId }; }
+
+// ---- expanded badges & achievements (catalog + automatic engine + admin management), stored in PostgreSQL
+import {
+  acknowledgeNotifications,
+  builtInBadges,
+  createCustomBadgeAdmin,
+  evaluateAndGetProfileBadges,
+  grantManualBadgeAdmin,
+  listAllBadgesAdmin,
+  listUserBadgesAdmin,
+  offlineProfileBadges,
+  revokeManualBadgeAdmin,
+  updateBadgeAdmin,
+  type BadgeDefinition,
+  type BadgeIconKey,
+  type BadgeRarity,
+  type ProfileBadgesSummary,
+  type UserBadgeRecord,
+} from './achievements/catalog.ts';
+
+/** Offline debug mode has no database: badges are shown read-only and cannot be changed. */
+async function rejectOfflineDebug(): Promise<void> {
+  if (await debug.isDebugMode()) throw new DomainError('FORBIDDEN', 'badges cannot be changed in offline debug mode');
+}
+
+async function requireBadgeAdmin(): Promise<string> {
+  await rejectOfflineDebug();
+  const a = await actor();
+  requireActiveAdmin(a);
+  return a.userId;
+}
+
+export async function getOwnBadgesSummary(balance: number): Promise<ProfileBadgesSummary> {
+  if (await debug.isDebugMode()) return offlineProfileBadges();
+  const a = session.assertActor(await actor());
+  return evaluateAndGetProfileBadges(prisma, a.userId, balance);
+}
+
+export async function acknowledgeOwnBadgeNotifications(badgeIds: string[]): Promise<{ ok: true }> {
+  if (await debug.isDebugMode()) return { ok: true };
+  const a = session.assertActor(await actor());
+  await acknowledgeNotifications(prisma, a.userId, badgeIds);
+  return { ok: true };
+}
+
+export async function listAdminBadges(): Promise<BadgeDefinition[]> {
+  if (await debug.isDebugMode()) return builtInBadges();
+  requireActiveAdmin(await actor());
+  return listAllBadgesAdmin(prisma);
+}
+
+export async function createAdminBadge(input: {
+  nameRo: string;
+  nameEn: string;
+  descriptionRo: string;
+  descriptionEn: string;
+  icon: BadgeIconKey;
+  rarity: BadgeRarity;
+  hidden?: boolean;
+}): Promise<BadgeDefinition> {
+  const adminId = await requireBadgeAdmin();
+  return createCustomBadgeAdmin(prisma, adminId, input);
+}
+
+export async function updateAdminBadge(input: {
+  badgeId: string;
+  nameRo: string;
+  nameEn: string;
+  descriptionRo: string;
+  descriptionEn: string;
+  icon: BadgeIconKey;
+  rarity: BadgeRarity;
+}): Promise<BadgeDefinition> {
+  const adminId = await requireBadgeAdmin();
+  const updated = await updateBadgeAdmin(prisma, adminId, input);
+  if (!updated) throw new DomainError('NOT_FOUND', 'badge not found');
+  return updated;
+}
+
+export async function listUserBadgesForAdmin(
+  targetUserId: string,
+): Promise<Array<UserBadgeRecord & { badge: BadgeDefinition }>> {
+  if (await debug.isDebugMode()) return [];
+  requireActiveAdmin(await actor());
+  return listUserBadgesAdmin(prisma, targetUserId);
+}
+
+export async function grantManualBadge(input: {
+  targetUserId: string;
+  badgeId: string;
+  reason?: string;
+}): Promise<UserBadgeRecord> {
+  const adminId = await requireBadgeAdmin();
+  const granted = await grantManualBadgeAdmin(prisma, { ...input, adminId });
+  if (!granted) throw new DomainError('VALIDATION_FAILED', 'badge cannot be manually awarded');
+  return granted;
+}
+
+export async function revokeManualBadge(input: {
+  targetUserId: string;
+  badgeId: string;
+}): Promise<{ ok: true }> {
+  const adminId = await requireBadgeAdmin();
+  const ok = await revokeManualBadgeAdmin(prisma, { ...input, adminId });
+  if (!ok) throw new DomainError('NOT_FOUND', 'manual badge assignment not found');
+  return { ok: true };
+}
