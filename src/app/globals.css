@@ -1122,3 +1122,338 @@ button.journey-node:hover .celestial-svg {
   color: var(--c-yellow);
   font-weight: 600;
 }
+
+/* ---------- badges & achievements system ---------- */
+.badges-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+.badges-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.badges-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+button.badges-tab {
+  min-height: 2.1rem;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--muted);
+}
+button.badges-tab:hover {
+  color: var(--c-white);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+button.badges-tab--active {
+  background: var(--c-yellow);
+  color: var(--accent-ink);
+  border-color: var(--c-yellow);
+}
+
+.badges-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.75rem), 1fr));
+}
+
+button.badge-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 1rem 0.85rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: rgba(20, 20, 24, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  min-height: 11.5rem;
+  transition: transform var(--dur-normal) var(--ease-out), border-color var(--dur-fast) var(--ease-smooth), box-shadow var(--dur-normal) var(--ease-out);
+}
+button.badge-card:hover {
+  transform: translateY(-2px);
+}
+
+.badge-card__rarity {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--muted);
+}
+
+.badge-card__icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  margin: 0.25rem 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.badge-svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+.small-badge-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+}
+
+.badge-card__name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--c-white);
+  line-height: 1.25;
+}
+.badge-card__desc {
+  font-size: 0.74rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.badge-card__custom-note {
+  font-size: 0.72rem;
+  font-style: italic;
+  color: var(--c-yellow);
+  background: rgba(255, 209, 45, 0.08);
+  border: 1px solid rgba(255, 209, 45, 0.2);
+  border-radius: var(--radius-xs);
+  padding: 0.2rem 0.45rem;
+  line-height: 1.3;
+}
+.badge-card__footer {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--subtle);
+}
+
+/* Rarity tiers (earned) */
+.badge-card--earned.badge-card--common {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.badge-card--earned.badge-card--common .badge-card__icon-wrap {
+  color: var(--c-white);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.badge-card--earned.badge-card--rare {
+  border-color: rgba(20, 180, 228, 0.45);
+  background: linear-gradient(180deg, rgba(20, 180, 228, 0.1) 0%, rgba(16, 18, 24, 0.9) 100%);
+}
+.badge-card--earned.badge-card--rare .badge-card__rarity {
+  color: var(--c-blue);
+  background: rgba(20, 180, 228, 0.14);
+}
+.badge-card--earned.badge-card--rare .badge-card__icon-wrap {
+  color: var(--c-blue);
+  border-color: rgba(20, 180, 228, 0.55);
+  box-shadow: 0 0 16px rgba(20, 180, 228, 0.22);
+}
+
+.badge-card--earned.badge-card--epic {
+  border-color: rgba(244, 108, 52, 0.52);
+  background: linear-gradient(180deg, rgba(244, 108, 52, 0.13) 0%, rgba(18, 14, 18, 0.92) 100%);
+  box-shadow: 0 0 22px rgba(244, 108, 52, 0.14);
+}
+.badge-card--earned.badge-card--epic .badge-card__rarity {
+  color: var(--c-orange);
+  background: rgba(244, 108, 52, 0.16);
+}
+.badge-card--earned.badge-card--epic .badge-card__icon-wrap {
+  color: var(--c-orange);
+  border-color: rgba(244, 108, 52, 0.65);
+  box-shadow: 0 0 20px rgba(244, 108, 52, 0.28);
+}
+
+.badge-card--earned.badge-card--legendary {
+  border-color: rgba(255, 209, 45, 0.65);
+  background: linear-gradient(180deg, rgba(255, 209, 45, 0.16) 0%, rgba(20, 16, 10, 0.94) 100%);
+  box-shadow: 0 0 28px rgba(255, 209, 45, 0.2);
+}
+.badge-card--earned.badge-card--legendary .badge-card__rarity {
+  color: #0a0a0a;
+  background: var(--c-yellow);
+}
+.badge-card--earned.badge-card--legendary .badge-card__icon-wrap {
+  color: var(--c-yellow);
+  border-color: var(--c-yellow);
+  box-shadow: 0 0 24px rgba(255, 209, 45, 0.42);
+}
+
+/* Locked state */
+button.badge-card--locked {
+  opacity: 0.48;
+  filter: grayscale(0.75);
+}
+button.badge-card--locked:hover {
+  opacity: 0.7;
+}
+
+/* Detail Modal */
+.badge-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.badge-modal {
+  width: 100%;
+  max-width: 26rem;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  background: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+}
+.badge-modal__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.badge-modal__icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 209, 45, 0.45);
+  color: var(--c-yellow);
+}
+.badge-modal__icon .badge-svg {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+.badge-modal__title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.badge-modal__details {
+  width: 100%;
+  text-align: left;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Achievement Notifications */
+.badge-toast-stack {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 22rem;
+}
+.badge-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(18, 18, 22, 0.96);
+  border: 1px solid rgba(255, 209, 45, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 209, 45, 0.18);
+  animation: badge-toast-in 280ms var(--ease-out);
+}
+@keyframes badge-toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.badge-toast__icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 209, 45, 0.14);
+  color: var(--c-yellow);
+}
+.badge-toast__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.badge-toast__kicker {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-yellow);
+}
+.badge-toast__name {
+  font-size: 0.88rem;
+  color: var(--c-white);
+}
+.badge-toast__desc {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.badge-toast__link {
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+button.badge-toast__close {
+  min-height: auto;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.75rem;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+}
+
+/* Admin Badge Panel */
+.admin-badge-panel {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.admin-user-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}

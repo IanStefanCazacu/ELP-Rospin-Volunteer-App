@@ -115,3 +115,124 @@ export async function listRecentAwards(): Promise<Array<{ id: string; userName: 
   if (await debug.isDebugMode()) return debug.debugListRecentAwards();
   return settings.listRecentAwards(prisma, await actor());
 }
+
+// ---- expanded badges & achievements (catalog + automatic engine + admin management)
+import {
+  acknowledgeNotifications,
+  createCustomBadgeAdmin,
+  evaluateAndGetProfileBadges,
+  grantManualBadgeAdmin,
+  listAllBadgesAdmin,
+  listUserBadgesAdmin,
+  revokeManualBadgeAdmin,
+  updateBadgeAdmin,
+  type BadgeDefinition,
+  type BadgeIconKey,
+  type BadgeRarity,
+  type ProfileBadgesSummary,
+  type UserBadgeRecord,
+} from './achievements/catalog.ts';
+import { isGlobalAdmin } from '../contracts/index.ts';
+
+async function resolveCurrentActor() {
+  if (await debug.isDebugMode()) {
+    const d = debug.debugAccountStatus();
+    return {
+      userId: d.userId,
+      name: d.name,
+      isAdmin: d.isAdmin,
+    };
+  }
+  const a = session.assertActor(await actor());
+  return {
+    userId: a.userId,
+    name: a.userId,
+    isAdmin: isGlobalAdmin(a),
+  };
+}
+
+async function requireBadgeAdmin() {
+  const current = await resolveCurrentActor();
+  if (!current.isAdmin) {
+    throw new DomainError('FORBIDDEN', 'admin required');
+  }
+  return current;
+}
+
+export async function getOwnBadgesSummary(balance: number): Promise<ProfileBadgesSummary> {
+  const current = await resolveCurrentActor();
+  return evaluateAndGetProfileBadges(current.userId, balance);
+}
+
+export async function acknowledgeOwnBadgeNotifications(badgeIds: string[]): Promise<{ ok: true }> {
+  const current = await resolveCurrentActor();
+  acknowledgeNotifications(current.userId, badgeIds);
+  return { ok: true };
+}
+
+export async function listAdminBadges(): Promise<BadgeDefinition[]> {
+  await requireBadgeAdmin();
+  return listAllBadgesAdmin();
+}
+
+export async function createAdminBadge(input: {
+  nameRo: string;
+  nameEn: string;
+  descriptionRo: string;
+  descriptionEn: string;
+  icon: BadgeIconKey;
+  rarity: BadgeRarity;
+  hidden?: boolean;
+}): Promise<BadgeDefinition> {
+  await requireBadgeAdmin();
+  return createCustomBadgeAdmin(input);
+}
+
+export async function updateAdminBadge(input: {
+  badgeId: string;
+  nameRo: string;
+  nameEn: string;
+  descriptionRo: string;
+  descriptionEn: string;
+  icon: BadgeIconKey;
+  rarity: BadgeRarity;
+}): Promise<BadgeDefinition> {
+  await requireBadgeAdmin();
+  const updated = updateBadgeAdmin(input);
+  if (!updated) throw new DomainError('NOT_FOUND', 'badge not found');
+  return updated;
+}
+
+export async function listUserBadgesForAdmin(
+  targetUserId: string,
+): Promise<Array<UserBadgeRecord & { badge: BadgeDefinition }>> {
+  await requireBadgeAdmin();
+  return listUserBadgesAdmin(targetUserId);
+}
+
+export async function grantManualBadge(input: {
+  targetUserId: string;
+  badgeId: string;
+  reason?: string;
+}): Promise<UserBadgeRecord> {
+  const admin = await requireBadgeAdmin();
+  const granted = grantManualBadgeAdmin({
+    targetUserId: input.targetUserId,
+    badgeId: input.badgeId,
+    adminId: admin.userId,
+    adminName: admin.name,
+    reason: input.reason,
+  });
+  if (!granted) throw new DomainError('VALIDATION_FAILED', 'badge cannot be manually awarded');
+  return granted;
+}
+
+export async function revokeManualBadge(input: {
+  targetUserId: string;
+  badgeId: string;
+}): Promise<{ ok: true }> {
+  await requireBadgeAdmin();
+  const ok = revokeManualBadgeAdmin(input);
+  if (!ok) throw new DomainError('NOT_FOUND', 'manual badge assignment not found');
+  return { ok: true };
+}
