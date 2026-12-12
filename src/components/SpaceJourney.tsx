@@ -1,12 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CelestialIcon } from './CelestialIcon.tsx';
 import {
   ALL_DESTINATIONS,
   SPACE_CATEGORIES,
   type CelestialDestination,
 } from './SpaceJourneyData.ts';
+
+const LAST_LEVEL_STORAGE_KEY = 'rospin_last_unlocked_level';
 
 type LevelStatus = 'completed' | 'current' | 'locked';
 
@@ -38,6 +40,32 @@ export function SpaceJourney({
     ALL_DESTINATIONS.find((d) => getStatus(d, balance) === 'current')?.id ??
     ALL_DESTINATIONS[0].id;
   const [selectedId, setSelectedId] = useState<string>(defaultSelected);
+  const [justUnlockedId, setJustUnlockedId] = useState<string | null>(null);
+  const [unlockedToast, setUnlockedToast] = useState<CelestialDestination | null>(null);
+
+  const highestUnlocked =
+    [...ALL_DESTINATIONS].reverse().find((d) => balance >= d.threshold) ??
+    ALL_DESTINATIONS[0];
+
+  useEffect(() => {
+    try {
+      const storedRaw = window.localStorage.getItem(LAST_LEVEL_STORAGE_KEY);
+      if (storedRaw === null) {
+        window.localStorage.setItem(LAST_LEVEL_STORAGE_KEY, String(highestUnlocked.number));
+        return;
+      }
+      const prevNumber = Number(storedRaw);
+      if (Number.isFinite(prevNumber) && highestUnlocked.number > prevNumber) {
+        setJustUnlockedId(highestUnlocked.id);
+        setUnlockedToast(highestUnlocked);
+        window.localStorage.setItem(LAST_LEVEL_STORAGE_KEY, String(highestUnlocked.number));
+      } else if (!Number.isFinite(prevNumber) || highestUnlocked.number < prevNumber) {
+        window.localStorage.setItem(LAST_LEVEL_STORAGE_KEY, String(highestUnlocked.number));
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, [highestUnlocked]);
 
   const selected =
     ALL_DESTINATIONS.find((d) => d.id === selectedId) ?? ALL_DESTINATIONS[0];
@@ -95,7 +123,7 @@ export function SpaceJourney({
             return (
               <div
                 key={category.id}
-                className={`journey-chapter journey-chapter--${category.id}${isCurrentChapter ? ' journey-chapter--active' : ''}`}
+                className={`journey-chapter journey-chapter--${category.id}${isCurrentChapter ? ' journey-chapter--active' : ''}${completedInCat === 8 ? ' journey-chapter--complete' : ''}`}
                 data-testid={`journey-category-${category.id}`}
               >
                 <div className="journey-chapter__header">
@@ -163,7 +191,7 @@ export function SpaceJourney({
 
                         <button
                           type="button"
-                          className={`journey-node journey-node--${status}${isSelected ? ' journey-node--selected' : ''}${dest.isMilestone ? ' journey-node--milestone' : ''}`}
+                          className={`journey-node journey-node--${status}${isSelected ? ' journey-node--selected' : ''}${dest.isMilestone ? ' journey-node--milestone' : ''}${justUnlockedId === dest.id ? ' journey-node--just-unlocked' : ''}`}
                           onClick={() => setSelectedId(dest.id)}
                           aria-pressed={isSelected}
                           data-testid={`journey-level-${dest.code}`}
@@ -307,6 +335,45 @@ export function SpaceJourney({
           ) : null}
         </aside>
       </div>
+
+      {unlockedToast ? (
+        <div className="badge-toast-stack" style={{ left: '1.25rem', right: 'auto' }} aria-live="polite">
+          <div className="badge-toast badge-toast--level">
+            <div className="badge-toast__icon" style={{ background: 'transparent', width: '2.8rem', height: '2.8rem' }}>
+              <CelestialIcon code={unlockedToast.code} locked={false} />
+            </div>
+            <div className="badge-toast__body">
+              <span className="badge-toast__kicker" style={{ color: 'var(--c-blue)' }}>
+                {locale === 'ro' ? 'Destinație nouă deblocată!' : 'New destination unlocked!'}
+              </span>
+              <strong className="badge-toast__name">
+                {locale === 'ro' ? unlockedToast.nameRo : unlockedToast.nameEn}
+              </strong>
+              <span className="badge-toast__desc">
+                {unlockedToast.distance} · {locale === 'ro' ? unlockedToast.descriptionRo : unlockedToast.descriptionEn}
+              </span>
+              <a
+                href="#journey-heading"
+                className="badge-toast__link"
+                onClick={() => {
+                  setSelectedId(unlockedToast.id);
+                  setUnlockedToast(null);
+                }}
+              >
+                {locale === 'ro' ? 'Explorează destinația →' : 'Explore destination →'}
+              </a>
+            </div>
+            <button
+              type="button"
+              className="badge-toast__close"
+              aria-label="Dismiss"
+              onClick={() => setUnlockedToast(null)}
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

@@ -1,7 +1,7 @@
 # ROSPIN Platform – Modulul 6: Puncte, niveluri și LinkedIn
 
 Points ledger, levels, badges and verifiable credentials for the ROSPIN Platform
-(Code & Cookies 2026, theme 6). Every module (courses, games, events, volunteering) awards points
+(Code & Cookies 2026: theme 6). Every module (courses, games, events, volunteering) awards points
 through one server-side function, `awardPoints`; points lead to levels and badges, and important
 levels issue a credential with a public verification page and LinkedIn "Add to profile" fields.
 
