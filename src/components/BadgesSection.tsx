@@ -49,6 +49,16 @@ export function BadgesSection({
   const [activeCat, setActiveCat] = useState<'all' | BadgeCategory>('all');
   const [selected, setSelected] = useState<ProfileBadgeItem | null>(null);
   const [toastItems, setToastItems] = useState<ProfileBadgeItem[]>(summary.newlyEarned);
+  const [closingIds, setClosingIds] = useState<string[]>([]);
+  const newlyEarnedIds = new Set(summary.newlyEarned.map((i) => i.badge.id));
+
+  function dismissToast(badgeId: string) {
+    setClosingIds((prev) => [...prev, badgeId]);
+    window.setTimeout(() => {
+      setToastItems((prev) => prev.filter((x) => x.badge.id !== badgeId));
+      setClosingIds((prev) => prev.filter((id) => id !== badgeId));
+    }, 180);
+  }
 
   useEffect(() => {
     if (summary.newlyEarned.length === 0) return;
@@ -76,7 +86,10 @@ export function BadgesSection({
           </div>
 
           <div className="badges-header__meta">
-            <span className="tag tag--warning" data-testid="badges-counter">
+            <span
+              className={`tag tag--warning${summary.newlyEarned.length > 0 ? ' badge-counter--pulse' : ''}`}
+              data-testid="badges-counter"
+            >
               {summary.earnedCount} / {summary.totalVisibleCount}{' '}
               {locale === 'ro' ? 'insigne obținute' : 'badges earned'}
             </span>
@@ -114,7 +127,7 @@ export function BadgesSection({
               <button
                 key={badge.id}
                 type="button"
-                className={`badge-card badge-card--${badge.rarity}${earned ? ' badge-card--earned' : ' badge-card--locked'}`}
+                className={`badge-card badge-card--${badge.rarity}${earned ? ' badge-card--earned' : ' badge-card--locked'}${newlyEarnedIds.has(badge.id) ? ' badge-card--just-earned' : ''}`}
                 onClick={() => setSelected(item)}
                 data-testid={`badge-card-${badge.code}`}
               >
@@ -224,13 +237,16 @@ export function BadgesSection({
       {toastItems.length > 0 ? (
         <div className="badge-toast-stack" aria-live="polite" data-testid="badge-notifications">
           {toastItems.slice(0, 3).map((item) => (
-            <div key={item.badge.id} className={`badge-toast badge-toast--${item.badge.rarity}`}>
+            <div
+              key={item.badge.id}
+              className={`badge-toast badge-toast--${item.badge.rarity}${closingIds.includes(item.badge.id) ? ' badge-toast--closing' : ''}`}
+            >
               <div className="badge-toast__icon">
                 <BadgeIcon icon={item.badge.icon} />
               </div>
               <div className="badge-toast__body">
                 <span className="badge-toast__kicker">
-                  {locale === 'ro' ? 'Insignă deblocată!' : 'Badge unlocked!'}
+                  {locale === 'ro' ? 'Insignă deblocată!' : 'Badge unlocked!'} · {rarityLabel(item.badge.rarity, locale)}
                 </span>
                 <strong className="badge-toast__name">
                   {locale === 'ro' ? item.badge.nameRo : item.badge.nameEn}
@@ -244,7 +260,7 @@ export function BadgesSection({
                   className="badge-toast__link"
                   onClick={() => {
                     setSelected(item);
-                    setToastItems((prev) => prev.filter((x) => x.badge.id !== item.badge.id));
+                    dismissToast(item.badge.id);
                   }}
                 >
                   {locale === 'ro' ? 'Vezi în profil →' : 'View in profile →'}
@@ -254,9 +270,7 @@ export function BadgesSection({
                 type="button"
                 className="badge-toast__close"
                 aria-label="Dismiss"
-                onClick={() =>
-                  setToastItems((prev) => prev.filter((x) => x.badge.id !== item.badge.id))
-                }
+                onClick={() => dismissToast(item.badge.id)}
               >
                 ✕
               </button>
