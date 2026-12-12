@@ -240,6 +240,7 @@
     "levelRemove": "Remove the last level",
     "levelsSave": "Save levels",
     "levelsSaved": "Levels saved.",
+    "levelsAdjusted": "Levels {from}–{to} moved with your change, so each step still costs more than the one before. Review them, then save.",
     "levelsErrors": {
       "firstThresholdZero": "The first threshold must be 0.",
       "thresholdsIncrease": "Each threshold must be higher than the previous one.",
