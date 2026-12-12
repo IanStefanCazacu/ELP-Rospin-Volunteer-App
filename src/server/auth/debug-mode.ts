@@ -150,6 +150,7 @@ export function debugAccountStatus(): AccountStatusDTO {
     onboardingStatus: 'ACTIVE',
     linkedProviders: ['google'],
     isAdmin: true,
+    isEventManager: false,
   };
 }
 
