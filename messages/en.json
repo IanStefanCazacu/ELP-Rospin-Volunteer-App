@@ -23,7 +23,11 @@
     "connecting": "Redirecting to LinkedIn…",
     "newTab": "(opens in a new tab)",
     "points": "{value} points",
-    "linkUnavailable": "Connecting LinkedIn is not available right now (the sign-in provider may not be configured yet). Try again later or contact the organizers."
+    "linkUnavailable": "Connecting LinkedIn is not available right now (the sign-in provider may not be configured yet). Try again later or contact the organizers.",
+    "confirmCodeLabel": "Your sign-in code",
+    "confirmCodeHint": "To protect your account, confirm with your personal code before connecting LinkedIn.",
+    "confirmCodeSubmit": "Confirm and connect LinkedIn",
+    "confirmCodeInvalid": "This is not your current sign-in code. Check it, or ask your event manager."
   },
   "nav": {
     "label": "Main navigation",

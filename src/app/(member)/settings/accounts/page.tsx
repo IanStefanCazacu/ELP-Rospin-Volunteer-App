@@ -15,7 +15,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AccountsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { t } = await getT();
-  const link = linkResult((await searchParams).link);
+  const query = await searchParams;
+  const link = linkResult(query.link);
+  const continueLink = query.continueLink === 'linkedin' && !link;
   const status = await load(getAccountStatus);
   if (!status.ok) {
     redirectForSessionCode(status.code);
@@ -46,7 +48,7 @@ export default async function AccountsPage({ searchParams }: { searchParams: Pro
         <section className="card stack" aria-labelledby="connect-heading">
           <h2 id="connect-heading">{t('common.connectLinkedIn')}</h2>
           <p>{t('accounts.linkInfo')}</p>
-          <ConnectLinkedInButton returnPath="/settings/accounts" />
+          <ConnectLinkedInButton returnPath="/settings/accounts" autoStart={continueLink} />
         </section>
       ) : null}
       <p className="muted small">{t('accounts.noUnlink')}</p>

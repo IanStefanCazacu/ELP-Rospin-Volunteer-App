@@ -55,8 +55,8 @@ export async function getOwnProfileSettings(): Promise<ProfileSettingsDTO> {
   return visibility.getOwnProfileSettings(prisma, await actor());
 }
 /** Returns an absolute URL to navigate to (provider, re-auth sign-in, or the return path). */
-export async function beginAccountLink(provider: Provider, safeReturnPath: string): Promise<string> {
-  if (await debug.isDebugMode()) return safeReturnPath;
+export async function beginAccountLink(provider: Provider, safeReturnPath: string): Promise<link.BeginLinkResult> {
+  if (await debug.isDebugMode()) return { url: safeReturnPath };
   return link.beginAccountLink(await actor(), provider, safeReturnPath);
 }
 
@@ -160,6 +160,11 @@ export async function addVolunteer(input: AddVolunteerInput): Promise<AddedVolun
     }
   }
   return { ...created, assigned };
+}
+/** Recent re-authentication for a code session: the volunteer types their personal code. */
+export async function confirmSessionWithCode(code: string): Promise<{ ok: true }> {
+  await volunteers.confirmSessionWithCode(prisma, await actor(), code);
+  return { ok: true };
 }
 export async function issueVolunteerSignInCode(userId: string): Promise<SignInCodeDTO> {
   return volunteers.issueSignInCode(prisma, await actor(), { userId });

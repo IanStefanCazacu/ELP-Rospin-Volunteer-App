@@ -5,7 +5,8 @@ import { DomainError, type ActorContext, type AddVolunteerInput } from '../../..
 import { createUser, seedReference } from '../../points/__tests__/fixtures.ts';
 import { assignVolunteer, createEvent, getEvent } from '../../events/service.ts';
 import { resolveActor } from '../../auth/session-store.ts';
-import { createVolunteerAccount, formatCode, issueSignInCode, normalizeCode, redeemSignInCode } from '../service.ts';
+import { confirmSessionWithCode, createVolunteerAccount, formatCode, issueSignInCode, normalizeCode, redeemSignInCode } from '../service.ts';
+import { createLinkIntent } from '../../auth/link.ts';
 
 let db: TestDb;
 let mgr: ActorContext;
@@ -160,5 +161,38 @@ describe('event page data', () => {
     const volunteerActor = (await resolveActor(db.prisma, session!.token, NOW))!;
     const asVolunteer = await getEvent(db.prisma, volunteerActor, e.id);
     expect(asVolunteer.assignments.every((x) => x.contact === null && !x.canIssueCode)).toBe(true);
+  });
+});
+
+describe('linking LinkedIn from a code session', () => {
+  test('stale code session: link asks for the code; only the user’s own current code confirms it', async () => {
+    const v = await createVolunteerAccount(db.prisma, mgr, volunteer(), NOW);
+    const other = await createVolunteerAccount(db.prisma, mgr, volunteer(), NOW);
+    const session = await redeemSignInCode(db.prisma, v.code, NOW);
+    const actor = (await resolveActor(db.prisma, session!.token, NOW))!;
+    const later = new Date(NOW.getTime() + 3 * 3600_000);
+
+    // Within 10 minutes: the link starts directly.
+    expect((await createLinkIntent(db.prisma, actor, 'linkedin', '/settings/accounts', new Date(NOW.getTime() + 60_000))).kind).toBe('CREATED');
+    // Hours later: confirm with the code instead of a time limit.
+    expect(await createLinkIntent(db.prisma, actor, 'linkedin', '/settings/accounts', later)).toEqual({ kind: 'CODE_CONFIRM_REQUIRED', returnPath: '/settings/accounts' });
+
+    expect(await codeOf(confirmSessionWithCode(db.prisma, actor, other.code, later))).toBe('VALIDATION_FAILED'); // someone else's code
+    expect(await codeOf(confirmSessionWithCode(db.prisma, actor, 'ABCDE-FGHJK', later))).toBe('VALIDATION_FAILED');
+    expect(await codeOf(confirmSessionWithCode(db.prisma, null, v.code, later))).toBe('UNAUTHENTICATED');
+
+    await confirmSessionWithCode(db.prisma, actor, v.code.toLowerCase(), later);
+    expect((await createLinkIntent(db.prisma, actor, 'linkedin', '/settings/accounts', new Date(later.getTime() + 60_000))).kind).toBe('CREATED');
+    const audit = await db.prisma.auditLog.count({ where: { actorId: v.userId, action: 'auth.code_reconfirmed' } });
+    expect(audit).toBe(1);
+  });
+
+  test('a replaced code no longer confirms', async () => {
+    const v = await createVolunteerAccount(db.prisma, mgr, volunteer(), NOW);
+    const session = await redeemSignInCode(db.prisma, v.code, NOW);
+    const actor = (await resolveActor(db.prisma, session!.token, NOW))!;
+    const fresh = await issueSignInCode(db.prisma, mgr, { userId: v.userId }, NOW);
+    expect(await codeOf(confirmSessionWithCode(db.prisma, actor, v.code, NOW))).toBe('VALIDATION_FAILED');
+    await confirmSessionWithCode(db.prisma, actor, fresh.code, NOW);
   });
 });

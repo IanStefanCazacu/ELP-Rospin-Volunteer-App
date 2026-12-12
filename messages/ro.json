@@ -23,7 +23,11 @@
     "connecting": "Se deschide LinkedIn…",
     "newTab": "(se deschide într-o filă nouă)",
     "points": "{value} puncte",
-    "linkUnavailable": "Conectarea LinkedIn nu este disponibilă acum (este posibil ca furnizorul de autentificare să nu fie încă configurat). Încearcă mai târziu sau contactează organizatorii."
+    "linkUnavailable": "Conectarea LinkedIn nu este disponibilă acum (este posibil ca furnizorul de autentificare să nu fie încă configurat). Încearcă mai târziu sau contactează organizatorii.",
+    "confirmCodeLabel": "Codul tău de autentificare",
+    "confirmCodeHint": "Pentru siguranța contului, confirmă cu codul tău personal înainte de a conecta LinkedIn.",
+    "confirmCodeSubmit": "Confirmă și conectează LinkedIn",
+    "confirmCodeInvalid": "Acesta nu este codul tău actual de autentificare. Verifică-l sau întreabă managerul evenimentului."
   },
   "nav": {
     "label": "Navigare principală",

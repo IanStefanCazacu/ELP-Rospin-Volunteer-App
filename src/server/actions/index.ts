@@ -40,9 +40,13 @@ export async function prepareLinkedInAction(input: unknown): Promise<ActionResul
 }
 
 /** Returns the provider URL; the client navigates to it (full-page redirect). */
-export async function beginAccountLinkAction(input: unknown): Promise<ActionResult<{ url: string }>> {
+export async function beginAccountLinkAction(input: unknown): Promise<ActionResult<{ url: string } | { confirmWithCode: true }>> {
   const v = parse(z.object({ provider: z.enum(PROVIDERS), returnPath: safeReturnPath }).strict(), input); if (!v) return invalid;
-  return run('beginAccountLink', async () => ({ url: await api.beginAccountLink(v.provider, v.returnPath) }));
+  return run('beginAccountLink', () => api.beginAccountLink(v.provider, v.returnPath));
+}
+export async function confirmWithCodeAction(input: unknown): Promise<ActionResult<{ ok: true }>> {
+  const v = parse(z.object({ code: z.string().min(1).max(64) }).strict(), input); if (!v) return invalid;
+  return run('confirmSessionWithCode', () => api.confirmSessionWithCode(v.code));
 }
 
 export async function simulateActivityAction(input: unknown): Promise<ActionResult<AwardResult>> {

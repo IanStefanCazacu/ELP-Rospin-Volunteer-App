@@ -22,7 +22,9 @@ export type LinkIntentResult =
   /** The user already has an identity for this provider: nothing to do. */
   | { kind: 'ALREADY_LINKED'; returnPath: string }
   /** Session authentication is older than the window: sign in again with `provider` first. */
-  | { kind: 'REAUTH_REQUIRED'; provider: Provider; returnPath: string };
+  | { kind: 'REAUTH_REQUIRED'; provider: Provider; returnPath: string }
+  /** Code session: confirm by typing the volunteer's personal code (no provider to re-authenticate with). */
+  | { kind: 'CODE_CONFIRM_REQUIRED'; returnPath: string };
 
 /** Database part of beginAccountLink (no cookies, no network) — used directly by tests. */
 export async function createLinkIntent(
@@ -51,9 +53,8 @@ export async function createLinkIntent(
   if (existing) return { kind: 'ALREADY_LINKED', returnPath: path };
 
   if (now.getTime() - session.authenticatedAt.getTime() > LINK_REAUTH_WINDOW_MS) {
-    // A code session has no provider to re-authenticate with: the volunteer signs in with their
-    // code again (sign-in page), then links within the window.
-    if (!session.authProvider) throw new DomainError('UNAUTHENTICATED', 'sign in with your code again to link a provider');
+    // A code session has no provider to re-authenticate with: the volunteer confirms with their code.
+    if (!session.authProvider) return { kind: 'CODE_CONFIRM_REQUIRED', returnPath: path };
     // The session's own provider is by construction an identity already linked to this user.
     return { kind: 'REAUTH_REQUIRED', provider: session.authProvider as Provider, returnPath: path };
   }
@@ -73,13 +74,16 @@ export async function createLinkIntent(
  * Starts an explicit link. Must run in a server action / route handler (sets the sealed OAuth
  * transaction cookie). Returns an absolute URL to navigate to:
  * - the provider authorization URL (normal case);
- * - `${APP_ORIGIN}/api/auth/signin/<provider>?returnPath=…` when recent re-authentication is
- *   required (sign in again through an already-linked provider, then start the link again);
+ * - `${APP_ORIGIN}/api/auth/signin/<provider>?returnPath=…&continueLink=<provider>` when recent
+ *   re-authentication is required (the return page then starts the link again by itself);
+ * - `{ confirmWithCode: true }` for a stale code session (confirm inline with the personal code);
  * - `${APP_ORIGIN}${returnPath}` when the provider is already linked.
  * Throws UNAUTHENTICATED, ONBOARDING_REQUIRED (BLOCKED_CONSENT), VALIDATION_FAILED, or
  * TEMPORARY_FAILURE when the provider / auth secret is not configured or discovery fails.
  */
-export async function beginAccountLink(actor: ActorContext | null, provider: Provider, safeReturnPath: string): Promise<string> {
+export type BeginLinkResult = { url: string } | { confirmWithCode: true };
+
+export async function beginAccountLink(actor: ActorContext | null, provider: Provider, safeReturnPath: string): Promise<BeginLinkResult> {
   if (!actor) throw new DomainError('UNAUTHENTICATED', 'Authentication required');
   if (!isProvider(provider)) throw new DomainError('VALIDATION_FAILED', 'Unknown provider');
   const secret = authSecret();
@@ -96,10 +100,13 @@ export async function beginAccountLink(actor: ActorContext | null, provider: Pro
   }
 
   const intent = await createLinkIntent(prisma, actor, provider, safeReturnPath);
-  if (intent.kind === 'ALREADY_LINKED') return `${origin}${intent.returnPath}`;
+  if (intent.kind === 'ALREADY_LINKED') return { url: `${origin}${intent.returnPath}` };
+  if (intent.kind === 'CODE_CONFIRM_REQUIRED') return { confirmWithCode: true };
   if (intent.kind === 'REAUTH_REQUIRED') {
-    const q = new URLSearchParams({ returnPath: intent.returnPath });
-    return `${origin}/api/auth/signin/${intent.provider}?${q.toString()}`;
+    // After re-authenticating, the return page continues the link without a second click.
+    const sep = intent.returnPath.includes('?') ? '&' : '?';
+    const q = new URLSearchParams({ returnPath: `${intent.returnPath}${sep}continueLink=${provider}` });
+    return { url: `${origin}/api/auth/signin/${intent.provider}?${q.toString()}` };
   }
 
   const req = await buildAuthorizationRequestWith(config, callbackUrlFor(provider), { useNonce: PROVIDER_USES_NONCE[provider] });
@@ -110,5 +117,5 @@ export async function beginAccountLink(actor: ActorContext | null, provider: Pro
   }, secret);
   const jar = await cookies();
   jar.set(oauthCookieName(), sealed, { ...baseCookieOptions(), maxAge: Math.floor(OAUTH_TX_TTL_MS / 1000) });
-  return req.url.toString();
+  return { url: req.url.toString() };
 }

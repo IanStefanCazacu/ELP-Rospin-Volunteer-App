@@ -155,3 +155,33 @@ export async function redeemSignInCode(
     return { token: session.token, expiresAt: session.expiresAt, userId: code.userId };
   });
 }
+
+/**
+ * Recent re-authentication for a code session (account linking): the code must be the signed-in
+ * user's own current code. Refreshes the session's authenticatedAt; audited. VALIDATION_FAILED for
+ * any wrong code (no detail).
+ */
+export async function confirmSessionWithCode(
+  db: Db, actorOrNull: ActorContext | null, input: string, now: Date = new Date(),
+): Promise<void> {
+  if (!actorOrNull) throw new DomainError('UNAUTHENTICATED', 'Authentication required');
+  const actor = actorOrNull;
+  const raw = normalizeCode(input);
+  if (!raw) throw new DomainError('VALIDATION_FAILED', 'code not valid');
+  await db.$transaction(async (tx) => {
+    const code = await tx.signInCode.findUnique({ where: { codeHash: hashCode(raw) } });
+    const valid = code && code.userId === actor.userId && !code.revokedAt && (!code.expiresAt || code.expiresAt > now);
+    if (!valid) throw new DomainError('VALIDATION_FAILED', 'code not valid');
+    const target = await tx.user.findUnique({ where: { id: actor.userId },
+      select: { roles: { select: { role: true } }, volunteerContact: { select: { userId: true } } } });
+    if (!target || !codeEligible({ hasContact: !!target.volunteerContact, roles: target.roles.map((r) => r.role) })) {
+      throw new DomainError('VALIDATION_FAILED', 'code not valid');
+    }
+    const moved = await tx.session.updateMany({
+      where: { id: actor.sessionId, userId: actor.userId, expiresAt: { gt: now } }, data: { authenticatedAt: now },
+    });
+    if (moved.count !== 1) throw new DomainError('UNAUTHENTICATED', 'Authentication required');
+    await tx.signInCode.updateMany({ where: { id: code.id, revokedAt: null }, data: { lastUsedAt: now } });
+    await writeAudit(tx, { actorId: actor.userId, action: 'auth.code_reconfirmed', entity: 'SignInCode', entityId: code.id, details: {} });
+  });
+}
