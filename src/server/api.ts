@@ -1,11 +1,9 @@
 import 'server-only';
 /**
  * Frozen service facade (plan §9) — the ONLY server module that pages (worker C) import for
- * data. Owner: O. Each function resolves the actor on the server and delegates to A/B services.
- * Mutations are exposed to the browser through src/server/actions/*.ts ('use server', owner O),
- * which validate input with the zod schemas from src/contracts and call these functions.
- *
- * Until a function is wired it throws TEMPORARY_FAILURE; C must render that error state.
+ * data. Owner: O. Each function resolves the actor on the server from the session cookie and
+ * delegates to the A/B services, which re-check authorization themselves. Mutations reach the
+ * browser only through src/server/actions/*.ts ('use server'), which validate input with zod.
  */
 import {
   DomainError,
@@ -15,35 +13,86 @@ import {
   type Provider, type PublicCredentialDTO, type ReversalResult, type RuleUpdateInput,
   type SimulatedActivityInput,
 } from '../contracts/index.ts';
+import { prisma } from './db.ts';
+import * as session from './auth/session.ts';
+import * as link from './auth/link.ts';
+import * as onboarding from './privacy/onboarding.ts';
+import * as visibility from './privacy/visibility.ts';
+import * as credentials from './privacy/credentials.ts';
+import * as queries from './points/queries.ts';
+import * as settings from './points/settings.ts';
+import { simulateActivity as simulate } from './points/simulate.ts';
+import { reverseAward as reverse, requireActiveAdmin } from './points/reversal.ts';
 
-const notWired = (name: string): never => {
-  throw new DomainError('TEMPORARY_FAILURE', `${name} is not wired yet`);
-};
+const actor = () => session.getActor();
 
 // ---- session / account (B)
-export async function getAccountStatus(): Promise<AccountStatusDTO | null> { return notWired('getAccountStatus'); }
-export async function completeOwnOnboarding(input: { birthDate: string }): Promise<OnboardingDTO> { void input; return notWired('completeOwnOnboarding'); }
-export async function setOwnProfileVisibility(visible: boolean): Promise<ProfileSettingsDTO> { void visible; return notWired('setOwnProfileVisibility'); }
-export async function getOwnProfileSettings(): Promise<ProfileSettingsDTO> { return notWired('getOwnProfileSettings'); }
-/** Returns the provider authorization URL to redirect to (server-side redirect by the caller). */
-export async function beginAccountLink(provider: Provider, safeReturnPath: string): Promise<string> { void provider; void safeReturnPath; return notWired('beginAccountLink'); }
+export async function getAccountStatus(): Promise<AccountStatusDTO | null> {
+  return session.getAccountStatus();
+}
+export async function completeOwnOnboarding(input: { birthDate: string }): Promise<OnboardingDTO> {
+  return onboarding.completeOwnOnboarding(prisma, await actor(), input);
+}
+export async function setOwnProfileVisibility(visible: boolean): Promise<ProfileSettingsDTO> {
+  return visibility.setOwnProfileVisibility(prisma, await actor(), visible);
+}
+export async function getOwnProfileSettings(): Promise<ProfileSettingsDTO> {
+  return visibility.getOwnProfileSettings(prisma, await actor());
+}
+/** Returns an absolute URL to navigate to (provider, re-auth sign-in, or the return path). */
+export async function beginAccountLink(provider: Provider, safeReturnPath: string): Promise<string> {
+  return link.beginAccountLink(await actor(), provider, safeReturnPath);
+}
 
-// ---- member reads (A)
-export async function getOwnDashboard(): Promise<DashboardDTO> { return notWired('getOwnDashboard'); }
-export async function getOwnHistory(cursor?: string): Promise<HistoryPageDTO> { void cursor; return notWired('getOwnHistory'); }
+// ---- member reads (A) — own data only, ACTIVE accounts
+export async function getOwnDashboard(): Promise<DashboardDTO> {
+  const a = session.assertActor(await actor());
+  return queries.getDashboard(prisma, a.userId);
+}
+export async function getOwnHistory(cursor?: string): Promise<HistoryPageDTO> {
+  const a = session.assertActor(await actor());
+  if (cursor !== undefined && (typeof cursor !== 'string' || cursor.length > 200)) {
+    throw new DomainError('VALIDATION_FAILED', 'invalid cursor');
+  }
+  return queries.getHistory(prisma, a.userId, cursor);
+}
 
 // ---- credentials (B: lookup/authorization/DTOs; A: issuance)
-export async function getPrivateCredential(id: string): Promise<CredentialDTO> { void id; return notWired('getPrivateCredential'); }
-export async function prepareLinkedInCredential(id: string): Promise<LinkedInFieldsDTO> { void id; return notWired('prepareLinkedInCredential'); }
-export async function getPublicCredential(publicId: string): Promise<PublicCredentialDTO | null> { void publicId; return notWired('getPublicCredential'); }
+export async function getPrivateCredential(id: string): Promise<CredentialDTO> {
+  return credentials.getPrivateCredential(prisma, await actor(), id);
+}
+export async function prepareLinkedInCredential(id: string): Promise<LinkedInFieldsDTO> {
+  return credentials.prepareLinkedInCredential(prisma, await actor(), id);
+}
+/** Public: no session needed. Null for unknown, malformed, revoked and hidden alike. */
+export async function getPublicCredential(publicId: string): Promise<PublicCredentialDTO | null> {
+  return credentials.getPublicCredential(prisma, publicId);
+}
 
-// ---- admin (A, guarded by B's actor resolution; global ADMIN + ACTIVE only)
-export async function simulateActivity(input: SimulatedActivityInput): Promise<AwardResult> { void input; return notWired('simulateActivity'); }
-export async function reverseAward(originalId: string, reason: string): Promise<ReversalResult> { void originalId; void reason; return notWired('reverseAward'); }
-export async function updatePointRule(input: RuleUpdateInput): Promise<PointRuleDTO> { void input; return notWired('updatePointRule'); }
-export async function updateLevels(input: LevelUpdateInput): Promise<LevelDTO[]> { void input; return notWired('updateLevels'); }
-export async function listPointRules(): Promise<PointRuleDTO[]> { return notWired('listPointRules'); }
-export async function listLevels(): Promise<LevelDTO[]> { return notWired('listLevels'); }
-export async function listSimulationTargets(): Promise<AdminUserOptionDTO[]> { return notWired('listSimulationTargets'); }
+// ---- admin (A; global ADMIN + ACTIVE enforced inside each service)
+export async function simulateActivity(input: SimulatedActivityInput): Promise<AwardResult> {
+  return simulate(prisma, await actor(), input);
+}
+export async function reverseAward(originalId: string, reason: string): Promise<ReversalResult> {
+  return reverse(prisma, await actor(), originalId, reason);
+}
+export async function updatePointRule(input: RuleUpdateInput): Promise<PointRuleDTO> {
+  return settings.updatePointRule(prisma, await actor(), input);
+}
+export async function updateLevels(input: LevelUpdateInput): Promise<LevelDTO[]> {
+  return settings.updateLevels(prisma, await actor(), input);
+}
+export async function listPointRules(): Promise<PointRuleDTO[]> {
+  return settings.listRules(prisma, await actor());
+}
+export async function listLevels(): Promise<LevelDTO[]> {
+  requireActiveAdmin(await actor());
+  return settings.listLevels(prisma);
+}
+export async function listSimulationTargets(): Promise<AdminUserOptionDTO[]> {
+  return settings.listSimulationTargets(prisma, await actor());
+}
 /** Recent positive awards for the reversal UI (admin). */
-export async function listRecentAwards(): Promise<Array<{ id: string; userName: string; points: number; reason: string; sourceId: string; createdAt: string; reversed: boolean }>> { return notWired('listRecentAwards'); }
+export async function listRecentAwards(): Promise<Array<{ id: string; userName: string; points: number; reason: string; sourceId: string; createdAt: string; reversed: boolean }>> {
+  return settings.listRecentAwards(prisma, await actor());
+}
