@@ -1,0 +1,20 @@
+-- Runtime role privileges. Re-applied after every migration by scripts/db-migrate.ts (idempotent).
+-- :runtime_role is substituted by the script with the role parsed from DATABASE_URL.
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM :runtime_role;
+REVOKE ALL ON ALL SEQUENCES IN SCHEMA public FROM :runtime_role;
+GRANT USAGE ON SCHEMA public TO :runtime_role;
+
+-- Append-only / immutable: read + insert only.
+GRANT SELECT, INSERT ON "PointTransaction", "AuditLog", "UserBadge", "Credential",
+  "AwardMetadata", "PointReversal", "Identity", "UserRole" TO :runtime_role;
+
+-- Reference data the runtime reads; branch/role provisioning uses the owner connection.
+GRANT SELECT ON "Badge" TO :runtime_role;
+
+-- Mutable application state.
+GRANT SELECT, INSERT ON "User" TO :runtime_role;
+GRANT UPDATE ("name", "birthDate") ON "User" TO :runtime_role;
+GRANT SELECT, INSERT, UPDATE ON "ProfileSettings" TO :runtime_role;
+GRANT SELECT, UPDATE ON "PointRule" TO :runtime_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON "Level" TO :runtime_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON "Session", "AccountLinkIntent" TO :runtime_role;

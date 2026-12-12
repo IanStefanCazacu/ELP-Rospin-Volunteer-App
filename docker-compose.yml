@@ -1,0 +1,16 @@
+# Alternative to scripts/pg-local.sh. Same port and superuser as the local cluster.
+services:
+  db:
+    image: postgres:14  # matches the version CI and local tests ran on (14.x)
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "54329:5432"
+    volumes:
+      - rospin_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+volumes:
+  rospin_pg:
