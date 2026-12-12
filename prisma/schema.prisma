@@ -37,23 +37,23 @@ enum Role {
 }
 
 model User {
-  id        String    @id @default(cuid())
-  email     String    @unique
+  id        String     @id @default(cuid())
+  email     String     @unique
   name      String
-  birthDate DateTime? @db.Date
+  birthDate DateTime?  @db.Date
   branch    Branch?
   roles     UserRole[]
-  createdAt DateTime  @default(now())
+  createdAt DateTime   @default(now()) @db.Timestamptz(3)
 
   transactions    PointTransaction[]
-  auditEntries    AuditLog[]         @relation("AuditActor")
+  auditEntries    AuditLog[]          @relation("AuditActor")
   badges          UserBadge[]
   credentials     Credential[]
   profileSettings ProfileSettings?
   identities      Identity[]
   sessions        Session[]
   linkIntents     AccountLinkIntent[]
-  reversalsMade   PointReversal[]    @relation("ReversalActor")
+  reversalsMade   PointReversal[]     @relation("ReversalActor")
 }
 
 /// branch = null means the role applies to all branches.
@@ -76,7 +76,7 @@ model AuditLog {
   entity    String
   entityId  String
   details   Json
-  createdAt DateTime @default(now())
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
   actor     User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: Restrict)
 
   @@index([entity, entityId])
@@ -93,13 +93,13 @@ model PointTransaction {
   source         String
   sourceId       String
   idempotencyKey String   @unique
-  createdAt      DateTime @default(now())
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
   user           User     @relation(fields: [userId], references: [id], onDelete: Restrict)
 
-  awardMetadata     AwardMetadata?
-  reversedBy        PointReversal? @relation("ReversalOriginal")
-  correctionFor     PointReversal? @relation("ReversalCorrection")
-  triggeredBadges   UserBadge[]
+  awardMetadata        AwardMetadata?
+  reversedBy           PointReversal? @relation("ReversalOriginal")
+  correctionFor        PointReversal? @relation("ReversalCorrection")
+  triggeredBadges      UserBadge[]
   triggeredCredentials Credential[]
 
   @@index([userId, createdAt, id])
@@ -111,14 +111,14 @@ model PointTransaction {
 model PointRule {
   id        String   @id @default(cuid())
   code      String   @unique // e.g. "event.checkin" — used as PointTransaction.reason
-  source    String   // common-model source: "events" | "courses" | "games" | "volunteering"
+  source    String // common-model source: "events" | "courses" | "games" | "volunteering"
   points    Int
   enabled   Boolean  @default(true)
-  dailyCap  Int?     // positive-points budget per user per business day; null = uncapped
+  dailyCap  Int? // positive-points budget per user per business day; null = uncapped
   version   Int      @default(1)
   labelRo   String
   labelEn   String
-  updatedAt DateTime @updatedAt
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   awards AwardMetadata[]
 }
@@ -154,7 +154,7 @@ model UserBadge {
   id                      String           @id @default(cuid())
   userId                  String
   badgeId                 String
-  issuedAt                DateTime         @default(now())
+  issuedAt                DateTime         @default(now()) @db.Timestamptz(3)
   triggeringTransactionId String
   user                    User             @relation(fields: [userId], references: [id], onDelete: Restrict)
   badge                   Badge            @relation(fields: [badgeId], references: [id], onDelete: Restrict)
@@ -169,13 +169,13 @@ model Credential {
   userId                  String
   milestoneLevelId        String
   publicId                String           @unique
-  issuedAt                DateTime         @default(now())
+  issuedAt                DateTime         @default(now()) @db.Timestamptz(3)
   issuedLevelNumber       Int
   issuedLevelLabelRo      String
   issuedLevelLabelEn      String
   issuedThreshold         Int
   issuer                  String
-  revokedAt               DateTime?
+  revokedAt               DateTime?        @db.Timestamptz(3)
   triggeringTransactionId String
   user                    User             @relation(fields: [userId], references: [id], onDelete: Restrict)
   milestoneLevel          Level            @relation(fields: [milestoneLevelId], references: [id], onDelete: Restrict)
@@ -195,7 +195,7 @@ model ProfileSettings {
   userId           String           @id
   profilePublic    Boolean          @default(false)
   onboardingStatus OnboardingStatus @default(PENDING_AGE)
-  updatedAt        DateTime         @updatedAt
+  updatedAt        DateTime         @updatedAt @db.Timestamptz(3)
   user             User             @relation(fields: [userId], references: [id], onDelete: Restrict)
 }
 
@@ -218,7 +218,7 @@ model PointReversal {
   correctionTransactionId String           @unique
   reason                  String
   actorId                 String
-  createdAt               DateTime         @default(now())
+  createdAt               DateTime         @default(now()) @db.Timestamptz(3)
   original                PointTransaction @relation("ReversalOriginal", fields: [originalTransactionId], references: [id], onDelete: Restrict)
   correction              PointTransaction @relation("ReversalCorrection", fields: [correctionTransactionId], references: [id], onDelete: Restrict)
   actor                   User             @relation("ReversalActor", fields: [actorId], references: [id], onDelete: Restrict)
@@ -239,7 +239,7 @@ model Identity {
   subject       String
   email         String?
   emailVerified Boolean?
-  createdAt     DateTime @default(now())
+  createdAt     DateTime @default(now()) @db.Timestamptz(3)
   user          User     @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@unique([provider, subject])
@@ -248,29 +248,29 @@ model Identity {
 
 /// Opaque database session. `id` stores SHA-256(token); the token lives only in the cookie.
 model Session {
-  id              String    @id
+  id              String   @id
   userId          String
-  createdAt       DateTime  @default(now())
-  expiresAt       DateTime
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt       DateTime @db.Timestamptz(3)
   /// Last time the user completed a provider login in this session (for link reauthentication).
-  authenticatedAt DateTime
+  authenticatedAt DateTime @db.Timestamptz(3)
   authProvider    Provider
-  user            User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  user            User     @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@index([userId])
 }
 
 /// Short-lived, single-use permission to attach a second provider to an existing user.
 model AccountLinkIntent {
-  id          String    @id // SHA-256 of the random intent token
-  userId      String
-  sessionId   String
-  provider    Provider
-  returnPath  String
-  createdAt   DateTime  @default(now())
-  expiresAt   DateTime
-  consumedAt  DateTime?
-  user        User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  id         String    @id // SHA-256 of the random intent token
+  userId     String
+  sessionId  String
+  provider   Provider
+  returnPath String
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt  DateTime  @db.Timestamptz(3)
+  consumedAt DateTime? @db.Timestamptz(3)
+  user       User      @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@index([userId])
 }

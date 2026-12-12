@@ -99,7 +99,7 @@ test('invalid instant is rejected', () => {
 
 // ---------- rules & caps ----------
 
-const rule: PointRuleSnapshot = { id: 'r1', code: 'event.checkin', points: 40, enabled: true, dailyCap: null, version: 3 };
+const rule: PointRuleSnapshot = { id: 'r1', code: 'event.checkin', source: 'events', points: 40, enabled: true, dailyCap: null, version: 3 };
 
 test('rule check: disabled, stale version and stale amount', () => {
   assert.equal(code(() => checkRuleForAward(rule, 40, 3)), 'OK');

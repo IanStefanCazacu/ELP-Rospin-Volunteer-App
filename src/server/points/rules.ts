@@ -6,8 +6,10 @@ import { DomainError, MAX_ABS_POINTS } from '../../contracts/index.ts';
 
 export interface PointRuleSnapshot {
   id: string;
-  /** Immutable activity identity, e.g. `event.attendance`. */
+  /** Immutable activity identity, e.g. `event.checkin` (also the ledger `reason`). */
   code: string;
+  /** Common-model source the rule awards under, e.g. `events`. */
+  source: string;
   points: number;
   enabled: boolean;
   /** Positive-points budget per user per business day; null = uncapped. */
