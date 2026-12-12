@@ -1491,3 +1491,350 @@ button.badge-toast__close {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
+
+/* ==========================================================================
+   ROSPIN Cohesive Animation System
+   ========================================================================== */
+:root {
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- 1. Button interactions (hover, press, spring release, loading, success) ---------- */
+button,
+.button {
+  transition:
+    background var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth),
+    box-shadow var(--dur-normal) var(--ease-spring),
+    transform 240ms var(--ease-spring),
+    filter var(--dur-fast) var(--ease-smooth);
+  will-change: transform;
+}
+
+button:not(:disabled):not([aria-disabled="true"]):hover,
+.button:not(:disabled):not([aria-disabled="true"]):hover {
+  transform: translateY(-1px) scale(1.015);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+}
+
+button:not(:disabled):not([aria-disabled="true"]):active,
+.button:not(:disabled):not([aria-disabled="true"]):active {
+  transform: translateY(1px) scale(0.97);
+  transition-duration: 90ms;
+}
+
+button.button--primary:not(:disabled):not([aria-disabled="true"]):hover,
+.button--primary:not(:disabled):not([aria-disabled="true"]):hover {
+  box-shadow: 0 6px 24px rgba(255, 209, 45, 0.32), var(--glow-yellow);
+}
+
+button:disabled,
+button[aria-disabled="true"],
+.button[aria-disabled="true"] {
+  opacity: 0.48;
+  transform: none !important;
+  box-shadow: none !important;
+  filter: saturate(0.6);
+}
+
+/* Loading state */
+button[aria-busy="true"],
+.button--loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.82;
+}
+button[aria-busy="true"]::after,
+.button--loading::after {
+  content: "";
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: rospin-spin 650ms linear infinite;
+}
+
+/* Success confirmation state */
+.button--success {
+  border-color: var(--success) !important;
+  box-shadow: 0 0 18px rgba(91, 224, 149, 0.28) !important;
+  animation: rospin-success-pop 380ms var(--ease-bounce);
+}
+
+@keyframes rospin-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rospin-success-pop {
+  0% { transform: scale(0.96); }
+  55% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 2. Micro-interactions (nav, tabs, selects, modals, alerts) ---------- */
+.site-nav a {
+  transition:
+    background var(--dur-fast) var(--ease-smooth),
+    color var(--dur-fast) var(--ease-smooth),
+    border-color var(--dur-fast) var(--ease-smooth),
+    transform 200ms var(--ease-spring);
+}
+.site-nav a:hover {
+  transform: translateY(-1px);
+}
+
+select {
+  transition:
+    border-color var(--dur-fast) var(--ease-smooth),
+    box-shadow var(--dur-fast) var(--ease-smooth),
+    background var(--dur-fast) var(--ease-smooth);
+}
+select:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.alert {
+  animation: rospin-fade-slide-up 260ms var(--ease-spring);
+}
+
+.badge-modal-backdrop {
+  animation: rospin-backdrop-in 220ms var(--ease-smooth);
+}
+.badge-modal {
+  animation: rospin-modal-in 280ms var(--ease-spring);
+}
+
+@keyframes rospin-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rospin-modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rospin-fade-slide-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 3. Space Journey: category entrances, orbital unlock & completion ---------- */
+.journey-chapter {
+  animation: rospin-chapter-enter 420ms var(--ease-spring) both;
+}
+.journey-chapter--complete {
+  box-shadow: inset 0 0 0 1px rgba(91, 224, 149, 0.24);
+}
+.journey-chapter--complete .tag {
+  border-color: rgba(91, 224, 149, 0.5);
+  color: var(--success);
+  background: rgba(91, 224, 149, 0.12);
+}
+
+@keyframes rospin-chapter-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.journey-detail {
+  transition: border-color var(--dur-normal) var(--ease-smooth), box-shadow var(--dur-normal) var(--ease-spring);
+}
+.journey-detail__hero .celestial-svg {
+  animation: rospin-celestial-enter 340ms var(--ease-spring);
+}
+@keyframes rospin-celestial-enter {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Newly unlocked level highlight + orbital pulse + bounce */
+.journey-node--just-unlocked .journey-pill {
+  animation: rospin-level-unlock 700ms var(--ease-bounce);
+  border-color: var(--c-yellow);
+  box-shadow: 0 0 28px rgba(255, 209, 45, 0.45);
+}
+.journey-node--just-unlocked .journey-planet {
+  position: relative;
+}
+.journey-node--just-unlocked .journey-planet::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 209, 45, 0.65);
+  animation: rospin-orbital-pulse 1.6s var(--ease-out) 2;
+  pointer-events: none;
+}
+.journey-node--just-unlocked .celestial-svg {
+  animation: rospin-level-unlock 750ms var(--ease-bounce);
+}
+
+@keyframes rospin-level-unlock {
+  0% { opacity: 0.45; transform: scale(0.82); filter: grayscale(0.8); }
+  55% { opacity: 1; transform: scale(1.1); filter: brightness(1.18); }
+  100% { opacity: 1; transform: scale(1); filter: none; }
+}
+@keyframes rospin-orbital-pulse {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+/* ---------- 4. Profile & Badge Collection animations ---------- */
+.badges-grid > .badge-card {
+  animation: rospin-fade-slide-up 280ms var(--ease-spring) both;
+}
+
+.badge-card__icon-wrap {
+  transition: transform 240ms var(--ease-spring), box-shadow 240ms var(--ease-spring);
+}
+button.badge-card:hover .badge-card__icon-wrap {
+  transform: scale(1.08);
+}
+
+.badge-card--just-earned {
+  animation: rospin-badge-highlight 1.2s var(--ease-spring);
+  box-shadow: 0 0 0 2px var(--c-yellow), 0 0 26px rgba(255, 209, 45, 0.35);
+}
+@keyframes rospin-badge-highlight {
+  0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(255, 209, 45, 0.7); }
+  50% { transform: scale(1.03); box-shadow: 0 0 0 4px rgba(255, 209, 45, 0.35), 0 0 32px rgba(255, 209, 45, 0.45); }
+  100% { transform: scale(1); }
+}
+
+.badge-counter--pulse {
+  animation: rospin-counter-pop 420ms var(--ease-bounce);
+}
+@keyframes rospin-counter-pop {
+  0% { transform: scale(0.9); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 5. Rarity-tiered Achievement Notification animations ---------- */
+.badge-toast--common {
+  border-color: rgba(255, 255, 255, 0.28);
+  animation: rospin-toast-common 300ms var(--ease-spring);
+}
+.badge-toast--rare {
+  border-color: rgba(20, 180, 228, 0.65);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(20, 180, 228, 0.25);
+  animation: rospin-toast-rare 420ms var(--ease-spring);
+}
+.badge-toast--rare .badge-toast__icon {
+  background: rgba(20, 180, 228, 0.18);
+  color: var(--c-blue);
+  animation: rospin-icon-reveal-rare 550ms var(--ease-bounce);
+}
+
+.badge-toast--epic {
+  border-color: rgba(244, 108, 52, 0.72);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6), 0 0 28px rgba(244, 108, 52, 0.32);
+  animation: rospin-toast-epic 480ms var(--ease-bounce);
+}
+.badge-toast--epic .badge-toast__icon {
+  background: rgba(244, 108, 52, 0.2);
+  color: var(--c-orange);
+  animation: rospin-icon-reveal-epic 650ms var(--ease-bounce);
+}
+
+.badge-toast--legendary {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--c-yellow);
+  background: linear-gradient(135deg, rgba(32, 24, 10, 0.98) 0%, rgba(16, 16, 20, 0.98) 100%);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.68), 0 0 36px rgba(255, 209, 45, 0.42);
+  animation: rospin-toast-legendary 580ms var(--ease-bounce);
+}
+.badge-toast--legendary::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle, rgba(255, 209, 45, 0.22) 0%, transparent 62%);
+  animation: rospin-legendary-aura 2.2s ease-out forwards;
+  pointer-events: none;
+}
+.badge-toast--legendary .badge-toast__icon {
+  background: rgba(255, 209, 45, 0.24);
+  color: var(--c-yellow);
+  box-shadow: 0 0 20px rgba(255, 209, 45, 0.45);
+  animation: rospin-icon-reveal-legendary 760ms var(--ease-bounce);
+}
+
+.badge-toast__body > * {
+  animation: rospin-fade-slide-up 340ms var(--ease-spring) both;
+}
+.badge-toast__body > *:nth-child(2) { animation-delay: 50ms; }
+.badge-toast__body > *:nth-child(3) { animation-delay: 100ms; }
+.badge-toast__body > *:nth-child(4) { animation-delay: 150ms; }
+
+.badge-toast--closing {
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 180ms var(--ease-smooth), transform 180ms var(--ease-smooth);
+}
+
+@keyframes rospin-toast-common {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rospin-toast-rare {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rospin-toast-epic {
+  0% { opacity: 0; transform: translateY(16px) scale(0.9); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rospin-toast-legendary {
+  0% { opacity: 0; transform: translateY(20px) scale(0.86); }
+  60% { opacity: 1; transform: translateY(-4px) scale(1.04); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rospin-icon-reveal-rare {
+  0% { opacity: 0; transform: scale(0.6) rotate(-12deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes rospin-icon-reveal-epic {
+  0% { opacity: 0; transform: scale(0.5) rotate(-18deg); }
+  70% { transform: scale(1.12) rotate(6deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes rospin-icon-reveal-legendary {
+  0% { opacity: 0; transform: scale(0.4) rotate(-25deg); }
+  65% { transform: scale(1.18) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes rospin-legendary-aura {
+  0% { opacity: 0; transform: scale(0.6); }
+  40% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+/* Level unlock toast accent */
+.badge-toast--level {
+  border-color: rgba(20, 180, 228, 0.72);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6), 0 0 26px rgba(20, 180, 228, 0.28);
+}
+
+/* ---------- 6. Reduced Motion Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  button:hover,
+  .button:hover,
+  button:active,
+  .button:active,
+  .site-nav a:hover,
+  button.badge-card:hover .badge-card__icon-wrap {
+    transform: none !important;
+  }
+}
