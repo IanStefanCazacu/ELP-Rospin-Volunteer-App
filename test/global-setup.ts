@@ -20,4 +20,10 @@ export default async function setup() {
     await c.end();
   }
   await migrate(withDatabase(owner.url, TEMPLATE_DB), runtime.user);
+  // Integration suites deliberately load their own historical level fixtures. Production
+  // migrations install the new 100-level progression; the otherwise empty test template
+  // drops only these mutable reference rows before any credentials/users exist.
+  const fixtureConfig = new pg.Client({ connectionString: withDatabase(owner.url, TEMPLATE_DB) });
+  await fixtureConfig.connect();
+  try { await fixtureConfig.query('DELETE FROM "Level"'); } finally { await fixtureConfig.end(); }
 }

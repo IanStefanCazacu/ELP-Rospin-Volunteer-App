@@ -16,6 +16,7 @@ import { requireEnv } from './env.ts';
 
 export const SEED_USERS = {
   admin: 'seed_admin',
+  manager: 'seed_manager',
   participant: 'seed_participant',
   voluntar: 'seed_voluntar',
   minor17: 'seed_minor_17',

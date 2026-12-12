@@ -56,6 +56,29 @@ export interface CallbackOutcome {
   clearTransactionCookie: true;
 }
 
+/**
+ * Diagnostic summary of an openid-client failure: error class, library code, provider error code
+ * and a bounded message (which names the failed check, e.g. a claim or response property). Never
+ * includes tokens, codes, response bodies or personal data.
+ */
+export function describeExchangeError(e: unknown): string {
+  const parts: string[] = [];
+  let cur: unknown = e;
+  for (let depth = 0; cur && depth < 3; depth++) {
+    const o = cur as { name?: unknown; code?: unknown; error?: unknown; status?: unknown; message?: unknown; cause?: unknown };
+    const bits = [
+      typeof o.name === 'string' ? o.name : typeof cur,
+      typeof o.code === 'string' ? `code=${o.code}` : '',
+      typeof o.error === 'string' ? `error=${o.error}` : '',
+      typeof o.status === 'number' ? `status=${o.status}` : '',
+      typeof o.message === 'string' ? `"${o.message.replace(/[A-Za-z0-9_\-.]{40,}/g, '…').slice(0, 200)}"` : '',
+    ].filter(Boolean);
+    parts.push(bits.join(' '));
+    cur = o.cause instanceof Error ? o.cause : null;
+  }
+  return parts.join(' <- ');
+}
+
 const signInError = (code: SignInErrorCode): CallbackOutcome => ({
   redirectTo: withQuery(SIGN_IN_PAGE, { [AUTH_ERROR_PARAM]: code }),
   clearTransactionCookie: true,
@@ -88,7 +111,7 @@ export async function handleOAuthCallback(
       state: tx.state, nonce: tx.nonce, ...(tx.codeVerifier ? { codeVerifier: tx.codeVerifier } : {}),
     });
   } catch (e) {
-    console.error(`[auth] ${tx.provider} code exchange failed`, e instanceof Error ? e.name : typeof e);
+    console.error(`[auth] ${tx.provider} code exchange failed`, describeExchangeError(e));
     return fail('OAUTH_FAILED', 'OAUTH_FAILED');
   }
   if (claims.provider !== tx.provider) return fail('OAUTH_FAILED', 'OAUTH_FAILED');

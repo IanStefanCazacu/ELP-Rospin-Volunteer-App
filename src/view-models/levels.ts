@@ -8,7 +8,7 @@ export interface LevelDraft {
   credentialMilestone: boolean;
 }
 
-export type LevelDraftError = 'empty' | 'firstThresholdZero' | 'thresholdsIncrease' | 'thresholdInvalid' | 'labelsRequired';
+export type LevelDraftError = 'empty' | 'firstThresholdZero' | 'thresholdsIncrease' | 'thresholdInvalid' | 'labelsRequired' | 'levelCount' | 'stepCostsIncrease';
 
 export function toLevelDrafts(levels: LevelDTO[]): LevelDraft[] {
   return [...levels]
@@ -24,6 +24,8 @@ export function toLevelDrafts(levels: LevelDTO[]): LevelDraft[] {
  */
 export function buildLevelUpdate(drafts: LevelDraft[]): { ok: true; input: LevelUpdateInput } | { ok: false; error: LevelDraftError } {
   if (drafts.length === 0) return { ok: false, error: 'empty' };
+  if (drafts.length !== 100) return { ok: false, error: 'levelCount' };
+  let previousCost = 0;
   const levels: LevelUpdateInput['levels'] = [];
   for (let i = 0; i < drafts.length; i++) {
     const d = drafts[i];
@@ -32,8 +34,14 @@ export function buildLevelUpdate(drafts: LevelDraft[]): { ok: true; input: Level
     if (!labelRo || !labelEn) return { ok: false, error: 'labelsRequired' };
     if (!/^\d{1,8}$/.test(d.threshold.trim())) return { ok: false, error: 'thresholdInvalid' };
     const threshold = Number(d.threshold.trim());
+    if (threshold > 10_000_000) return { ok: false, error: 'thresholdInvalid' };
     if (i === 0 && threshold !== 0) return { ok: false, error: 'firstThresholdZero' };
     if (i > 0 && threshold <= levels[i - 1].threshold) return { ok: false, error: 'thresholdsIncrease' };
+    if (i > 0) {
+      const cost = threshold - levels[i - 1].threshold;
+      if (cost <= previousCost) return { ok: false, error: 'stepCostsIncrease' };
+      previousCost = cost;
+    }
     levels.push({ number: i + 1, labelRo, labelEn, threshold, credentialMilestone: d.credentialMilestone });
   }
   return { ok: true, input: { levels } };

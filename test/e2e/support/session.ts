@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import type { BrowserContext } from '@playwright/test';
 
-export type SeedUserKey = 'admin' | 'participant' | 'voluntar' | 'minor17' | 'minor15';
+export type SeedUserKey = 'admin' | 'manager' | 'participant' | 'voluntar' | 'minor17' | 'minor15';
 
 export const BASE_URL = process.env.E2E_BASE_URL ?? 'http://localhost:3000';
 

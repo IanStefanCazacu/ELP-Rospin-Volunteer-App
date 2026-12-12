@@ -151,17 +151,24 @@ describe('error mapping', () => {
 });
 
 describe('levels editor', () => {
-  it('round-trips levels into a valid update', () => {
-    const r = buildLevelUpdate(toLevelDrafts([L2, L1]));
-    expect(r).toEqual({ ok: true, input: { levels: [{ ...L1 }, { ...L2 }] } });
+  const levels = Array.from({ length: 100 }, (_, i) => ({
+    number: i + 1, labelRo: `Nivel ${i + 1}`, labelEn: `Level ${i + 1}`,
+    threshold: 100 * i + 25 * i * (i - 1) / 2, credentialMilestone: i === 1,
+  }));
+  it('round-trips the full 100-level progression in number order', () => {
+    const r = buildLevelUpdate(toLevelDrafts([...levels].reverse()));
+    expect(r).toEqual({ ok: true, input: { levels } });
   });
-  it('rejects invalid sets with specific errors', () => {
-    const d = toLevelDrafts([L1, L2]);
+  it('rejects invalid full sets with specific errors', () => {
+    const d = toLevelDrafts(levels);
+    const changed = (index: number, patch: Partial<typeof d[number]>) => d.map((row, i) => i === index ? { ...row, ...patch } : row);
     expect(buildLevelUpdate([])).toEqual({ ok: false, error: 'empty' });
-    expect(buildLevelUpdate([{ ...d[0], threshold: '5' }])).toEqual({ ok: false, error: 'firstThresholdZero' });
-    expect(buildLevelUpdate([d[0], { ...d[1], threshold: '0' }])).toEqual({ ok: false, error: 'thresholdsIncrease' });
-    expect(buildLevelUpdate([d[0], { ...d[1], threshold: '1.5' }])).toEqual({ ok: false, error: 'thresholdInvalid' });
-    expect(buildLevelUpdate([{ ...d[0], labelEn: '  ' }])).toEqual({ ok: false, error: 'labelsRequired' });
+    expect(buildLevelUpdate(d.slice(0, 99))).toEqual({ ok: false, error: 'levelCount' });
+    expect(buildLevelUpdate(changed(0, { threshold: '5' }))).toEqual({ ok: false, error: 'firstThresholdZero' });
+    expect(buildLevelUpdate(changed(1, { threshold: '0' }))).toEqual({ ok: false, error: 'thresholdsIncrease' });
+    expect(buildLevelUpdate(changed(1, { threshold: '1.5' }))).toEqual({ ok: false, error: 'thresholdInvalid' });
+    expect(buildLevelUpdate(changed(0, { labelEn: '  ' }))).toEqual({ ok: false, error: 'labelsRequired' });
+    expect(buildLevelUpdate(changed(2, { threshold: '200' }))).toEqual({ ok: false, error: 'stepCostsIncrease' });
   });
   it('parses optional positive integers', () => {
     expect(parseOptionalPositiveInt('')).toBeNull();

@@ -496,6 +496,7 @@ button[aria-disabled="true"] {
 
 input[type="text"],
 input[type="date"],
+input[type="datetime-local"],
 input[type="number"],
 input[type="url"],
 select,
@@ -694,3 +695,9 @@ dl.details dd { margin: 0; font-weight: 600; color: var(--c-white); }
 @media (prefers-reduced-motion: no-preference) {
   .progress__bar { transition: width 360ms var(--ease-out); }
 }
+
+/* Event workflows keep each volunteer and review separate on narrow screens. */
+details { min-width: 0; border-top: 1px solid var(--border); padding-top: 0.75rem; }
+summary { cursor: pointer; min-height: 2.75rem; font-weight: 600; color: var(--accent); }
+details[open] > summary { margin-bottom: 0.75rem; }
+.event-entry { border-top: 1px solid var(--border); padding-top: 0.75rem; }

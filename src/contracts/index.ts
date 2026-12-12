@@ -7,7 +7,8 @@
  */
 import { z } from 'zod';
 
-export const CONTRACT_VERSION = '1.0.0';
+export const CONTRACT_VERSION = '2.0.0';
+export * from './events.ts';
 
 // ------------------------------------------------------------------ errors
 
@@ -19,12 +20,16 @@ export type DomainErrorCode =
   | 'NOT_FOUND' | 'IDEMPOTENCY_CONFLICT' | 'ACTIVITY_ALREADY_AWARDED'
   | 'DAILY_CAP_EXCEEDED' | 'ALREADY_REVERSED' | 'RULE_CHANGED'
   | 'PROVIDER_LINK_REQUIRED' | 'IDENTITY_ALREADY_LINKED'
-  | 'ONBOARDING_REQUIRED' | 'TEMPORARY_FAILURE';
+  | 'ONBOARDING_REQUIRED' | 'TEMPORARY_FAILURE'
+  | 'EVENT_LIMIT_EXCEEDED' | 'HOURS_LIMIT_EXCEEDED' | 'TIME_OVERLAP' | 'EVENT_CLOSED'
+  | 'BONUS_LIMIT_EXCEEDED' | 'MULTIPLIER_OVERLAP';
 
 export const DOMAIN_ERROR_CODES = [
   'UNAUTHENTICATED', 'FORBIDDEN', 'VALIDATION_FAILED', 'NOT_FOUND', 'IDEMPOTENCY_CONFLICT',
   'ACTIVITY_ALREADY_AWARDED', 'DAILY_CAP_EXCEEDED', 'ALREADY_REVERSED', 'RULE_CHANGED',
   'PROVIDER_LINK_REQUIRED', 'IDENTITY_ALREADY_LINKED', 'ONBOARDING_REQUIRED', 'TEMPORARY_FAILURE',
+  'EVENT_LIMIT_EXCEEDED', 'HOURS_LIMIT_EXCEEDED', 'TIME_OVERLAP', 'EVENT_CLOSED',
+  'BONUS_LIMIT_EXCEEDED', 'MULTIPLIER_OVERLAP',
 ] as const satisfies readonly DomainErrorCode[];
 
 /** The only error type services throw on purpose. `details` must never contain personal data. */
@@ -76,7 +81,7 @@ export const REVERSAL_KEY_PREFIX = 'reversal';
 
 export const ROLES = [
   'ADMIN', 'COORDONATOR_FILIALA', 'RESPONSABIL_VOLUNTARI', 'FINANCIAR', 'EDITOR_CURS',
-  'EDITOR_STIRI', 'STAFF_EVENIMENT', 'VOLUNTAR', 'PARTICIPANT',
+  'EDITOR_STIRI', 'STAFF_EVENIMENT', 'EVENT_MANAGER', 'VOLUNTAR', 'PARTICIPANT',
 ] as const;
 export type Role = (typeof ROLES)[number];
 export const BRANCHES = ['BUCURESTI', 'CLUJ_NAPOCA', 'TIMISOARA', 'PITESTI', 'BUZAU'] as const;
@@ -127,14 +132,14 @@ export const ruleUpdateInput = z.object({
 export type RuleUpdateInput = z.infer<typeof ruleUpdateInput>;
 
 export const levelUpdateInput = z.object({
-  /** Complete replacement set; numbers 1..n, thresholds start at 0 and strictly increase. */
+  /** Complete set 1..100; thresholds start at 0 and marginal level costs strictly increase. */
   levels: z.array(z.object({
     number: z.number().int().min(1).max(100),
     labelRo: z.string().trim().min(1).max(80),
     labelEn: z.string().trim().min(1).max(80),
     threshold: z.number().int().min(0).max(10_000_000),
     credentialMilestone: z.boolean(),
-  }).strict()).min(1).max(100),
+  }).strict()).length(100),
 }).strict();
 export type LevelUpdateInput = z.infer<typeof levelUpdateInput>;
 
@@ -244,6 +249,7 @@ export interface PointRuleDTO {
   code: string;
   source: PointSource;
   points: number;
+  pricingMode?: 'FIXED' | 'HOURLY' | 'MANUAL';
   enabled: boolean;
   dailyCap: number | null;
   version: number;
@@ -267,6 +273,7 @@ export interface AccountStatusDTO {
   onboardingStatus: OnboardingStatus;
   linkedProviders: Provider[];
   isAdmin: boolean;
+  isEventManager: boolean;
 }
 
 /** Copy fields for LinkedIn's manual "Add to profile" form (no autofill promised). */

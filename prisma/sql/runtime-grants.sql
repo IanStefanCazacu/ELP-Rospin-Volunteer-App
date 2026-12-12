@@ -18,3 +18,8 @@ GRANT SELECT, INSERT, UPDATE ON "ProfileSettings" TO :runtime_role;
 GRANT SELECT, UPDATE ON "PointRule" TO :runtime_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON "Level" TO :runtime_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON "Session", "AccountLinkIntent" TO :runtime_role;
+
+-- Event state: no destructive deletion, historical work and reward evidence retained.
+GRANT SELECT, INSERT, UPDATE ON "Event", "EventAssignment", "ImportanceTier", "EventSettings" TO :runtime_role;
+GRANT SELECT, INSERT ON "VolunteerTimeEntry", "ManagerBonus", "TimedMultiplier" TO :runtime_role;
+GRANT UPDATE ("status", "transactionId", "reviewerId", "reviewedAt", "reviewReason") ON "VolunteerTimeEntry" TO :runtime_role;

@@ -26,6 +26,17 @@ async function codeOf(p: Promise<unknown>): Promise<string> {
 const sim = (actor: ActorContext, targetUserId: string, ruleCode: string, activityId: string) =>
   simulateActivity(db.prisma, actor, { targetUserId, ruleCode, activityId });
 
+/** Preserve historical fixture thresholds while exercising the complete production editor. */
+const completeLevels = (initial: typeof LEVELS) => {
+  const result = initial.map((level) => ({ ...level }));
+  while (result.length < 100) {
+    const last = result[result.length - 1];
+    const previous = result[result.length - 2];
+    result.push({ ...last, number: last.number + 1, threshold: last.threshold + last.threshold - previous.threshold + 25, credentialMilestone: false });
+  }
+  return result;
+};
+
 describe('acceptance', () => {
   test('three activities (40 + 30 + 30) → balance 100, level 2, exactly one credential', async () => {
     const u = await createUser(db);
@@ -278,26 +289,26 @@ describe('settings', () => {
   test('threshold edit does not revoke; next positive award evaluates newly satisfied and jumped milestones', async () => {
     const u = await createUser(db);
     await sim(adm, u.userId, 'event.checkin', 'thr-1'); // 40
-    const lowered = LEVELS.map((l) => ({ ...l, threshold: l.number === 2 ? 50 : l.threshold, credentialMilestone: l.number >= 2 }));
+    const lowered = completeLevels(LEVELS.map((l) => ({ ...l, threshold: l.number === 2 ? 50 : l.threshold, credentialMilestone: l.number >= 2 })));
     await updateLevels(db.prisma, adm, { levels: lowered });
     try {
       expect(await count(db, 'Credential', `"userId" = $1`, [u.userId])).toBe(0); // no retroactive grant
       await sim(adm, u.userId, 'course.completed', 'thr-2'); // 70 → level 2 (50) only
       expect(await count(db, 'Credential', `"userId" = $1`, [u.userId])).toBe(1);
-      await updateLevels(db.prisma, adm, { levels: lowered.map((l) => ({ ...l, threshold: l.number === 3 ? 90 : l.threshold })) });
-      const r = await sim(adm, u.userId, 'game.result', 'thr-3'); // 100 → level 3
+      await updateLevels(db.prisma, adm, { levels: completeLevels(lowered.slice(0, 3).map((l) => ({ ...l, threshold: l.number === 3 ? 110 : l.threshold }))) });
+      const r = await sim(adm, u.userId, 'event.checkin', 'thr-3'); // 110 → level 3; transition costs 50 then 60
       expect(r.newCredentialPublicIds).toHaveLength(1);
       const creds = await db.ownerQuery(`SELECT "issuedLevelNumber", "issuedThreshold" FROM "Credential" WHERE "userId" = $1 ORDER BY "issuedLevelNumber"`, [u.userId]);
-      expect(creds.rows).toEqual([{ issuedLevelNumber: 2, issuedThreshold: 50 }, { issuedLevelNumber: 3, issuedThreshold: 90 }]);
+      expect(creds.rows).toEqual([{ issuedLevelNumber: 2, issuedThreshold: 50 }, { issuedLevelNumber: 3, issuedThreshold: 110 }]);
       // a level with issued credentials cannot be removed
       expect(await codeOf(updateLevels(db.prisma, adm, { levels: LEVELS.slice(0, 2) }))).toBe('VALIDATION_FAILED');
       expect(await codeOf(updateLevels(db.prisma, adm, { levels: [{ ...LEVELS[0], threshold: 5 }] }))).toBe('VALIDATION_FAILED');
     } finally {
-      await updateLevels(db.prisma, adm, { levels: LEVELS });
+      await updateLevels(db.prisma, adm, { levels: completeLevels(LEVELS) });
     }
     // snapshots survive the restore
     const creds = await db.ownerQuery(`SELECT "issuedThreshold" FROM "Credential" WHERE "userId" = $1 ORDER BY 1`, [u.userId]);
-    expect(creds.rows.map((c) => c.issuedThreshold)).toEqual([50, 90]);
+    expect(creds.rows.map((c) => c.issuedThreshold)).toEqual([50, 110]);
   });
 });
 

@@ -164,6 +164,59 @@ Direct dependencies (all compatible with MIT):
 
 A full transitive license report was not generated for this handover (see Known limitations).
 
+## Event managers and volunteer hours
+
+Admins can grant the dedicated **EVENT_MANAGER** role from **Admin → Event settings** (`/admin/events`).
+Managers use **Events** (`/events`) to create scheduled events and assign active members as volunteers.
+They can manage any number of nonoverlapping events, with **at most two scheduled events overlapping
+at any instant**. End/start boundaries that touch do not count as overlap. Cancelled events release
+their scheduled capacity; completing an event does not rewrite its schedule history.
+
+For each assignment, the manager selects an admin-configured importance tier. Volunteers submit
+completed work intervals, and the event manager approves or rejects them. Points are awarded only
+on approval. Submitted work cannot be in the future, outside the event, overlap another entry,
+or exceed **16 elapsed hours per volunteer per calendar day across all events**, including pending
+and approved entries. Each entry is also limited to 16 elapsed hours. Daily boundaries use
+`Europe/Bucharest`; datetime inputs use the browser's local timezone and are converted to UTC.
+Rejected entries release their time reservation; reversing awarded points does not release approved
+hours. A completed event allows review of previously submitted work; new submissions must be made
+before it is marked completed. Cancelled events cannot earn new approvals or bonuses.
+
+Default admin-editable scoring and reward bounds:
+
+| Setting | Initial value |
+| --- | --- |
+| Base points per hour | 60 (configurable 1–60) |
+| Importance tiers | Standard ×1, Important ×1.5, Critical ×2 (up to ×3) |
+| Maximum one-off manager bonus | 200 points |
+| Manager daily bonus budget, across all owned events | 1,000 points |
+| Maximum temporary multiplier | ×3 for at most 24 hours |
+
+Managers can grant a one-off bonus or schedule a prospective multiplier for volunteers assigned to
+their own events. A reason is mandatory, self-awards are forbidden, and overlapping timed boosts
+on one assignment are rejected. Bonuses on completed events are supported. Temporary boosts apply
+only inside their event and only to work falling in the boost window; scheduling one does not award
+points immediately. A boost multiplies the importance-weighted hourly rate, never the existing balance.
+
+Hourly calculation: `duration × base rate × importance × applicable timed boost`. The server splits
+work at boost boundaries, calculates using integer arithmetic, and rounds down once per submitted
+entry. The rate, importance, boost segments, and computed amount are snapshotted at submission;
+later configuration edits cannot change submitted or approved earnings. Approval, points,
+achievements, and audit commit together. Bonus retries never pay twice or consume allowance twice.
+The legacy fixed volunteering-shift rule is retained solely in the ADMIN activity simulator;
+the actual time-approval workflow issues only its hourly award, with no automatic fixed shift bonus.
+
+Progression now has **100 levels**. The first transition costs 100 points and each following
+transition costs 25 more: level thresholds begin 0, 100, 225, 375, 550; level 100 requires 131,175
+total points. Admin edits must preserve all 100 levels with strictly increasing transition costs.
+Credential milestones are initially levels 2, 5, 10, 20, 50 and 100. Existing issued credential
+snapshots stay unchanged when thresholds or point balances change.
+
+The migration installs default tiers/settings and the 100-level progression without modifying
+historical ledger rows or issued credentials. Re-running the seed preserves admin-edited settings
+and existing accounts. The fictional `manager@example.com` seed account is only a fixture, not a
+public login credential; real users sign in with Google/LinkedIn and receive manager access from an admin.
+
 ## Known limitations
 
 - **Live OAuth not yet verified**: no Google/LinkedIn apps existed during the hackathon. The flows are

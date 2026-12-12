@@ -11,7 +11,7 @@ import {
 import type { Db } from '../db.ts';
 import { writeAudit } from '../audit.ts';
 import { validateRuleUpdate, type PointRuleSnapshot } from './rules.ts';
-import { validateLevels } from '../achievements/levels.ts';
+import { validateProductionLevels } from '../achievements/levels.ts';
 import { levelDTO } from '../achievements/evaluate.ts';
 import { requireActiveAdmin } from './reversal.ts';
 import { isTransient } from './ledger.ts';
@@ -22,6 +22,7 @@ function ruleDTO(r: RuleRow): PointRuleDTO {
   return {
     code: r.code, source: r.source as PointSource, points: r.points, enabled: r.enabled,
     dailyCap: r.dailyCap, version: r.version, labelRo: r.labelRo, labelEn: r.labelEn,
+    pricingMode: r.pricingMode === 'HOURLY' || r.pricingMode === 'MANUAL' ? r.pricingMode : 'FIXED',
   };
 }
 
@@ -36,7 +37,7 @@ export async function updatePointRule(db: Db, actor: ActorContext | null, input:
   return db.$transaction(async (tx) => {
     // Exclusive rule lock: awards hold FOR SHARE on the same row after their user lock.
     const rows = await tx.$queryRaw<RuleRow[]>`
-      SELECT "id", "code", "source", "points", "enabled", "dailyCap", "version", "labelRo", "labelEn"
+      SELECT "id", "code", "source", "points", "enabled", "dailyCap", "version", "labelRo", "labelEn", "pricingMode"
       FROM "PointRule" WHERE "code" = ${input.code} FOR UPDATE`;
     const current = rows[0];
     if (!current) throw new DomainError('NOT_FOUND', 'unknown rule');
@@ -73,7 +74,7 @@ export async function listLevels(db: Db): Promise<LevelDTO[]> {
  */
 export async function updateLevels(db: Db, actor: ActorContext | null, input: LevelUpdateInput): Promise<LevelDTO[]> {
   requireActiveAdmin(actor);
-  validateLevels(input.levels.map((l) => ({ ...l, id: `n${l.number}` })));
+  validateProductionLevels(input.levels.map((l) => ({ ...l, id: `n${l.number}` })));
   try {
     return await db.$transaction(async (tx) => {
       // One writer at a time; readers (awards) read all levels in one statement and see old or new.

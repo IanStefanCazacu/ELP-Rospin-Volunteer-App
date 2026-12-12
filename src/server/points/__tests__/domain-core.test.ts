@@ -108,6 +108,16 @@ test('rule check: disabled, stale version and stale amount', () => {
   assert.equal(code(() => checkRuleForAward(rule, 30, 3)), 'RULE_CHANGED');
 });
 
+test('variable rules cannot bypass their trusted service through the fixed award primitive', () => {
+  const hourly = { ...rule, pricingMode: 'HOURLY' as const };
+  assert.equal(code(() => checkRuleForAward(hourly, 40, 3)), 'VALIDATION_FAILED');
+  assert.equal(code(() => checkRuleForAward(hourly, 120, 3, 'HOURLY')), 'OK');
+  assert.equal(code(() => checkRuleForAward(hourly, 120, 2, 'HOURLY')), 'RULE_CHANGED');
+  assert.equal(code(() => checkRuleForAward(hourly, 120, 3, 'MANUAL')), 'VALIDATION_FAILED');
+  assert.equal(code(() => checkRuleForAward(rule, 120, 3, 'MANUAL')), 'VALIDATION_FAILED');
+  assert.equal(code(() => checkRuleForAward({ ...hourly, enabled: false }, 120, 3, 'HOURLY')), 'VALIDATION_FAILED');
+});
+
 test('daily cap: whole award or nothing, null means uncapped', () => {
   assert.equal(code(() => checkDailyCap(rule, 1_000_000, 40)), 'OK');
   const capped = { ...rule, dailyCap: 100 };

@@ -100,5 +100,6 @@ export async function getAccountStatusFor(db: DbOrTx, actor: ActorContext): Prom
     onboardingStatus: actor.onboardingStatus,
     linkedProviders: (['google', 'linkedin'] as const).filter((p) => linked.has(p)),
     isAdmin: isGlobalAdmin(actor),
+    isEventManager: actor.roles.some((r) => r.role === 'EVENT_MANAGER'),
   };
 }
