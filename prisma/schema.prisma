@@ -60,6 +60,10 @@ model User {
   reviewedTimeEntries VolunteerTimeEntry[] @relation("TimeReviewer")
   managerBonuses ManagerBonus[]
   managerMultipliers TimedMultiplier[]
+  achievementAwards  AchievementAward[] @relation("AchievementRecipient")
+  achievementGrants  AchievementAward[] @relation("AchievementGranter")
+  achievementRevokes AchievementAward[] @relation("AchievementRevoker")
+  loginDays          UserLoginDay[]
 }
 
 /// branch = null means the role applies to all branches.
@@ -390,4 +394,57 @@ model TimedMultiplier {
   assignment EventAssignment @relation(fields: [assignmentId], references: [id], onDelete: Restrict)
   manager User @relation(fields: [managerId], references: [id], onDelete: Restrict)
   @@index([assignmentId, startsAt, endsAt])
+}
+
+/// Space-journey achievements (src/server/achievements/catalog.ts). Built-in definitions are
+/// inserted from code when missing (admin edits are kept); admins can add custom manual badges.
+model AchievementBadge {
+  id                String   @id
+  code              String   @unique
+  nameRo            String
+  nameEn            String
+  descriptionRo     String
+  descriptionEn     String
+  icon              String
+  category          String
+  rarity            String
+  awardType         String
+  unlockRequirement String?
+  hidden            Boolean  @default(false)
+  builtIn           Boolean  @default(false)
+  createdAt         DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+  awards            AchievementAward[]
+}
+
+/// One award of an achievement. Never deleted: revocation sets revokedAt. At most one
+/// un-revoked award per (userId, badgeId), enforced by a partial unique index in SQL.
+model AchievementAward {
+  id          String           @id @default(cuid())
+  userId      String
+  badgeId     String
+  awardSource String
+  awardedById String?
+  reason      String?
+  awardedAt   DateTime         @default(now()) @db.Timestamptz(3)
+  notifiedAt  DateTime?        @db.Timestamptz(3)
+  revokedAt   DateTime?        @db.Timestamptz(3)
+  revokedById String?
+  user        User             @relation("AchievementRecipient", fields: [userId], references: [id])
+  badge       AchievementBadge @relation(fields: [badgeId], references: [id])
+  awardedBy   User?            @relation("AchievementGranter", fields: [awardedById], references: [id])
+  revokedBy   User?            @relation("AchievementRevoker", fields: [revokedById], references: [id])
+
+  @@index([userId])
+}
+
+/// Calendar days (Europe/Bucharest) on which a user opened their dashboard; drives streak badges.
+model UserLoginDay {
+  userId  String
+  day     DateTime @db.Date
+  morning Boolean  @default(false)
+  evening Boolean  @default(false)
+  user    User     @relation(fields: [userId], references: [id])
+
+  @@id([userId, day])
 }

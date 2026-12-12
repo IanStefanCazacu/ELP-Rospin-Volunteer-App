@@ -140,14 +140,16 @@ export async function updateImportanceTier(input: ImportanceTierInput) { return 
 export async function updateEventSettings(input: EventSettingsInput) { return eventSettings.updateEventSettings(prisma, await actor(), input); }
 export async function grantEventManager(userId: string) { await eventSettings.grantEventManager(prisma, await actor(), userId); return { userId }; }
 
-// ---- expanded badges & achievements (catalog + automatic engine + admin management)
+// ---- expanded badges & achievements (catalog + automatic engine + admin management), stored in PostgreSQL
 import {
   acknowledgeNotifications,
+  builtInBadges,
   createCustomBadgeAdmin,
   evaluateAndGetProfileBadges,
   grantManualBadgeAdmin,
   listAllBadgesAdmin,
   listUserBadgesAdmin,
+  offlineProfileBadges,
   revokeManualBadgeAdmin,
   updateBadgeAdmin,
   type BadgeDefinition,
@@ -156,47 +158,36 @@ import {
   type ProfileBadgesSummary,
   type UserBadgeRecord,
 } from './achievements/catalog.ts';
-import { isGlobalAdmin } from '../contracts/index.ts';
 
-async function resolveCurrentActor() {
-  if (await debug.isDebugMode()) {
-    const d = debug.debugAccountStatus();
-    return {
-      userId: d.userId,
-      name: d.name,
-      isAdmin: d.isAdmin,
-    };
-  }
-  const a = session.assertActor(await actor());
-  return {
-    userId: a.userId,
-    name: a.userId,
-    isAdmin: isGlobalAdmin(a),
-  };
+/** Offline debug mode has no database: badges are shown read-only and cannot be changed. */
+async function rejectOfflineDebug(): Promise<void> {
+  if (await debug.isDebugMode()) throw new DomainError('FORBIDDEN', 'badges cannot be changed in offline debug mode');
 }
 
-async function requireBadgeAdmin() {
-  const current = await resolveCurrentActor();
-  if (!current.isAdmin) {
-    throw new DomainError('FORBIDDEN', 'admin required');
-  }
-  return current;
+async function requireBadgeAdmin(): Promise<string> {
+  await rejectOfflineDebug();
+  const a = await actor();
+  requireActiveAdmin(a);
+  return a.userId;
 }
 
 export async function getOwnBadgesSummary(balance: number): Promise<ProfileBadgesSummary> {
-  const current = await resolveCurrentActor();
-  return evaluateAndGetProfileBadges(current.userId, balance);
+  if (await debug.isDebugMode()) return offlineProfileBadges();
+  const a = session.assertActor(await actor());
+  return evaluateAndGetProfileBadges(prisma, a.userId, balance);
 }
 
 export async function acknowledgeOwnBadgeNotifications(badgeIds: string[]): Promise<{ ok: true }> {
-  const current = await resolveCurrentActor();
-  acknowledgeNotifications(current.userId, badgeIds);
+  if (await debug.isDebugMode()) return { ok: true };
+  const a = session.assertActor(await actor());
+  await acknowledgeNotifications(prisma, a.userId, badgeIds);
   return { ok: true };
 }
 
 export async function listAdminBadges(): Promise<BadgeDefinition[]> {
-  await requireBadgeAdmin();
-  return listAllBadgesAdmin();
+  if (await debug.isDebugMode()) return builtInBadges();
+  requireActiveAdmin(await actor());
+  return listAllBadgesAdmin(prisma);
 }
 
 export async function createAdminBadge(input: {
@@ -208,8 +199,8 @@ export async function createAdminBadge(input: {
   rarity: BadgeRarity;
   hidden?: boolean;
 }): Promise<BadgeDefinition> {
-  await requireBadgeAdmin();
-  return createCustomBadgeAdmin(input);
+  const adminId = await requireBadgeAdmin();
+  return createCustomBadgeAdmin(prisma, adminId, input);
 }
 
 export async function updateAdminBadge(input: {
@@ -221,8 +212,8 @@ export async function updateAdminBadge(input: {
   icon: BadgeIconKey;
   rarity: BadgeRarity;
 }): Promise<BadgeDefinition> {
-  await requireBadgeAdmin();
-  const updated = updateBadgeAdmin(input);
+  const adminId = await requireBadgeAdmin();
+  const updated = await updateBadgeAdmin(prisma, adminId, input);
   if (!updated) throw new DomainError('NOT_FOUND', 'badge not found');
   return updated;
 }
@@ -230,8 +221,9 @@ export async function updateAdminBadge(input: {
 export async function listUserBadgesForAdmin(
   targetUserId: string,
 ): Promise<Array<UserBadgeRecord & { badge: BadgeDefinition }>> {
-  await requireBadgeAdmin();
-  return listUserBadgesAdmin(targetUserId);
+  if (await debug.isDebugMode()) return [];
+  requireActiveAdmin(await actor());
+  return listUserBadgesAdmin(prisma, targetUserId);
 }
 
 export async function grantManualBadge(input: {
@@ -239,14 +231,8 @@ export async function grantManualBadge(input: {
   badgeId: string;
   reason?: string;
 }): Promise<UserBadgeRecord> {
-  const admin = await requireBadgeAdmin();
-  const granted = grantManualBadgeAdmin({
-    targetUserId: input.targetUserId,
-    badgeId: input.badgeId,
-    adminId: admin.userId,
-    adminName: admin.name,
-    reason: input.reason,
-  });
+  const adminId = await requireBadgeAdmin();
+  const granted = await grantManualBadgeAdmin(prisma, { ...input, adminId });
   if (!granted) throw new DomainError('VALIDATION_FAILED', 'badge cannot be manually awarded');
   return granted;
 }
@@ -255,8 +241,8 @@ export async function revokeManualBadge(input: {
   targetUserId: string;
   badgeId: string;
 }): Promise<{ ok: true }> {
-  await requireBadgeAdmin();
-  const ok = revokeManualBadgeAdmin(input);
+  const adminId = await requireBadgeAdmin();
+  const ok = await revokeManualBadgeAdmin(prisma, { ...input, adminId });
   if (!ok) throw new DomainError('NOT_FOUND', 'manual badge assignment not found');
   return { ok: true };
 }

@@ -1,6 +1,9 @@
 import 'server-only';
 import { ALL_DESTINATIONS, SPACE_CATEGORIES } from '../../components/SpaceJourneyData.ts';
 import { BUSINESS_TIMEZONE } from '../../contracts/index.ts';
+import type { Db } from '../db.ts';
+import { writeAudit } from '../audit.ts';
+import { randomUUID } from 'node:crypto';
 
 export type BadgeCategory = 'activity' | 'progression' | 'special' | 'exclusive';
 export type BadgeRarity = 'common' | 'rare' | 'epic' | 'legendary';
@@ -68,7 +71,8 @@ export interface ProfileBadgesSummary {
 
 const CREATED_BASE = '2026-01-01T00:00:00.000Z';
 
-const badgeCatalog: BadgeDefinition[] = [
+/** Built-in definitions. Copied into AchievementBadge when missing; the database is authoritative after that. */
+const BUILTIN_BADGES: readonly BadgeDefinition[] = [
   // ---- Activity & Consistency ----
   {
     id: 'bdg_first_login',
@@ -440,17 +444,71 @@ const badgeCatalog: BadgeDefinition[] = [
   },
 ];
 
-// Per-user activity & badge stores (persisted in server memory for debug/runtime sessions)
-interface UserActivityState {
-  createdAt: string;
-  loginDays: string[]; // YYYY-MM-DD in Europe/Bucharest
-  morningDays: string[]; // YYYY-MM-DD
-  eveningDays: string[]; // YYYY-MM-DD
-  currentStreak: number;
+// ---- Persistence (PostgreSQL): AchievementBadge, AchievementAward, UserLoginDay ----
+
+type BadgeRow = {
+  id: string; code: string; nameRo: string; nameEn: string; descriptionRo: string; descriptionEn: string;
+  icon: string; category: string; rarity: string; awardType: string; unlockRequirement: string | null;
+  hidden: boolean; builtIn: boolean; createdAt: Date;
+};
+
+const BUILTIN_ORDER = new Map(BUILTIN_BADGES.map((b, i) => [b.id, i]));
+
+function toDefinition(r: BadgeRow): BadgeDefinition {
+  return {
+    id: r.id, code: r.code, nameRo: r.nameRo, nameEn: r.nameEn,
+    descriptionRo: r.descriptionRo, descriptionEn: r.descriptionEn,
+    icon: r.icon as BadgeIconKey, category: r.category as BadgeCategory, rarity: r.rarity as BadgeRarity,
+    awardType: r.awardType as BadgeAwardType,
+    ...(r.unlockRequirement ? { unlockRequirement: r.unlockRequirement } : {}),
+    hidden: r.hidden, createdAt: r.createdAt.toISOString(),
+  };
 }
 
-const userActivityStore = new Map<string, UserActivityState>();
-const userBadgeStore = new Map<string, UserBadgeRecord[]>();
+/** Inserts built-in definitions that are not stored yet (one INSERT … ON CONFLICT DO NOTHING). */
+async function ensureBuiltIns(db: Db): Promise<void> {
+  await db.achievementBadge.createMany({
+    data: BUILTIN_BADGES.map((b) => ({
+      id: b.id, code: b.code, nameRo: b.nameRo, nameEn: b.nameEn,
+      descriptionRo: b.descriptionRo, descriptionEn: b.descriptionEn,
+      icon: b.icon, category: b.category, rarity: b.rarity, awardType: b.awardType,
+      unlockRequirement: b.unlockRequirement ?? null, hidden: b.hidden ?? false, builtIn: true,
+      createdAt: new Date(b.createdAt),
+    })),
+    skipDuplicates: true,
+  });
+}
+
+/** Full catalog: built-ins in their defined order, then custom badges oldest first. */
+async function loadCatalog(db: Db): Promise<BadgeDefinition[]> {
+  await ensureBuiltIns(db);
+  const rows = await db.achievementBadge.findMany();
+  rows.sort((a, b) => (BUILTIN_ORDER.get(a.id) ?? Infinity) - (BUILTIN_ORDER.get(b.id) ?? Infinity)
+    || a.createdAt.getTime() - b.createdAt.getTime() || a.id.localeCompare(b.id));
+  return rows.map(toDefinition);
+}
+
+const awardInclude = { badge: { select: { code: true } }, awardedBy: { select: { name: true } } } as const;
+type AwardRow = {
+  id: string; userId: string; badgeId: string; awardSource: string; awardedById: string | null; reason: string | null;
+  awardedAt: Date; notifiedAt: Date | null; badge: { code: string }; awardedBy: { name: string } | null;
+};
+
+function toRecord(a: AwardRow): UserBadgeRecord {
+  return {
+    id: a.id, userId: a.userId, badgeId: a.badgeId, code: a.badge.code,
+    awardedAt: a.awardedAt.toISOString(), awardSource: a.awardSource as BadgeAwardType,
+    awardedByAdminId: a.awardedById, awardedByAdminName: a.awardedBy?.name ?? null,
+    reason: a.reason, notified: a.notifiedAt !== null,
+  };
+}
+
+async function activeAwards(db: Db, userId: string): Promise<UserBadgeRecord[]> {
+  const rows = await db.achievementAward.findMany({
+    where: { userId, revokedAt: null }, include: awardInclude, orderBy: [{ awardedAt: 'asc' }, { id: 'asc' }],
+  });
+  return rows.map(toRecord);
+}
 
 function bucharestDayAndHour(now: Date): { day: string; hour: number } {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -473,7 +531,7 @@ function previousDayString(day: string): string {
   return dt.toISOString().slice(0, 10);
 }
 
-function computeConsecutiveStreak(days: string[]): number {
+export function computeConsecutiveStreak(days: string[]): number {
   if (days.length === 0) return 0;
   const set = new Set(days);
   const sorted = [...set].sort();
@@ -486,175 +544,152 @@ function computeConsecutiveStreak(days: string[]): number {
   return streak;
 }
 
-function ensureUserState(userId: string, now: Date): UserActivityState {
-  let state = userActivityStore.get(userId);
-  if (!state) {
-    const { day } = bucharestDayAndHour(now);
-    const yesterday = previousDayString(day);
-    const twoDaysAgo = previousDayString(yesterday);
-    // Seed debug_account with a 3-day streak so users immediately see streak progression in action
-    const initialDays = userId === 'debug_account' ? [twoDaysAgo, yesterday, day] : [day];
-    state = {
-      createdAt: userId === 'debug_account' ? '2026-10-01T00:00:00.000Z' : now.toISOString(),
-      loginDays: initialDays,
-      morningDays: [],
-      eveningDays: [],
-      currentStreak: initialDays.length,
-    };
-    userActivityStore.set(userId, state);
-  }
-  return state;
+export interface UserActivityState {
+  loginDays: string[]; // YYYY-MM-DD in Europe/Bucharest
+  morningDays: string[];
+  eveningDays: string[];
+  currentStreak: number;
 }
 
-/** Records a calendar-day login in Europe/Bucharest timezone without double-counting same-day logins. */
-export function recordUserLogin(userId: string, now: Date = new Date()): UserActivityState {
-  const state = ensureUserState(userId, now);
+/** Records a calendar-day visit (Europe/Bucharest); repeated visits on one day count once. */
+export async function recordUserLogin(db: Db, userId: string, now: Date = new Date()): Promise<UserActivityState> {
   const { day, hour } = bucharestDayAndHour(now);
-
-  if (!state.loginDays.includes(day)) {
-    state.loginDays.push(day);
-  }
-  if (hour >= 5 && hour < 12 && !state.morningDays.includes(day)) {
-    state.morningDays.push(day);
-  }
-  if (hour >= 18 && hour <= 23 && !state.eveningDays.includes(day)) {
-    state.eveningDays.push(day);
-  }
-  state.currentStreak = computeConsecutiveStreak(state.loginDays);
-  return state;
+  const morning = hour >= 5 && hour < 12;
+  const evening = hour >= 18 && hour <= 23;
+  await db.$executeRaw`
+    INSERT INTO "UserLoginDay" ("userId", "day", "morning", "evening")
+    VALUES (${userId}, ${day}::date, ${morning}, ${evening})
+    ON CONFLICT ("userId", "day") DO UPDATE
+      SET "morning" = "UserLoginDay"."morning" OR EXCLUDED."morning",
+          "evening" = "UserLoginDay"."evening" OR EXCLUDED."evening"
+      WHERE (NOT "UserLoginDay"."morning" AND EXCLUDED."morning") OR (NOT "UserLoginDay"."evening" AND EXCLUDED."evening")`;
+  const rows = await db.userLoginDay.findMany({ where: { userId }, orderBy: { day: 'asc' } });
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const loginDays = rows.map((r) => iso(r.day));
+  return {
+    loginDays,
+    morningDays: rows.filter((r) => r.morning).map((r) => iso(r.day)),
+    eveningDays: rows.filter((r) => r.evening).map((r) => iso(r.day)),
+    currentStreak: computeConsecutiveStreak(loginDays),
+  };
 }
 
-function awardIfMissing(
-  userId: string,
-  badge: BadgeDefinition,
-  awardSource: BadgeAwardType,
-  nowIso: string,
-  opts?: { adminId?: string; adminName?: string; reason?: string | null },
-): UserBadgeRecord | null {
-  const list = userBadgeStore.get(userId) ?? [];
-  if (list.some((r) => r.badgeId === badge.id)) return null;
+/** Which automatic badge codes the user qualifies for (pure; unit-testable). */
+export function qualifyingAutomaticCodes(input: {
+  state: UserActivityState; balance: number; ageDays: number; catalog: readonly BadgeDefinition[]; heldBadgeIds: ReadonlySet<string>;
+}): string[] {
+  const { state, balance, ageDays, catalog } = input;
+  const completedLevels = ALL_DESTINATIONS.filter((d) => balance >= d.threshold).length;
+  const completedCategoryIds = new Set(
+    SPACE_CATEGORIES.filter((cat) => cat.levels.every((lvl) => balance >= lvl.threshold)).map((c) => c.id),
+  );
+  const codes = new Set<string>();
+  // 1. Activity & Consistency
+  if (state.loginDays.length >= 1) codes.add('first_login');
+  if (state.currentStreak >= 3) codes.add('regular_visitor');
+  if (state.currentStreak >= 7) codes.add('week_warrior');
+  if (state.currentStreak >= 30) codes.add('dedicated');
+  if (state.currentStreak >= 100) codes.add('unstoppable');
+  if (state.morningDays.length >= 7) codes.add('early_bird');
+  if (state.eveningDays.length >= 7) codes.add('night_owl');
+  // 2. Level Progression
+  if (completedLevels >= 1) codes.add('first_steps');
+  if (completedLevels >= 5) codes.add('explorer');
+  if (completedLevels >= 10) codes.add('space_traveler');
+  if (completedLevels >= 20) codes.add('cosmic_adventurer');
+  if (completedLevels >= 32) codes.add('universe_explorer');
+  if (completedCategoryIds.has('solar')) codes.add('solar_pioneer');
+  if (completedCategoryIds.has('deep')) codes.add('deep_space_explorer');
+  if (completedCategoryIds.has('galactic')) codes.add('galactic_master');
+  if (completedCategoryIds.has('beyond')) codes.add('beyond_the_stars');
+  // 3. Special Achievements
+  if (ageDays >= 180) codes.add('veteran');
 
-  const rec: UserBadgeRecord = {
-    id: `ub_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-    userId,
-    badgeId: badge.id,
-    code: badge.code,
-    awardedAt: nowIso,
-    awardSource,
-    awardedByAdminId: opts?.adminId ?? null,
-    awardedByAdminName: opts?.adminName ?? null,
-    reason: opts?.reason ?? null,
-    notified: false,
-  };
-  list.push(rec);
-  userBadgeStore.set(userId, list);
-  return rec;
+  const auto = catalog.filter((b) => b.awardType === 'automatic');
+  const autoCodes = new Set(auto.map((b) => b.code));
+  const qualifying = [...codes].filter((c) => autoCodes.has(c));
+  const byCode = new Map(catalog.map((b) => [b.code, b]));
+  const earned = new Set([...input.heldBadgeIds, ...qualifying.map((c) => byCode.get(c)!.id)]);
+  if (earned.size >= 10 && autoCodes.has('collector')) { qualifying.push('collector'); earned.add(byCode.get('collector')!.id); }
+  const allAutoIds = auto.filter((b) => b.code !== 'completionist').map((b) => b.id);
+  if (autoCodes.has('completionist') && allAutoIds.every((id) => earned.has(id))) qualifying.push('completionist');
+  return qualifying;
 }
 
 /**
- * Evaluates all automatic badge rules for `userId` given their current `balance`
- * and returns their full profile summary + any newly earned un-notified badges.
+ * Records today's visit, awards every automatic badge the user now qualifies for (idempotent:
+ * the partial unique index makes concurrent evaluations insert each award once), and returns the
+ * profile summary including earned badges not yet acknowledged.
  */
-export function evaluateAndGetProfileBadges(
+export async function evaluateAndGetProfileBadges(
+  db: Db,
   userId: string,
   balance: number,
   now: Date = new Date(),
-): ProfileBadgesSummary {
-  const state = recordUserLogin(userId, now);
-  const nowIso = now.toISOString();
-
-  const completedLevels = ALL_DESTINATIONS.filter((d) => balance >= d.threshold).length;
-  const completedCategoryIds = new Set(
-    SPACE_CATEGORIES.filter((cat) =>
-      cat.levels.every((lvl) => balance >= lvl.threshold),
-    ).map((c) => c.id),
-  );
-  const ageDays = Math.floor(
-    (now.getTime() - new Date(state.createdAt).getTime()) / (1000 * 60 * 60 * 24),
-  );
-
-  const byCode = new Map(badgeCatalog.map((b) => [b.code, b]));
-  const grantAuto = (code: string) => {
-    const def = byCode.get(code);
-    if (def && def.awardType === 'automatic') {
-      awardIfMissing(userId, def, 'automatic', nowIso);
-    }
-  };
-
-  // 1. Activity & Consistency
-  if (state.loginDays.length >= 1) grantAuto('first_login');
-  if (state.currentStreak >= 3) grantAuto('regular_visitor');
-  if (state.currentStreak >= 7) grantAuto('week_warrior');
-  if (state.currentStreak >= 30) grantAuto('dedicated');
-  if (state.currentStreak >= 100) grantAuto('unstoppable');
-  if (state.morningDays.length >= 7) grantAuto('early_bird');
-  if (state.eveningDays.length >= 7) grantAuto('night_owl');
-
-  // 2. Level Progression
-  if (completedLevels >= 1) grantAuto('first_steps');
-  if (completedLevels >= 5) grantAuto('explorer');
-  if (completedLevels >= 10) grantAuto('space_traveler');
-  if (completedLevels >= 20) grantAuto('cosmic_adventurer');
-  if (completedLevels >= 32) grantAuto('universe_explorer');
-  if (completedCategoryIds.has('solar')) grantAuto('solar_pioneer');
-  if (completedCategoryIds.has('deep')) grantAuto('deep_space_explorer');
-  if (completedCategoryIds.has('galactic')) grantAuto('galactic_master');
-  if (completedCategoryIds.has('beyond')) grantAuto('beyond_the_stars');
-
-  // 3. Special Achievements
-  if (ageDays >= 180) grantAuto('veteran');
-
-  const currentRecords = userBadgeStore.get(userId) ?? [];
-  if (currentRecords.length >= 10) grantAuto('collector');
-
-  const allAutoIds = badgeCatalog
-    .filter((b) => b.awardType === 'automatic' && b.code !== 'completionist')
-    .map((b) => b.id);
-  const earnedSet = new Set((userBadgeStore.get(userId) ?? []).map((r) => r.badgeId));
-  if (allAutoIds.every((id) => earnedSet.has(id))) {
-    grantAuto('completionist');
+): Promise<ProfileBadgesSummary> {
+  const state = await recordUserLogin(db, userId, now);
+  const [catalog, user, held] = await Promise.all([
+    loadCatalog(db),
+    db.user.findUnique({ where: { id: userId }, select: { createdAt: true } }),
+    activeAwards(db, userId),
+  ]);
+  const ageDays = user ? Math.floor((now.getTime() - user.createdAt.getTime()) / 86_400_000) : 0;
+  const heldIds = new Set(held.map((r) => r.badgeId));
+  const byCode = new Map(catalog.map((b) => [b.code, b]));
+  const toAward = qualifyingAutomaticCodes({ state, balance, ageDays, catalog, heldBadgeIds: heldIds })
+    .map((c) => byCode.get(c)!)
+    .filter((b) => !heldIds.has(b.id));
+  if (toAward.length > 0) {
+    await db.achievementAward.createMany({
+      data: toAward.map((b) => ({ userId, badgeId: b.id, awardSource: 'automatic', awardedAt: now })),
+      skipDuplicates: true,
+    });
   }
-
-  const finalRecords = userBadgeStore.get(userId) ?? [];
+  const finalRecords = toAward.length > 0 ? await activeAwards(db, userId) : held;
   const recordByBadgeId = new Map(finalRecords.map((r) => [r.badgeId, r]));
 
   // Hidden badges stay invisible until earned
-  const items: ProfileBadgeItem[] = badgeCatalog
+  const items: ProfileBadgeItem[] = catalog
     .filter((b) => !b.hidden || recordByBadgeId.has(b.id))
     .map((b) => {
       const rec = recordByBadgeId.get(b.id) ?? null;
       return { badge: b, earned: rec !== null, record: rec };
     });
 
-  const newlyEarned = items.filter((item) => item.earned && item.record && !item.record.notified);
-
   return {
     earnedCount: finalRecords.length,
     totalVisibleCount: items.length,
     items,
-    newlyEarned,
+    newlyEarned: items.filter((item) => item.earned && item.record && !item.record.notified),
     streakDays: state.currentStreak,
   };
 }
 
-export function acknowledgeNotifications(userId: string, badgeIds: string[]): void {
-  const list = userBadgeStore.get(userId);
-  if (!list) return;
-  const target = new Set(badgeIds);
-  for (const rec of list) {
-    if (target.has(rec.badgeId)) {
-      rec.notified = true;
-    }
-  }
+/** Read-only summary from the built-in definitions, nothing earned (offline debug mode, no database). */
+export function offlineProfileBadges(): ProfileBadgesSummary {
+  const items = BUILTIN_BADGES.filter((b) => !b.hidden).map((b) => ({ badge: { ...b }, earned: false, record: null }));
+  return { earnedCount: 0, totalVisibleCount: items.length, items, newlyEarned: [], streakDays: 0 };
 }
 
-// ---- Admin badge management ----
-
-export function listAllBadgesAdmin(): BadgeDefinition[] {
-  return [...badgeCatalog];
+export function builtInBadges(): BadgeDefinition[] {
+  return BUILTIN_BADGES.map((b) => ({ ...b }));
 }
 
-export function createCustomBadgeAdmin(input: {
+export async function acknowledgeNotifications(db: Db, userId: string, badgeIds: string[], now: Date = new Date()): Promise<void> {
+  if (badgeIds.length === 0) return;
+  await db.achievementAward.updateMany({
+    where: { userId, badgeId: { in: badgeIds }, revokedAt: null, notifiedAt: null },
+    data: { notifiedAt: now },
+  });
+}
+
+// ---- Admin badge management (callers check the global ADMIN role; every change is audited) ----
+
+export async function listAllBadgesAdmin(db: Db): Promise<BadgeDefinition[]> {
+  return loadCatalog(db);
+}
+
+export async function createCustomBadgeAdmin(db: Db, adminId: string, input: {
   nameRo: string;
   nameEn: string;
   descriptionRo: string;
@@ -662,32 +697,30 @@ export function createCustomBadgeAdmin(input: {
   icon: BadgeIconKey;
   rarity: BadgeRarity;
   hidden?: boolean;
-}): BadgeDefinition {
+}): Promise<BadgeDefinition> {
   const slug = input.nameEn
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_|_$/g, '')
     .slice(0, 32);
-  const code = `custom_${slug || 'award'}_${Date.now().toString(36)}`;
-  const badge: BadgeDefinition = {
-    id: `bdg_${Date.now().toString(36)}`,
-    code,
-    nameRo: input.nameRo,
-    nameEn: input.nameEn,
-    descriptionRo: input.descriptionRo,
-    descriptionEn: input.descriptionEn,
-    icon: input.icon,
-    category: 'exclusive',
-    rarity: input.rarity,
-    awardType: 'manual',
-    hidden: input.hidden ?? false,
-    createdAt: new Date().toISOString(),
-  };
-  badgeCatalog.push(badge);
-  return badge;
+  const suffix = randomUUID().replace(/-/g, '').slice(0, 10);
+  return db.$transaction(async (tx) => {
+    const row = await tx.achievementBadge.create({
+      data: {
+        id: `bdg_custom_${suffix}`,
+        code: `custom_${slug || 'award'}_${suffix}`,
+        nameRo: input.nameRo, nameEn: input.nameEn,
+        descriptionRo: input.descriptionRo, descriptionEn: input.descriptionEn,
+        icon: input.icon, category: 'exclusive', rarity: input.rarity, awardType: 'manual',
+        hidden: input.hidden ?? false, builtIn: false,
+      },
+    });
+    await writeAudit(tx, { actorId: adminId, action: 'achievement.badge_created', entity: 'AchievementBadge', entityId: row.id, details: { code: row.code } });
+    return toDefinition(row);
+  });
 }
 
-export function updateBadgeAdmin(input: {
+export async function updateBadgeAdmin(db: Db, adminId: string, input: {
   badgeId: string;
   nameRo: string;
   nameEn: string;
@@ -695,22 +728,30 @@ export function updateBadgeAdmin(input: {
   descriptionEn: string;
   icon: BadgeIconKey;
   rarity: BadgeRarity;
-}): BadgeDefinition | null {
-  const badge = badgeCatalog.find((b) => b.id === input.badgeId);
-  if (!badge) return null;
-  badge.nameRo = input.nameRo;
-  badge.nameEn = input.nameEn;
-  badge.descriptionRo = input.descriptionRo;
-  badge.descriptionEn = input.descriptionEn;
-  badge.icon = input.icon;
-  badge.rarity = input.rarity;
-  return { ...badge };
+}): Promise<BadgeDefinition | null> {
+  await ensureBuiltIns(db);
+  return db.$transaction(async (tx) => {
+    const before = await tx.achievementBadge.findUnique({ where: { id: input.badgeId } });
+    if (!before) return null;
+    const row = await tx.achievementBadge.update({
+      where: { id: input.badgeId },
+      data: {
+        nameRo: input.nameRo, nameEn: input.nameEn, descriptionRo: input.descriptionRo,
+        descriptionEn: input.descriptionEn, icon: input.icon, rarity: input.rarity,
+      },
+    });
+    await writeAudit(tx, {
+      actorId: adminId, action: 'achievement.badge_updated', entity: 'AchievementBadge', entityId: row.id,
+      details: { code: row.code, before: { nameRo: before.nameRo, nameEn: before.nameEn, icon: before.icon, rarity: before.rarity } },
+    });
+    return toDefinition(row);
+  });
 }
 
-export function listUserBadgesAdmin(userId: string): Array<UserBadgeRecord & { badge: BadgeDefinition }> {
-  const list = userBadgeStore.get(userId) ?? [];
-  const byId = new Map(badgeCatalog.map((b) => [b.id, b]));
-  return list
+export async function listUserBadgesAdmin(db: Db, userId: string): Promise<Array<UserBadgeRecord & { badge: BadgeDefinition }>> {
+  const [catalog, records] = await Promise.all([loadCatalog(db), activeAwards(db, userId)]);
+  const byId = new Map(catalog.map((b) => [b.id, b]));
+  return records
     .map((rec) => {
       const badge = byId.get(rec.badgeId);
       return badge ? { ...rec, badge } : null;
@@ -718,46 +759,64 @@ export function listUserBadgesAdmin(userId: string): Array<UserBadgeRecord & { b
     .filter((x): x is UserBadgeRecord & { badge: BadgeDefinition } => x !== null);
 }
 
-export function grantManualBadgeAdmin(input: {
+/** Grants a manual badge; granting one the user already holds updates its message. Null if not grantable. */
+export async function grantManualBadgeAdmin(db: Db, input: {
   targetUserId: string;
   badgeId: string;
   adminId: string;
-  adminName: string;
   reason?: string;
-}): UserBadgeRecord | null {
-  const badge = badgeCatalog.find((b) => b.id === input.badgeId);
-  if (!badge || badge.awardType !== 'manual') return null;
-
+}): Promise<UserBadgeRecord | null> {
+  await ensureBuiltIns(db);
   const trimmedReason = input.reason?.trim() ? input.reason.trim() : null;
-  const existingList = userBadgeStore.get(input.targetUserId) ?? [];
-  const existing = existingList.find((r) => r.badgeId === badge.id);
-  if (existing) {
-    // Allow updating the custom message/reason if re-awarded
-    existing.reason = trimmedReason;
-    existing.awardedByAdminId = input.adminId;
-    existing.awardedByAdminName = input.adminName;
-    return existing;
-  }
-
-  return awardIfMissing(
-    input.targetUserId,
-    badge,
-    'manual',
-    new Date().toISOString(),
-    { adminId: input.adminId, adminName: input.adminName, reason: trimmedReason },
-  );
+  return db.$transaction(async (tx) => {
+    const badge = await tx.achievementBadge.findUnique({ where: { id: input.badgeId } });
+    if (!badge || badge.awardType !== 'manual') return null;
+    const target = await tx.user.findUnique({ where: { id: input.targetUserId }, select: { id: true } });
+    if (!target) return null;
+    const existing = await tx.achievementAward.findFirst({ where: { userId: target.id, badgeId: badge.id, revokedAt: null } });
+    let awardId: string;
+    if (existing) {
+      // Allow updating the custom message if re-awarded.
+      await tx.achievementAward.update({ where: { id: existing.id }, data: { reason: trimmedReason, awardedById: input.adminId } });
+      awardId = existing.id;
+    } else {
+      await tx.achievementAward.createMany({
+        data: [{ userId: target.id, badgeId: badge.id, awardSource: 'manual', awardedById: input.adminId, reason: trimmedReason }],
+        skipDuplicates: true,
+      });
+      awardId = (await tx.achievementAward.findFirstOrThrow({ where: { userId: target.id, badgeId: badge.id, revokedAt: null } })).id;
+    }
+    // The free-text message is not copied into the audit log.
+    await writeAudit(tx, {
+      actorId: input.adminId, action: existing ? 'achievement.grant_updated' : 'achievement.granted',
+      entity: 'AchievementAward', entityId: awardId,
+      details: { badgeCode: badge.code, targetUserId: target.id, hasMessage: trimmedReason !== null },
+    });
+    const row = await tx.achievementAward.findUniqueOrThrow({ where: { id: awardId }, include: awardInclude });
+    return toRecord(row);
+  });
 }
 
-export function revokeManualBadgeAdmin(input: {
+/** Revokes a manual badge by marking the award revoked (history kept). False if there is none. */
+export async function revokeManualBadgeAdmin(db: Db, input: {
   targetUserId: string;
   badgeId: string;
-}): boolean {
-  const badge = badgeCatalog.find((b) => b.id === input.badgeId);
-  if (!badge || badge.awardType !== 'manual') return false;
-  const list = userBadgeStore.get(input.targetUserId);
-  if (!list) return false;
-  const idx = list.findIndex((r) => r.badgeId === input.badgeId);
-  if (idx === -1) return false;
-  list.splice(idx, 1);
-  return true;
+  adminId: string;
+}): Promise<boolean> {
+  return db.$transaction(async (tx) => {
+    const badge = await tx.achievementBadge.findUnique({ where: { id: input.badgeId } });
+    if (!badge || badge.awardType !== 'manual') return false;
+    const active = await tx.achievementAward.findFirst({ where: { userId: input.targetUserId, badgeId: badge.id, revokedAt: null } });
+    if (!active) return false;
+    const moved = await tx.achievementAward.updateMany({
+      where: { id: active.id, revokedAt: null },
+      data: { revokedAt: new Date(), revokedById: input.adminId },
+    });
+    if (moved.count !== 1) return false;
+    await writeAudit(tx, {
+      actorId: input.adminId, action: 'achievement.revoked', entity: 'AchievementAward', entityId: active.id,
+      details: { badgeCode: badge.code, targetUserId: input.targetUserId },
+    });
+    return true;
+  });
 }
