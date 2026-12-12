@@ -28,9 +28,11 @@ import * as events from './events/service.ts';
 import * as eventSettings from './events/settings.ts';
 import * as work from './volunteering/time.ts';
 import * as rewards from './events/rewards.ts';
+import * as volunteers from './volunteers/service.ts';
 import type {
   CreateEventInput, EventStatusInput, AssignVolunteerInput, SubmitTimeInput, ReviewTimeInput,
   ManagerBonusInput, TimedMultiplierInput, ImportanceTierInput, EventSettingsInput,
+  AddVolunteerInput, AddedVolunteerDTO, SignInCodeDTO,
 } from '../contracts/events.ts';
 
 const actor = () => session.getActor();
@@ -139,6 +141,29 @@ export async function getEventAdmin() { return eventSettings.getEventAdmin(prism
 export async function updateImportanceTier(input: ImportanceTierInput) { return eventSettings.saveImportanceTier(prisma, await actor(), input); }
 export async function updateEventSettings(input: EventSettingsInput) { return eventSettings.updateEventSettings(prisma, await actor(), input); }
 export async function grantEventManager(userId: string) { await eventSettings.grantEventManager(prisma, await actor(), userId); return { userId }; }
+
+// ---- manager-created volunteer accounts + one-time sign-in codes
+/**
+ * Creates the account (always, once valid) and then tries to assign it to the event. The code is
+ * returned even when the assignment is not possible (under 16, tier missing), because it is shown once.
+ */
+export async function addVolunteer(input: AddVolunteerInput): Promise<AddedVolunteerDTO> {
+  const a = await actor();
+  const created = await volunteers.createVolunteerAccount(prisma, a, input);
+  let assigned = false;
+  if (created.onboardingStatus === 'ACTIVE' && input.eventId && input.tierId) {
+    try {
+      await events.assignVolunteer(prisma, a, { eventId: input.eventId, userId: created.userId, tierId: input.tierId });
+      assigned = true;
+    } catch (e) {
+      if (!(e instanceof DomainError)) throw e;
+    }
+  }
+  return { ...created, assigned };
+}
+export async function issueVolunteerSignInCode(userId: string): Promise<SignInCodeDTO> {
+  return volunteers.issueSignInCode(prisma, await actor(), { userId });
+}
 
 // ---- expanded badges & achievements (catalog + automatic engine + admin management), stored in PostgreSQL
 import {

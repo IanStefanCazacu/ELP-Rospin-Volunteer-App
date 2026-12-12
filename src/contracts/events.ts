@@ -46,6 +46,25 @@ export const eventSettingsInput = z.object({
 export type EventSettingsInput = z.infer<typeof eventSettingsInput>;
 export const grantEventManagerInput = z.object({ userId: id }).strict();
 
+/** Digits only, optional leading "+"; 7–15 digits (E.164 length). Spaces, dots, dashes, brackets allowed when typing. */
+export const phoneNumber = z.string().trim().max(25)
+  .regex(/^\+?[0-9 ().\/-]+$/)
+  .transform((v) => (v.startsWith('+') ? '+' : '') + v.replace(/[^0-9]/g, ''))
+  .refine((v) => /^\+?[0-9]{7,15}$/.test(v));
+/** A manager creates a volunteer account (and, with eventId + tierId, assigns it to that event). */
+export const addVolunteerInput = z.object({
+  name: z.string().trim().min(2).max(120),
+  email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
+  phone: phoneNumber,
+  branch: z.enum(['BUCURESTI', 'CLUJ_NAPOCA', 'TIMISOARA', 'PITESTI', 'BUZAU']),
+  birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  eventId: id.optional(),
+  tierId: id.optional(),
+}).strict();
+export type AddVolunteerInput = z.input<typeof addVolunteerInput>;
+export const issueSignInCodeInput = z.object({ userId: id }).strict();
+
+
 export interface ImportanceTierDTO {
   id: string; code: string; labelRo: string; labelEn: string;
   multiplierBps: number; enabled: boolean; version: number;
@@ -68,6 +87,10 @@ export interface MultiplierDTO {
 }
 export interface EventAssignmentDTO {
   id: string; userId: string; userName: string; tier: ImportanceTierDTO;
+  /** Managers and admins only (null for the volunteer's own view). */
+  contact: { email: string; phone: string | null } | null;
+  /** True when a manager may issue a one-time sign-in code for this volunteer. */
+  canIssueCode: boolean;
   isViewer: boolean; timeEntries: TimeEntryDTO[]; bonuses: BonusDTO[]; multipliers: MultiplierDTO[];
 }
 export interface EventDetailDTO extends EventSummaryDTO {
@@ -81,4 +104,13 @@ export interface EventUserOptionDTO { id: string; name: string }
 export interface EventAdminDTO {
   tiers: ImportanceTierDTO[]; settings: EventSettingsDTO;
   users: Array<{ id: string; name: string; isEventManager: boolean }>;
+}
+
+/** A one-time sign-in code, shown to the manager once; only its hash is stored. */
+export interface SignInCodeDTO { code: string; expiresAt: string }
+export interface AddedVolunteerDTO extends SignInCodeDTO {
+  userId: string; name: string;
+  onboardingStatus: 'ACTIVE' | 'BLOCKED_CONSENT';
+  /** True when the volunteer was also assigned to the event. */
+  assigned: boolean;
 }

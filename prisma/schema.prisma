@@ -64,6 +64,10 @@ model User {
   achievementGrants  AchievementAward[] @relation("AchievementGranter")
   achievementRevokes AchievementAward[] @relation("AchievementRevoker")
   loginDays          UserLoginDay[]
+  volunteerContact   VolunteerContact? @relation("ContactOf")
+  contactsCreated    VolunteerContact[] @relation("ContactCreator")
+  signInCodes        SignInCode[]       @relation("CodeFor")
+  signInCodesIssued  SignInCode[]       @relation("CodeIssuer")
 }
 
 /// branch = null means the role applies to all branches.
@@ -267,7 +271,8 @@ model Session {
   expiresAt       DateTime @db.Timestamptz(3)
   /// Last time the user completed a provider login in this session (for link reauthentication).
   authenticatedAt DateTime @db.Timestamptz(3)
-  authProvider    Provider
+  /// null = signed in with a one-time invite code (no provider login behind the session).
+  authProvider    Provider?
   user            User     @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@index([userId])
@@ -447,4 +452,35 @@ model UserLoginDay {
   user    User     @relation(fields: [userId], references: [id])
 
   @@id([userId, day])
+}
+
+/// Contact details of a volunteer account created by an event manager. Visible only to managers of
+/// events the volunteer is assigned to (and to the manager who created it) and to admins.
+model VolunteerContact {
+  userId      String   @id
+  phone       String
+  createdById String
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+  user        User     @relation("ContactOf", fields: [userId], references: [id])
+  createdBy   User     @relation("ContactCreator", fields: [createdById], references: [id])
+
+  @@index([createdById])
+}
+
+/// One-time sign-in code for an account that has no Google/LinkedIn identity yet. Only the
+/// SHA-256 of the code is stored. Issuing a new code revokes the previous unused ones.
+model SignInCode {
+  id          String    @id @default(cuid())
+  codeHash    String    @unique
+  userId      String
+  createdById String
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt   DateTime  @db.Timestamptz(3)
+  consumedAt  DateTime? @db.Timestamptz(3)
+  revokedAt   DateTime? @db.Timestamptz(3)
+  user        User      @relation("CodeFor", fields: [userId], references: [id])
+  createdBy   User      @relation("CodeIssuer", fields: [createdById], references: [id])
+
+  @@index([userId])
 }

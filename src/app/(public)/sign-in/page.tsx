@@ -41,6 +41,16 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
         </a>
         <DebugSkipLogin />
       </div>
+      <form method="post" action="/api/auth/code" className="stack" data-testid="sign-in-code-form" aria-labelledby="sign-in-code-heading">
+        <h2 id="sign-in-code-heading">{t('signIn.codeHeading')}</h2>
+        <div className="field">
+          <label htmlFor="sign-in-code">{t('signIn.codeLabel')}</label>
+          <p className="field__hint" id="sign-in-code-hint">{t('signIn.codeHint')}</p>
+          <input id="sign-in-code" name="code" type="text" required autoComplete="one-time-code" autoCapitalize="characters"
+            spellCheck={false} maxLength={20} aria-describedby="sign-in-code-hint" />
+        </div>
+        <button type="submit" className="button--block">{t('signIn.codeSubmit')}</button>
+      </form>
       <p className="muted small">{t('signIn.note')}</p>
     </section>
   );

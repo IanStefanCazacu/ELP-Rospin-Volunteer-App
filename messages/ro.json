@@ -61,7 +61,9 @@
     "TIME_OVERLAP": "Acest interval de timp lucrat se suprapune cu altă înregistrare. Nimic nu a fost modificat.",
     "EVENT_CLOSED": "Evenimentul este închis. Nu sunt disponibile atribuiri și trimiteri noi.",
     "BONUS_LIMIT_EXCEEDED": "Acest bonus depășește limita configurată per acordare sau limita zilnică a managerului.",
-    "MULTIPLIER_OVERLAP": "Acest multiplicator se suprapune cu alt multiplicator pentru voluntar."
+    "MULTIPLIER_OVERLAP": "Acest multiplicator se suprapune cu alt multiplicator pentru voluntar.",
+    "ACCOUNT_EXISTS": "Există deja un cont cu această adresă de email. Alege persoana din lista de voluntari.",
+    "CODE_NOT_ALLOWED": "Codurile de autentificare sunt doar pentru voluntarii adăugați de un manager care nu și-au conectat încă Google sau LinkedIn."
   },
   "signIn": {
     "title": "Autentificare",
@@ -78,8 +80,13 @@
       "identity_already_linked": "Acest cont este deja conectat la alt utilizator ROSPIN. Nu s-a modificat nimic.",
       "stale_request": "Cererea de autentificare a expirat sau a fost deja folosită. Încearcă din nou.",
       "temporary_failure": "Serviciul este temporar indisponibil. Încearcă din nou mai târziu.",
-      "generic": "Autentificarea nu a fost finalizată. Încearcă din nou."
-    }
+      "generic": "Autentificarea nu a fost finalizată. Încearcă din nou.",
+      "code_invalid": "Codul nu este valid, a expirat sau a fost deja folosit. Cere managerului evenimentului un cod nou."
+    },
+    "codeHeading": "Ai un cod de autentificare?",
+    "codeLabel": "Cod de autentificare",
+    "codeHint": "Codul primit de la managerul evenimentului, de exemplu ABCDE-FGHJK. Funcționează o singură dată.",
+    "codeSubmit": "Autentificare cu cod"
   },
   "onboarding": {
     "title": "Finalizează configurarea contului",
@@ -176,7 +183,8 @@
     "linked": "Conectat",
     "notLinked": "Neconectat",
     "linkInfo": "Conectarea LinkedIn păstrează același cont ROSPIN, aceleași puncte și credențiale. Este posibil să ți se ceară mai întâi să confirmi autentificarea curentă.",
-    "noUnlink": "Deconectarea sau unificarea conturilor nu este disponibilă."
+    "noUnlink": "Deconectarea sau unificarea conturilor nu este disponibilă.",
+    "welcomeCode": "Te-ai autentificat cu un cod de unică folosință. Conectează acum Google sau LinkedIn, în cel mult 10 minute, ca să te poți autentifica și data viitoare. Codul nu mai funcționează a doua oară."
   },
   "link": {
     "ok": "LinkedIn este acum conectat la contul tău ROSPIN.",
@@ -376,6 +384,26 @@
     "entryActions": "Acțiuni pentru {name}",
     "tierDisabled": "Dezactivată",
     "privateList": "Doar managerii văd ceilalți voluntari. Înregistrările tale personale rămân private.",
-    "member": "Membru"
+    "member": "Membru",
+    "addVolunteer": "Adaugă un voluntar nou",
+    "addVolunteerIntro": "Creează contul voluntarului și un cod de autentificare de unică folosință. Dă-i codul voluntarului personal sau la telefon.",
+    "volunteerName": "Nume și prenume",
+    "volunteerEmail": "Email",
+    "volunteerPhone": "Număr de telefon",
+    "volunteerBranch": "Filiala",
+    "volunteerBirthDate": "Data nașterii",
+    "volunteerBirthDateHint": "Necesară pentru regulile pentru minori (sub 16 și sub 18 ani).",
+    "addVolunteerSave": "Creează contul și codul",
+    "codeFor": "Cod de autentificare pentru {name}",
+    "codeExpires": "Funcționează o singură dată, până la {date}. Este afișat doar acum: notează-l sau copiază-l.",
+    "addedAssigned": "{name} a fost adăugat(ă) la acest eveniment.",
+    "addedNotAssigned": "Contul pentru {name} a fost creat, dar nu a fost adăugat la eveniment: alege o treaptă și adaugă-l din lista de mai sus.",
+    "addedBlocked": "{name} are sub 16 ani: contul a fost creat, dar rămâne blocat până la acordul unui părinte sau tutore, așa că nu a fost adăugat(ă) la eveniment.",
+    "issueCode": "Generează un cod nou de autentificare",
+    "issueCodeNote": "Orice cod anterior nefolosit al acestui voluntar nu mai funcționează.",
+    "contactEmail": "Email: {email}",
+    "contactPhone": "Telefon: {phone}",
+    "newEventVolunteers": "Evenimentul a fost creat. Adaugă voluntarii mai jos.",
+    "codeCopied": "Codul a fost copiat în clipboard."
   }
 }

@@ -15,6 +15,7 @@ import { run } from './run.ts';
 import {
   createEventInput, eventStatusInput, assignVolunteerInput, submitTimeInput, reviewTimeInput,
   managerBonusInput, timedMultiplierInput, importanceTierInput, eventSettingsInput, grantEventManagerInput,
+  addVolunteerInput, issueSignInCodeInput,
 } from '../../contracts/events.ts';
 
 function parse<S extends z.ZodType>(schema: S, input: unknown): z.infer<S> | null {
@@ -103,6 +104,14 @@ export async function updateEventSettingsAction(input: unknown) {
 export async function grantEventManagerAction(input: unknown) {
   const v = parse(grantEventManagerInput, input); if (!v) return invalid;
   return run('grantEventManager', () => api.grantEventManager(v.userId));
+}
+export async function addVolunteerAction(input: unknown) {
+  const v = parse(addVolunteerInput, input); if (!v) return invalid;
+  return run('addVolunteer', () => api.addVolunteer(v));
+}
+export async function issueSignInCodeAction(input: unknown) {
+  const v = parse(issueSignInCodeInput, input); if (!v) return invalid;
+  return run('issueSignInCode', () => api.issueVolunteerSignInCode(v.userId));
 }
 
 const badgeIconEnum = z.enum([

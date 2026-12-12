@@ -31,3 +31,10 @@ GRANT SELECT, INSERT ON "AchievementAward" TO :runtime_role;
 GRANT UPDATE ("notifiedAt", "revokedAt", "revokedById", "reason", "awardedById") ON "AchievementAward" TO :runtime_role;
 GRANT SELECT, INSERT ON "UserLoginDay" TO :runtime_role;
 GRANT UPDATE ("morning", "evening") ON "UserLoginDay" TO :runtime_role;
+
+-- Manager-created volunteer accounts: contact details (phone) and one-time sign-in codes.
+-- Codes are never deleted: they are consumed or revoked.
+GRANT SELECT, INSERT ON "VolunteerContact" TO :runtime_role;
+GRANT UPDATE ("phone", "updatedAt") ON "VolunteerContact" TO :runtime_role;
+GRANT SELECT, INSERT ON "SignInCode" TO :runtime_role;
+GRANT UPDATE ("consumedAt", "revokedAt") ON "SignInCode" TO :runtime_role;

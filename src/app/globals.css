@@ -1491,3 +1491,10 @@ button.badge-toast__close {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
+
+/* One-time sign-in code shown to the manager. */
+.sign-in-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 700; letter-spacing: 0.12em;
+  user-select: all; overflow-wrap: anywhere; margin: 0;
+}

@@ -10,6 +10,7 @@ import { writeAudit } from '../audit.ts';
 import { lockActiveUser } from '../points/ledger.ts';
 import { activeActor, canCreateEvent, canManageEvent, requireManagedEvent, transaction } from './access.ts';
 import { assertInterval, maxConcurrency } from './policy.ts';
+import { codeEligible } from '../volunteers/eligibility.ts';
 import { settingsDTO, summaryDTO, tierDTO, timeDTO } from './dto.ts';
 import { readEventSettings } from './settings.ts';
 
@@ -30,6 +31,17 @@ export async function listEvents(db: Db, actorOrNull: ActorContext | null): Prom
     ownAssignments: own.map((a) => ({ id: a.id, eventId: a.event.id, eventTitle: a.event.title, tier: tierDTO(a.tier) })) };
 }
 
+/** Contact details and code eligibility: for managers/admins of the event only. */
+function managerView(canManage: boolean, user: {
+  email?: string; roles?: Array<{ role: string }>; volunteerContact?: { phone: string } | null; _count?: { identities: number };
+}): { contact: { email: string; phone: string | null } | null; canIssueCode: boolean } {
+  if (!canManage || user.email === undefined) return { contact: null, canIssueCode: false };
+  return {
+    contact: { email: user.email, phone: user.volunteerContact?.phone ?? null },
+    canIssueCode: codeEligible({ hasContact: !!user.volunteerContact, identityCount: user._count?.identities ?? 1, roles: (user.roles ?? []).map((r) => r.role) }),
+  };
+}
+
 export async function getEvent(db: Db | Tx, actorOrNull: ActorContext | null, eventId: string): Promise<EventDetailDTO> {
   const actor = activeActor(actorOrNull);
   const event = await db.event.findUnique({ where: { id: eventId }, include: summaryInclude });
@@ -40,7 +52,9 @@ export async function getEvent(db: Db | Tx, actorOrNull: ActorContext | null, ev
   }
   const [assignments, tiers, settings] = await Promise.all([
     db.eventAssignment.findMany({ where: { eventId, ...(canManage ? {} : { userId: actor.userId }) },
-      include: { user: { select: { name: true } }, tier: true,
+      include: { user: { select: { name: true, ...(canManage ? {
+          email: true, roles: { select: { role: true } }, volunteerContact: { select: { phone: true } },
+          _count: { select: { identities: true } } } : {}) } }, tier: true,
         timeEntries: { orderBy: { createdAt: 'desc' }, take: 200 },
         bonuses: { orderBy: { createdAt: 'desc' }, take: 100 },
         multipliers: { orderBy: { startsAt: 'desc' }, take: 100 } }, orderBy: { createdAt: 'asc' } }),
@@ -50,6 +64,7 @@ export async function getEvent(db: Db | Tx, actorOrNull: ActorContext | null, ev
   return { ...summaryDTO(event, actor), settings: settingsDTO(settings), tiers: tiers.map(tierDTO),
     assignments: assignments.map((a) => ({
       id: a.id, userId: a.userId, userName: a.user.name, tier: tierDTO(a.tier), isViewer: a.userId === actor.userId,
+      ...managerView(canManage, a.user),
       timeEntries: a.timeEntries.map(timeDTO),
       bonuses: a.bonuses.map((b) => ({ id: b.id, assignmentId: b.assignmentId, points: b.points, reason: b.reason, createdAt: b.createdAt.toISOString() })),
       multipliers: a.multipliers.map((m) => ({ id: m.id, assignmentId: m.assignmentId,

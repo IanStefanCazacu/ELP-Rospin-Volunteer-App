@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
 import { BASE_URL, signInAs, type SeedUserKey } from './support/session.ts';
 import { openAdminSections } from './support/admin.ts';
 
@@ -14,7 +14,7 @@ function localInput(date: Date) {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
-async function choose(page: Page, label: string, text: string) {
+async function choose(page: Page | Locator, label: string, text: string) {
   const select = page.getByLabel(label, { exact: true });
   const value = await select.locator('option').evaluateAll((options, text) => (options.find((o) => o.textContent?.includes(text)) as HTMLOptionElement | undefined)?.value, text);
   expect(value).toBeTruthy(); await select.selectOption(value!);
@@ -41,8 +41,8 @@ test('manager assignment, volunteer time submission, approval, bonus and multipl
   await create.getByRole('button', { name: 'Create an event' }).click();
   await expect(manager).toHaveURL(/\/events\/[^/]+$/);
   const url = manager.url();
-  await choose(manager, 'Volunteer', 'Victor Voluntar');
-  await choose(manager, 'Importance tier', 'Standard');
+  await choose(manager.getByTestId('assignment-form'), 'Volunteer', 'Victor Voluntar');
+  await choose(manager.getByTestId('assignment-form'), 'Importance tier', 'Standard');
   await manager.getByRole('button', { name: 'Save assignment' }).click();
   await expect(manager.getByTestId('event-assignment')).toContainText('Victor Voluntar');
 
@@ -111,4 +111,65 @@ test('admin volunteering settings and 100 levels are usable on mobile; member ca
   const member = await pageAs(browser, 'participant');
   await member.goto('/admin/events');
   await expect(member.locator('[data-error-code="FORBIDDEN"]')).toBeVisible();
+});
+
+test('manager adds a new volunteer with a one-time code; the code signs in once and leads to connecting a provider', async ({ browser }) => {
+  const manager = await pageAs(browser, 'manager');
+  const start = new Date(); start.setDate(start.getDate() + 40); start.setHours(9, 0, 0, 0);
+  const end = new Date(start.getTime() + 6 * 3600000);
+  await manager.goto('/events');
+  const create = manager.getByTestId('create-event-form');
+  await create.getByLabel('Event title', { exact: true }).fill(`Code onboarding ${Date.now()}`);
+  await create.getByLabel('Branch', { exact: true }).selectOption('CLUJ_NAPOCA');
+  await create.getByLabel('Start', { exact: true }).fill(localInput(start));
+  await create.getByLabel('End', { exact: true }).fill(localInput(end));
+  await create.getByRole('button', { name: 'Create an event' }).click();
+
+  // Right after creating, the add-volunteer form is open on the event page.
+  await expect(manager).toHaveURL(/\/events\/[^/?]+\?new=1$/);
+  const form = manager.getByTestId('add-volunteer-form');
+  await expect(form).toBeVisible();
+  const email = `code.volunteer.${Date.now()}@example.com`;
+  await form.getByLabel('Full name', { exact: true }).fill('Corina Cod (fictiv)');
+  await form.getByLabel('Email', { exact: true }).fill(email);
+  await form.getByLabel('Phone number', { exact: true }).fill('+40 700 000 123');
+  await form.getByLabel('Branch', { exact: true }).selectOption('CLUJ_NAPOCA');
+  await form.getByLabel('Birth date', { exact: true }).fill('2001-02-03');
+  await choose(form, 'Importance tier', 'Standard');
+  await form.getByRole('button', { name: 'Create account and code' }).click();
+  const code = (await manager.getByTestId('sign-in-code').innerText()).trim();
+  expect(code).toMatch(/^[A-Z2-9]{5}-[A-Z2-9]{5}$/);
+  await expect(manager.getByText('Corina Cod (fictiv) was added to this event.')).toBeVisible();
+
+  // The manager sees contact details on the assignment card.
+  await manager.reload();
+  const card = manager.getByTestId('event-assignment').filter({ hasText: 'Corina Cod (fictiv)' });
+  await expect(card.getByTestId('volunteer-contact')).toContainText(email);
+  await expect(card.getByTestId('volunteer-contact')).toContainText('+40700000123');
+
+  // A fresh browser signs in with the code (typed in lower case with a space).
+  const context = await browser.newContext({ baseURL: BASE_URL });
+  await context.addCookies([{ name: 'NEXT_LOCALE', value: 'en', url: BASE_URL }]);
+  const volunteer = await context.newPage();
+  await volunteer.goto('/sign-in');
+  await volunteer.getByLabel('Sign-in code', { exact: true }).fill(code.toLowerCase().replace('-', ' '));
+  await volunteer.getByRole('button', { name: 'Sign in with code' }).click();
+  await expect(volunteer).toHaveURL(/\/settings\/accounts\?welcome=code$/);
+  await expect(volunteer.getByTestId('welcome-code')).toBeVisible();
+  await volunteer.goto('/events');
+  await expect(volunteer.getByText(/Code onboarding/).first()).toBeVisible();
+
+  // The same code does not work a second time.
+  const again = await browser.newContext({ baseURL: BASE_URL });
+  await again.addCookies([{ name: 'NEXT_LOCALE', value: 'en', url: BASE_URL }]);
+  const second = await again.newPage();
+  await second.goto('/sign-in');
+  await second.getByLabel('Sign-in code', { exact: true }).fill(code);
+  await second.getByRole('button', { name: 'Sign in with code' }).click();
+  await expect(second.getByTestId('sign-in-error')).toContainText('not valid');
+
+  // A new code can be generated after the fact; it replaces the old one.
+  await card.getByText('Generate a new sign-in code').first().click();
+  await card.getByTestId('issue-code').click();
+  await expect(card.getByTestId('sign-in-code')).toHaveText(/^[A-Z2-9]{5}-[A-Z2-9]{5}$/);
 });

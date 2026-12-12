@@ -64,7 +64,7 @@ export function CreateEventForm() {
     e.preventDefault(); const f = new FormData(e.currentTarget); const window = windowFrom(f);
     if (!window) { mutation.invalid(); return; }
     mutation.run(createEventAction, { title: f.get('title'), description: f.get('description'), branch: f.get('branch') || null, ...window }, false, (data) => {
-      const event = data as { id?: string }; if (event.id) router.push(`/events/${event.id}`);
+      const event = data as { id?: string }; if (event.id) router.push(`/events/${event.id}?new=1`);
     });
   }
   return <form onSubmit={submit} className="stack" data-testid="create-event-form">
