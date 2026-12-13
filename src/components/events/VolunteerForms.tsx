@@ -1,8 +1,9 @@
 'use client';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import type { AddedVolunteerDTO, ImportanceTierDTO, SignInCodeDTO } from '../../contracts/index.ts';
-import { addVolunteerAction, issueSignInCodeAction } from '../../server/actions/index.ts';
+import type { AddedVolunteerDTO, EventUserOptionDTO, ImportanceTierDTO, SignInCodeDTO } from '../../contracts/index.ts';
+import { addVolunteerAction, assignVolunteerAction, issueSignInCodeAction, searchEventVolunteersAction } from '../../server/actions/index.ts';
+import { useErrorMessage } from '../useErrorMessage.ts';
 import { pickLocalized } from '../../view-models/format.ts';
 import { EventField, useEventMutation } from './EventForms.tsx';
 
@@ -26,15 +27,15 @@ function CodeCard({ name, code }: { name: string; code: SignInCodeDTO }) {
 }
 
 /** Manager: create a volunteer account (+ personal code) and add it to this event. */
-export function AddVolunteerForm({ eventId, tiers }: { eventId: string; tiers: ImportanceTierDTO[] }) {
-  const t = useTranslations('events'); const tc = useTranslations('common'); const locale = useLocale();
+export function AddVolunteerForm({ eventId }: { eventId: string }) {
+  const t = useTranslations('events'); const tc = useTranslations('common');
   const m = useEventMutation();
   const [added, setAdded] = useState<AddedVolunteerDTO | null>(null);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); const form = e.currentTarget; const f = new FormData(form);
     setAdded(null);
     m.run(addVolunteerAction, {
-      eventId, tierId: f.get('tierId') || undefined, name: f.get('name'), email: f.get('email'),
+      eventId, name: f.get('name'), email: f.get('email'),
       phone: f.get('phone'), branch: f.get('branch'), birthDate: f.get('birthDate'),
     }, false, (data) => { setAdded(data as AddedVolunteerDTO); form.reset(); });
   }
@@ -52,7 +53,6 @@ export function AddVolunteerForm({ eventId, tiers }: { eventId: string; tiers: I
           <p className="field__hint" id="add-volunteer-birth-hint">{t('volunteerBirthDateHint')}</p>
           <input id="add-volunteer-birth" name="birthDate" type="date" min="1900-01-01" max={today} required aria-describedby="add-volunteer-birth-hint" />
         </div>
-        <EventField label={t('tier')}>{(id) => <select id={id} name="tierId" required defaultValue=""><option value="">{t('choose')}</option>{tiers.filter((v) => v.enabled).map((v) => <option key={v.id} value={v.id}>{pickLocalized(v, 'label', locale)} (×{v.multiplierBps / 10000})</option>)}</select>}</EventField>
       </div>
       <button className="button--primary" disabled={m.pending}>{m.pending ? tc('working') : t('addVolunteerSave')}</button>
       {m.feedback}
@@ -82,4 +82,90 @@ export function IssueCodeButton({ userId, name }: { userId: string; name: string
     {m.feedback}
     {code && <CodeCard name={name} code={code} />}
   </div>;
+}
+
+const branchLabel = (b: string | null) => BRANCHES.find(([v]) => v === b)?.[1] ?? null;
+
+/** Manager: search existing accounts (name, or a full email address) and add them to this event. */
+export function VolunteerSearch({ eventId }: { eventId: string }) {
+  const t = useTranslations('events'); const tc = useTranslations('common');
+  const errorMessage = useErrorMessage();
+  const messageRef = useRef(errorMessage);
+  messageRef.current = errorMessage;
+  const inputId = useId();
+  const m = useEventMutation();
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState<EventUserOptionDTO[] | null>(null);
+  const [searching, setSearching] = useState(false);
+  const [error, setError] = useState('');
+  const [added, setAdded] = useState<string | null>(null);
+  const latest = useRef(0);
+
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 2) { setResults(null); setError(''); return; }
+    const ticket = ++latest.current;
+    const timer = window.setTimeout(async () => {
+      setSearching(true);
+      try {
+        const res = await searchEventVolunteersAction({ eventId, query: q });
+        if (ticket !== latest.current) return; // a newer search replaced this one
+        if (res.ok) { setResults(res.data as EventUserOptionDTO[]); setError(''); } else { setResults(null); setError(messageRef.current(res.code)); }
+      } catch { if (ticket === latest.current) setError(messageRef.current('TEMPORARY_FAILURE')); }
+      finally { if (ticket === latest.current) setSearching(false); }
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [query, eventId]);
+
+  function add(user: EventUserOptionDTO) {
+    setAdded(null);
+    m.run(assignVolunteerAction, { eventId, userId: user.id }, false, () => {
+      setAdded(user.name);
+      setResults((r) => r?.filter((x) => x.id !== user.id) ?? null);
+    });
+  }
+
+  return <div className="stack" data-testid="volunteer-search">
+    <div className="field">
+      <label htmlFor={inputId}>{t('searchExisting')}</label>
+      <p className="field__hint" id={`${inputId}-hint`}>{t('searchExistingHint')}</p>
+      <input id={inputId} type="search" value={query} onChange={(e) => setQuery(e.target.value)} autoComplete="off"
+        maxLength={100} aria-describedby={`${inputId}-hint`} aria-controls={`${inputId}-results`} />
+    </div>
+    <div role="status" aria-live="polite" className="small muted">
+      {searching ? tc('working') : results ? t('searchCount', { count: results.length }) : ''}
+    </div>
+    {error && <p role="alert" className="alert alert--error">{error}</p>}
+    {results && results.length > 0 && <ul className="volunteer-results" id={`${inputId}-results`} data-testid="volunteer-search-results">
+      {results.map((u) => <li key={u.id} className="volunteer-results__item">
+        <span><strong>{u.name}</strong>{branchLabel(u.branch) && <span className="muted small"> · {branchLabel(u.branch)}</span>}</span>
+        <button type="button" onClick={() => add(u)} disabled={m.pending} aria-label={t('addToEventNamed', { name: u.name })}>{t('addToEvent')}</button>
+      </li>)}
+    </ul>}
+    {added && <p className="alert alert--success" role="status">{t('addedExisting', { name: added })}</p>}
+    {m.feedback}
+  </div>;
+}
+
+/** Manager, on a volunteer card: the importance tier sets how many points their worked time earns. */
+export function TierForm({ eventId, userId, currentTierId, tiers }: { eventId: string; userId: string; currentTierId: string; tiers: ImportanceTierDTO[] }) {
+  const t = useTranslations('events'); const locale = useLocale();
+  const m = useEventMutation();
+  const id = useId();
+  const options = tiers.filter((v) => v.enabled || v.id === currentTierId);
+  return <form className="tier-form" data-testid="tier-form" onSubmit={(e) => {
+    e.preventDefault(); m.run(assignVolunteerAction, { eventId, userId, tierId: new FormData(e.currentTarget).get('tierId') });
+  }}>
+    <div className="field">
+      <label htmlFor={id}>{t('tier')}</label>
+      <p className="field__hint" id={`${id}-hint`}>{t('tierHint')}</p>
+      <div className="tier-form__row">
+        <select id={id} name="tierId" defaultValue={currentTierId} aria-describedby={`${id}-hint`}>
+          {options.map((v) => <option key={v.id} value={v.id} disabled={!v.enabled}>{pickLocalized(v, 'label', locale)} (×{v.multiplierBps / 10000})</option>)}
+        </select>
+        <button disabled={m.pending}>{t('tierSave')}</button>
+      </div>
+    </div>
+    {m.feedback}
+  </form>;
 }

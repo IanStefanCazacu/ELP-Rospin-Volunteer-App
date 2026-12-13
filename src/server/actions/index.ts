@@ -13,7 +13,7 @@ import {
 import * as api from '../api.ts';
 import { run } from './run.ts';
 import {
-  createEventInput, eventStatusInput, assignVolunteerInput, submitTimeInput, reviewTimeInput,
+  createEventInput, eventStatusInput, assignVolunteerInput, searchEventUsersInput, submitTimeInput, reviewTimeInput,
   managerBonusInput, timedMultiplierInput, importanceTierInput, eventSettingsInput, grantEventManagerInput,
   addVolunteerInput, issueSignInCodeInput,
 } from '../../contracts/events.ts';
@@ -80,6 +80,10 @@ export async function setEventStatusAction(input: unknown) {
 export async function assignVolunteerAction(input: unknown) {
   const v = parse(assignVolunteerInput, input); if (!v) return invalid;
   return run('assignVolunteer', () => api.assignVolunteer(v));
+}
+export async function searchEventVolunteersAction(input: unknown) {
+  const v = parse(searchEventUsersInput, input); if (!v) return invalid;
+  return run('searchEventVolunteers', () => api.searchEventVolunteers(v.eventId, v.query));
 }
 export async function submitTimeAction(input: unknown) {
   const v = parse(submitTimeInput, input); if (!v) return invalid;

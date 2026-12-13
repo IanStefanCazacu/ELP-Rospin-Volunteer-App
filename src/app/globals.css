@@ -232,13 +232,17 @@ p { margin: 0 0 0.75rem; }
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.09);
 }
+.lang-switch-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
 .lang-switch__label {
   color: var(--muted);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0 0.35rem 0 0.45rem;
 }
 .lang-switch button {
   min-width: 2.35rem;
@@ -499,6 +503,9 @@ input[type="date"],
 input[type="datetime-local"],
 input[type="number"],
 input[type="url"],
+input[type="email"],
+input[type="tel"],
+input[type="search"],
 select,
 textarea {
   width: 100%;
@@ -1968,3 +1975,10 @@ a.ranking__name:hover { text-decoration: underline; }
 @keyframes lb-twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .75; transform: scale(1.12); } }
 @keyframes lb-pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
 @keyframes lb-highlight { from { box-shadow: 0 0 0 rgba(20,180,228,0); } 40% { box-shadow: 0 0 32px rgba(20,180,228,.45); } to { box-shadow: 0 0 18px rgba(20,180,228,.18); } }
+
+/* Event page: existing-account search results and the per-volunteer tier form */
+.volunteer-results { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.volunteer-results__item { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+  padding: .6rem .8rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--glass-bg); }
+.tier-form__row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.tier-form__row select { flex: 1 1 14rem; width: auto; }

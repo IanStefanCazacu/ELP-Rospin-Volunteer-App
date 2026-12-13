@@ -41,15 +41,23 @@ test('manager assignment, volunteer time submission, approval, bonus and multipl
   await create.getByRole('button', { name: 'Create an event' }).click();
   await expect(manager).toHaveURL(/\/events\/[^/]+$/);
   const url = manager.url();
-  await choose(manager.getByTestId('assignment-form'), 'Volunteer', 'Victor Voluntar');
-  await choose(manager.getByTestId('assignment-form'), 'Importance tier', 'Standard');
-  await manager.getByRole('button', { name: 'Save assignment' }).click();
+  // Add an existing account from the search list (starts on the standard tier).
+  const search = manager.getByTestId('volunteer-search');
+  await search.getByLabel('Search existing accounts', { exact: true }).fill('vict');
+  await search.getByTestId('volunteer-search-results').getByRole('button', { name: /Add Victor Voluntar/ }).click();
   await expect(manager.getByTestId('event-assignment')).toContainText('Victor Voluntar');
+  await expect(search.getByText(/Victor Voluntar.* was added to the event/)).toBeVisible();
+  // Once on the event, the account no longer shows up in the search.
+  await search.getByLabel('Search existing accounts', { exact: true }).fill('victo');
+  await expect(search.getByText('No matching accounts.')).toBeVisible();
+  const victorTier = manager.getByTestId('event-assignment').filter({ hasText: 'Victor Voluntar' }).getByTestId('tier-form');
+  await expect(victorTier.getByLabel('Importance tier', { exact: true })).toHaveValue('tier_standard');
 
   await other.goto(url);
   await expect(other.locator('[data-error-code="FORBIDDEN"]')).toBeVisible();
   await volunteer.goto(url);
-  await expect(volunteer.getByTestId('assignment-form')).toHaveCount(0);
+  await expect(volunteer.getByTestId('volunteer-search')).toHaveCount(0);
+  await expect(volunteer.getByTestId('tier-form')).toHaveCount(0);
   await expect(volunteer.getByTestId('bonus-form')).toHaveCount(0);
   await volunteer.getByText('Submit worked time', { exact: true }).click();
   const submit = volunteer.getByTestId('submit-time-form');
@@ -135,7 +143,7 @@ test('manager adds a new volunteer with a personal code; the code is reusable un
   await form.getByLabel('Phone number', { exact: true }).fill('+40 700 000 123');
   await form.getByLabel('Branch', { exact: true }).selectOption('CLUJ_NAPOCA');
   await form.getByLabel('Birth date', { exact: true }).fill('2001-02-03');
-  await choose(form, 'Importance tier', 'Standard');
+  await expect(form.getByLabel('Importance tier')).toHaveCount(0); // tiers are set on the volunteer list
   await form.getByRole('button', { name: 'Create account and code' }).click();
   const code = (await manager.getByTestId('sign-in-code').innerText()).trim();
   expect(code).toMatch(/^[A-Z2-9]{5}-[A-Z2-9]{5}$/);
@@ -146,6 +154,14 @@ test('manager adds a new volunteer with a personal code; the code is reusable un
   const card = manager.getByTestId('event-assignment').filter({ hasText: 'Corina Cod (fictiv)' });
   await expect(card.getByTestId('volunteer-contact')).toContainText(email);
   await expect(card.getByTestId('volunteer-contact')).toContainText('+40700000123');
+
+  // The importance tier (points per hour) is changed on the volunteer's card.
+  const tierForm = card.getByTestId('tier-form');
+  await tierForm.getByLabel('Importance tier', { exact: true }).selectOption('tier_critical');
+  await tierForm.getByRole('button', { name: 'Save tier' }).click();
+  await expect(tierForm.getByText('Saved')).toBeVisible();
+  await manager.reload();
+  await expect(card.getByTestId('tier-form').getByLabel('Importance tier', { exact: true })).toHaveValue('tier_critical');
 
   // A fresh browser signs in with the code (typed in lower case with a space): straight to the dashboard.
   const signInWithCode = async (value: string) => {

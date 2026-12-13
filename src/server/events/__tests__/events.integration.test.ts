@@ -2,7 +2,7 @@ import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
 import { createTestDb, type TestDb } from '../../../../test/db.ts';
 import { DomainError, type ActorContext } from '../../../contracts/index.ts';
 import { admin, createUser, seedReference, count } from '../../points/__tests__/fixtures.ts';
-import { createEvent, setEventStatus, assignVolunteer, getEvent, listEvents, listEventUsers } from '../service.ts';
+import { createEvent, setEventStatus, assignVolunteer, getEvent, listEvents, searchEventUsers } from '../service.ts';
 import { grantEventManager, saveImportanceTier, updateEventSettings } from '../settings.ts';
 import { submitTime, reviewTime } from '../../volunteering/time.ts';
 import { reverseAward } from '../../points/reversal.ts';
@@ -60,13 +60,38 @@ test('role and branch guards isolate managers, volunteers, inactive users and pr
   await assignVolunteer(db.prisma, m, { eventId: event.id, userId: secondVolunteer.userId, tierId: 'tier_standard' });
   expect((await getEvent(db.prisma, volunteer, event.id)).assignments.map((a) => a.userId)).toEqual([volunteer.userId]);
   expect(await codeOf(getEvent(db.prisma, outsider, event.id))).toBe('FORBIDDEN');
-  expect(await codeOf(listEventUsers(db.prisma, outsider, event.id))).toBe('FORBIDDEN');
+  expect(await codeOf(searchEventUsers(db.prisma, outsider, { eventId: event.id, query: 'any' }))).toBe('FORBIDDEN');
   expect(await codeOf(assignVolunteer(db.prisma, m, { eventId: event.id, userId: m.userId, tierId: 'tier_standard' }))).toBe('FORBIDDEN');
   expect(await codeOf(createEvent(db.prisma, volunteer, eventInput()))).toBe('FORBIDDEN');
   const scoped = await createUser(db, { roles: [{ role: 'EVENT_MANAGER', branch: 'CLUJ_NAPOCA' }] });
   expect(await codeOf(createEvent(db.prisma, scoped, { ...eventInput(), branch: 'BUCURESTI' }))).toBe('FORBIDDEN');
   const pending = await createUser(db, { status: 'PENDING_AGE' });
   expect(await codeOf(assignVolunteer(db.prisma, m, { eventId: event.id, userId: pending.userId, tierId: 'tier_standard' }))).toBe('ONBOARDING_REQUIRED');
+});
+
+test('search finds existing active accounts by name or full email, never the event manager or people already added', async () => {
+  const m = await manager();
+  const event = await createEvent(db.prisma, m, eventInput('2026-03-01T08:00:00Z', '2026-03-01T12:00:00Z'));
+  const zara = await createUser(db, { name: 'Zara Searchable' });
+  await db.ownerQuery(`UPDATE "User" SET "email" = 'zara.searchable@example.com' WHERE id = $1`, [zara.userId]);
+  await createUser(db, { name: 'Zeno Searchable' });
+  await createUser(db, { name: 'Zoe Searchable', status: 'PENDING_AGE' });
+  await db.ownerQuery(`UPDATE "User" SET "name" = 'Manager Searchable' WHERE id = $1`, [m.userId]);
+  const names = async (query: string) => (await searchEventUsers(db.prisma, m, { eventId: event.id, query })).map((u) => u.name);
+  expect(await names('searchABLE')).toEqual(['Zara Searchable', 'Zeno Searchable']); // case-insensitive, active only, not the manager
+  expect(await names('ZARA.searchable@example.com')).toEqual(['Zara Searchable']);
+  expect(await names('zara.searchable@example')).toEqual([]); // emails match only in full
+  const found = await searchEventUsers(db.prisma, m, { eventId: event.id, query: 'Zara' });
+  expect(Object.keys(found[0]).sort()).toEqual(['branch', 'id', 'name']); // no email in results
+
+  // Adding without a tier: standard (lowest) tier; adding again changes nothing; the tier is then changed on the list.
+  const added = await assignVolunteer(db.prisma, m, { eventId: event.id, userId: zara.userId });
+  expect(added.assignments.find((a) => a.userId === zara.userId)?.tier.id).toBe('tier_standard');
+  await assignVolunteer(db.prisma, m, { eventId: event.id, userId: zara.userId, tierId: 'tier_critical' });
+  const again = await assignVolunteer(db.prisma, m, { eventId: event.id, userId: zara.userId });
+  expect(again.assignments.find((a) => a.userId === zara.userId)?.tier.id).toBe('tier_critical');
+  expect(await names('Searchable')).toEqual(['Zeno Searchable']);
+  expect(await codeOf(searchEventUsers(db.prisma, m, { eventId: event.id, query: 'Z' }))).toBe('VALIDATION_FAILED');
 });
 
 test('only global admin edits tiers/settings or grants managers; grant is audited and idempotent', async () => {

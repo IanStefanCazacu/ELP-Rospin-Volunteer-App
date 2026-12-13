@@ -1,6 +1,6 @@
 import 'server-only';
 import {
-  DomainError, isGlobalAdmin, createEventInput, eventStatusInput, assignVolunteerInput,
+  DomainError, isGlobalAdmin, createEventInput, eventStatusInput, assignVolunteerInput, searchEventUsersInput,
   type ActorContext, type CreateEventInput, type EventStatusInput, type AssignVolunteerInput,
   type EventsPageDTO, type EventDetailDTO, type EventSummaryDTO, type EventUserOptionDTO,
 } from '../../contracts/index.ts';
@@ -122,11 +122,18 @@ export async function assignVolunteer(db: Db, actorOrNull: ActorContext | null, 
     await lockActiveUser(tx, input.userId);
     const event = await requireManagedEvent(tx, actor, input.eventId);
     if (input.userId === event.managerId || input.userId === actor.userId) throw new DomainError('FORBIDDEN', 'managers cannot assign themselves');
-    await tx.$queryRaw`SELECT "id" FROM "ImportanceTier" WHERE "id" = ${input.tierId} FOR SHARE`;
-    const tier = await tx.importanceTier.findUnique({ where: { id: input.tierId } });
-    if (!tier?.enabled) throw new DomainError('VALIDATION_FAILED', 'an enabled importance tier is required');
     const current = await tx.eventAssignment.findUnique({ where: { eventId_userId: { eventId: event.id, userId: input.userId } } });
-    if (current?.tierId !== input.tierId) {
+    let tierId = input.tierId;
+    if (!tierId) {
+      if (current) return getEvent(tx, actor, event.id); // already on the event: adding again changes nothing
+      const standard = await tx.importanceTier.findFirst({ where: { enabled: true }, orderBy: [{ multiplierBps: 'asc' }, { code: 'asc' }], select: { id: true } });
+      if (!standard) throw new DomainError('VALIDATION_FAILED', 'an enabled importance tier is required');
+      tierId = standard.id;
+    }
+    await tx.$queryRaw`SELECT "id" FROM "ImportanceTier" WHERE "id" = ${tierId} FOR SHARE`;
+    const tier = await tx.importanceTier.findUnique({ where: { id: tierId } });
+    if (!tier?.enabled) throw new DomainError('VALIDATION_FAILED', 'an enabled importance tier is required');
+    if (current?.tierId !== tier.id) {
       const assignment = await tx.eventAssignment.upsert({
         where: { eventId_userId: { eventId: event.id, userId: input.userId } },
         create: { eventId: event.id, userId: input.userId, tierId: tier.id }, update: { tierId: tier.id },
@@ -138,8 +145,20 @@ export async function assignVolunteer(db: Db, actorOrNull: ActorContext | null, 
   });
 }
 
-export async function listEventUsers(db: Db, actor: ActorContext | null, eventId: string): Promise<EventUserOptionDTO[]> {
-  const event = await requireManagedEvent(db, actor, eventId, { lock: false });
-  return db.user.findMany({ where: { profileSettings: { onboardingStatus: 'ACTIVE' }, id: { not: event.managerId } },
-    orderBy: { name: 'asc' }, take: 200, select: { id: true, name: true } });
+/**
+ * Existing active accounts a manager can add to their event: matched by part of the name, or by a
+ * full email address (the email itself is never returned). People already on the event, the event
+ * manager and the searching user are left out. At most 20 results.
+ */
+export async function searchEventUsers(db: Db, actorOrNull: ActorContext | null, raw: { eventId: unknown; query: unknown }): Promise<EventUserOptionDTO[]> {
+  const parsed = searchEventUsersInput.safeParse(raw);
+  if (!parsed.success) throw new DomainError('VALIDATION_FAILED', 'invalid search');
+  const { eventId, query } = parsed.data;
+  const event = await requireManagedEvent(db, actorOrNull, eventId, { lock: false });
+  const match = query.includes('@') ? { email: query.toLowerCase() } : { name: { contains: query, mode: 'insensitive' as const } };
+  return db.user.findMany({
+    where: { ...match, profileSettings: { onboardingStatus: 'ACTIVE' }, id: { notIn: [event.managerId, actorOrNull!.userId] },
+      eventAssignments: { none: { eventId: event.id } } },
+    orderBy: [{ name: 'asc' }, { id: 'asc' }], take: 20, select: { id: true, name: true, branch: true },
+  });
 }

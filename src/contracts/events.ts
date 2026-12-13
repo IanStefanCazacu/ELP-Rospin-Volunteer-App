@@ -16,7 +16,8 @@ export const createEventInput = z.object({
 export type CreateEventInput = z.infer<typeof createEventInput>;
 export const eventStatusInput = z.object({ eventId: id, status: z.enum(['CANCELLED', 'COMPLETED']) }).strict();
 export type EventStatusInput = z.infer<typeof eventStatusInput>;
-export const assignVolunteerInput = z.object({ eventId: id, userId: id, tierId: id }).strict();
+/** Without tierId: adds the volunteer on the default (lowest) tier, or leaves an existing assignment as it is. */
+export const assignVolunteerInput = z.object({ eventId: id, userId: id, tierId: id.optional() }).strict();
 export type AssignVolunteerInput = z.infer<typeof assignVolunteerInput>;
 export const submitTimeInput = z.object({ assignmentId: id, requestId: id, startsAt: dateTime, endsAt: dateTime }).strict();
 export type SubmitTimeInput = z.infer<typeof submitTimeInput>;
@@ -50,7 +51,7 @@ export const phoneNumber = z.string().trim().max(25)
   .regex(/^\+?[0-9 ().\/-]+$/)
   .transform((v) => (v.startsWith('+') ? '+' : '') + v.replace(/[^0-9]/g, ''))
   .refine((v) => /^\+?[0-9]{7,15}$/.test(v));
-/** A manager creates a volunteer account (and, with eventId + tierId, assigns it to that event). */
+/** A manager creates a volunteer account (and, with eventId, adds it to that event on the default tier). */
 export const addVolunteerInput = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
@@ -58,10 +59,11 @@ export const addVolunteerInput = z.object({
   branch: z.enum(['BUCURESTI', 'CLUJ_NAPOCA', 'TIMISOARA', 'PITESTI', 'BUZAU']),
   birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   eventId: id.optional(),
-  tierId: id.optional(),
 }).strict();
 export type AddVolunteerInput = z.input<typeof addVolunteerInput>;
 export const issueSignInCodeInput = z.object({ userId: id }).strict();
+/** Search existing accounts to add to an event: part of a name, or a full email address. */
+export const searchEventUsersInput = z.object({ eventId: id, query: z.string().trim().min(2).max(100) }).strict();
 
 
 export interface ImportanceTierDTO {
@@ -99,7 +101,7 @@ export interface EventsPageDTO {
   canCreate: boolean; events: EventSummaryDTO[];
   ownAssignments: Array<{ id: string; eventId: string; eventTitle: string; tier: ImportanceTierDTO }>;
 }
-export interface EventUserOptionDTO { id: string; name: string }
+export interface EventUserOptionDTO { id: string; name: string; branch: string | null }
 export interface EventAdminDTO {
   tiers: ImportanceTierDTO[]; settings: EventSettingsDTO;
   users: Array<{ id: string; name: string; isEventManager: boolean }>;

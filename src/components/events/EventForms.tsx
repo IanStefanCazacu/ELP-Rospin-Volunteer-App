@@ -75,14 +75,6 @@ export function CreateEventForm() {
     <button className="button--primary" disabled={mutation.pending}>{mutation.pending ? tc('working') : t('create')}</button>{mutation.feedback}
   </form>;
 }
-export function AssignVolunteerForm({ eventId, users, tiers }: { eventId: string; users: EventUserOptionDTO[]; tiers: ImportanceTierDTO[] }) {
-  const t = useTranslations('events'); const locale = useLocale(); const m = useEventMutation();
-  return <form onSubmit={(e) => { e.preventDefault(); const f = new FormData(e.currentTarget); m.run(assignVolunteerAction, { eventId, userId: f.get('userId'), tierId: f.get('tierId') }); }} data-testid="assignment-form">
-    <EventField label={t('volunteer')}>{(id) => <select id={id} name="userId" required defaultValue=""><option value="">{t('choose')}</option>{users.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}</select>}</EventField>
-    <EventField label={t('tier')}>{(id) => <select id={id} name="tierId" required defaultValue=""><option value="">{t('choose')}</option>{tiers.filter((v) => v.enabled).map((v) => <option key={v.id} value={v.id}>{pickLocalized(v, 'label', locale)} (×{v.multiplierBps / 10000})</option>)}</select>}</EventField>
-    <button disabled={m.pending}>{t('assignSave')}</button>{m.feedback}
-  </form>;
-}
 export function SubmitTimeForm({ assignmentId }: { assignmentId: string }) {
   const t = useTranslations('events'); const m = useEventMutation();
   return <form onSubmit={(e) => { e.preventDefault(); const window = windowFrom(new FormData(e.currentTarget), true); if (!window) { m.invalid(); return; } m.run(submitTimeAction, { assignmentId, ...window }, true); }} data-testid="submit-time-form">

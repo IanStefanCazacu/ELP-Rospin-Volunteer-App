@@ -131,7 +131,7 @@ export async function listRecentAwards(): Promise<Array<{ id: string; userName: 
 // ---- scoped event management and volunteering
 export async function getEventsPage() { return events.listEvents(prisma, await actor()); }
 export async function getEventDetail(eventId: string) { return events.getEvent(prisma, await actor(), eventId); }
-export async function listEventVolunteerOptions(eventId: string) { return events.listEventUsers(prisma, await actor(), eventId); }
+export async function searchEventVolunteers(eventId: string, query: string) { return events.searchEventUsers(prisma, await actor(), { eventId, query }); }
 export async function createEvent(input: CreateEventInput) { return events.createEvent(prisma, await actor(), input); }
 export async function setEventStatus(input: EventStatusInput) { return events.setEventStatus(prisma, await actor(), input); }
 export async function assignVolunteer(input: AssignVolunteerInput) { return events.assignVolunteer(prisma, await actor(), input); }
@@ -153,9 +153,9 @@ export async function addVolunteer(input: AddVolunteerInput): Promise<AddedVolun
   const a = await actor();
   const created = await volunteers.createVolunteerAccount(prisma, a, input);
   let assigned = false;
-  if (created.onboardingStatus === 'ACTIVE' && input.eventId && input.tierId) {
+  if (created.onboardingStatus === 'ACTIVE' && input.eventId) {
     try {
-      await events.assignVolunteer(prisma, a, { eventId: input.eventId, userId: created.userId, tierId: input.tierId });
+      await events.assignVolunteer(prisma, a, { eventId: input.eventId, userId: created.userId });
       assigned = true;
     } catch (e) {
       if (!(e instanceof DomainError)) throw e;
