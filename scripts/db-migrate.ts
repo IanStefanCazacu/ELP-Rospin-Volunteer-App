@@ -1,14 +1,14 @@
 // Applies Prisma migrations with the OWNER connection, then re-applies runtime grants.
 // Usage: tsx scripts/db-migrate.ts [databaseUrlOverride]
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import pg from 'pg';
 import { assertIdent, parseDbUrl } from './env.ts';
+import { runTool } from './tools.ts';
 
 export async function migrate(ownerUrl: string, runtimeRole: string): Promise<void> {
   assertIdent('runtime role', runtimeRole);
-  execFileSync('npx', ['prisma', 'migrate', 'deploy'], {
+  runTool('prisma', ['migrate', 'deploy'], {
     stdio: ['ignore', 'pipe', 'inherit'],
     env: { ...process.env, MIGRATION_DATABASE_URL: ownerUrl },
   });

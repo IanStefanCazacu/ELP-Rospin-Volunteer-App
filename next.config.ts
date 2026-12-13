@@ -21,7 +21,7 @@ function localNetworkHosts(): string[] {
 }
 
 const nextConfig: NextConfig = {
-  // Browser tests build into their own directory (scripts/e2e.sh) so they never disturb `next dev`.
+  // Browser tests build into their own directory (scripts/e2e.ts) so they never disturb `next dev`.
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
   poweredByHeader: false,
   allowedDevOrigins: localNetworkHosts(),

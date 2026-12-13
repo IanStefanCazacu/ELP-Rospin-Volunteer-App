@@ -1,0 +1,7 @@
+# Same line endings on every machine (Windows included): migrations, scripts and .env.example
+# must be byte-identical across computers.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

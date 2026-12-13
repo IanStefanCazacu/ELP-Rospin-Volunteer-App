@@ -2,7 +2,7 @@
   "name": "rospin-points-levels",
   "version": "0.1.0",
   "private": true,
-  "description": "ROSPIN Platform \u2013 Module 6: points, levels, badges and verifiable credentials",
+  "description": "ROSPIN Platform – Module 6: points, levels, badges and verifiable credentials",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -17,16 +17,16 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "db:local": "scripts/pg-local.sh start",
+    "db:local": "tsx scripts/pg-local.ts start",
     "db:bootstrap": "tsx scripts/db-bootstrap.ts",
     "db:migrate": "tsx scripts/db-migrate.ts",
     "db:seed": "tsx --conditions=react-server prisma/seed.ts",
     "postinstall": "prisma generate",
     "admin:grant": "tsx scripts/provision-admin.ts",
-    "setup": "scripts/setup.sh",
-    "demo": "scripts/setup.sh && next dev",
-    "test:e2e": "scripts/e2e.sh",
-    "test:mobile": "scripts/e2e.sh --project=phone-small --project=phone-iphone --project=phone-android"
+    "setup": "tsx scripts/setup.ts",
+    "demo": "tsx scripts/setup.ts && next dev",
+    "test:e2e": "tsx scripts/e2e.ts",
+    "test:mobile": "tsx scripts/e2e.ts --project=phone-small --project=phone-iphone --project=phone-android"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

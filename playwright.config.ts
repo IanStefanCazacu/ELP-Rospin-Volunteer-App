@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
+import { toolPath } from './scripts/tools.ts';
 
-// Run through `npm run test:e2e` (scripts/e2e.sh): it creates an isolated database, seeds it,
+// Run through `npm run test:e2e` (scripts/e2e.ts): it creates an isolated database, seeds it,
 // builds into .next-e2e and sets E2E_BASE_URL / APP_ORIGIN for the server started below.
 const baseURL = process.env.E2E_BASE_URL ?? 'http://localhost:3200';
 const port = new URL(baseURL).port || '3200';
@@ -20,7 +21,8 @@ export default defineConfig({
     { name: 'phone-android', use: { ...devices['Pixel 7'], baseURL }, testMatch: /mobile\.spec\.ts/ },
   ],
   webServer: {
-    command: `npx next start -p ${port}`,
+    // Through Node directly (no npx), so it also works on Windows and in folders with spaces.
+    command: `"${process.execPath}" "${toolPath('next')}" start -p ${port}`,
     url: `${baseURL}/sign-in`,
     reuseExistingServer: false,
     timeout: 180_000,

@@ -9,8 +9,11 @@ levels issue a credential with a public verification page and LinkedIn "Add to p
 
 ## Quick start (one command)
 
-Requirements: **Node 22.23.3** (see `.nvmrc`), and either **Docker** (`docker compose`) or
-**PostgreSQL 14+** binaries (`initdb`, `pg_ctl`) on `PATH`.
+Requirements: **Node 22+** (tested on 22.23.3, see `.nvmrc`; Node 24 also works), and either
+**PostgreSQL 14+** or **Docker**. Works on **Windows** (PowerShell or cmd), macOS and Linux: every
+script is TypeScript run by Node, with no bash. Setup finds an installed PostgreSQL even when it is not
+on `PATH` (Windows: `C:\Program Files\PostgreSQL\<version>\bin`; set `PG_BIN` for other folders),
+and creates a private database for this project in `./.pgdata` on port 54329.
 
 ```bash
 npm install
@@ -25,10 +28,10 @@ still work.
 
 | Command | What it does |
 | --- | --- |
-| `npm run setup` | `.env` (if missing) → `PERSONAL_DATA_KEY` (if missing) → Postgres (docker compose or local `./.pgdata`) → roles → migrations → seed |
+| `npm run setup` | `.env` (if missing) → `PERSONAL_DATA_KEY` (if missing) → PostgreSQL (one already reachable at `DATABASE_ADMIN_URL`, else docker compose, else a local cluster in `./.pgdata`) → roles → migrations → seed |
 | `npm run demo` | `setup`, then `next dev` |
 | `npm run dev` | Only the Next.js dev server on http://localhost:3000 (database already set up) |
-| `npm run db:local` | Starts the bundled local PostgreSQL (`./.pgdata`, port 54329) when not using Docker |
+| `npm run db:local` | Starts the project's local PostgreSQL (`./.pgdata`, port 54329) when not using Docker, e.g. after a reboot (`npm run demo` does this too). Stop it with `npx tsx scripts/pg-local.ts stop` |
 | `npm run db:migrate` | Applies new migrations and refreshes the runtime role's permissions. **Run it after every `git pull`** that adds a folder in `prisma/migrations/` |
 | `npm run db:seed` | Adds the fictional seed data (never overwrites existing rows) |
 | `npm test` | Unit + PostgreSQL integration tests (Vitest; isolated database per test file) |
@@ -52,7 +55,7 @@ and `npm run setup` once if `.env` has no `PERSONAL_DATA_KEY` yet (it only adds 
   them; copy them privately or create your own apps, see **OAuth setup**).
 - **Phones and other computers on the same Wi-Fi/LAN:** open `http://<this computer's address>:3000`
   (for example `http://192.168.1.20:3000`; on Linux `hostname -I`, on macOS `ipconfig getifaddr en0`,
-  on Windows `ipconfig`). The dev server allows this computer's own network addresses and name
+  on Windows `ipconfig`, "IPv4 Address"). On Windows, allow Node.js through the firewall when asked. The dev server allows this computer's own network addresses and name
   automatically (`next.config.ts`; add others with `DEV_ALLOWED_HOSTS`), so pages, buttons and
   sign-in with a code work there. The firewall must allow port 3000.
 - **What does not work from other devices:** Google and LinkedIn sign-in. They return the person to
