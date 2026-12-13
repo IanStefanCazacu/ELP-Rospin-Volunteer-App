@@ -1,9 +1,22 @@
 {
  "format": 1,
- "exportedAt": "2026-12-13T10:23:01.439Z",
+ "exportedAt": "2026-12-13T11:33:00.909Z",
  "keyFingerprint": "67a6ae118a8a7641",
  "tables": {
   "AchievementAward": [
+   {
+    "id": "09d01497-9b38-4aa3-8f04-5b95b2a69f77",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "badgeId": "bdg_universe_explorer",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T11:27:35.053+00:00",
+    "notifiedAt": "2026-12-13T11:27:35.597+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
    {
     "id": "2df9f328-a9ae-4663-8af1-b4d74210506e",
     "userId": "cmxlm8lau0000egijxn2xi0ku",
@@ -44,6 +57,32 @@
     "publicId": null
    },
    {
+    "id": "40c88826-209a-41ab-8c1b-788c6c49d988",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "badgeId": "bdg_deep_space_explorer",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T11:27:35.053+00:00",
+    "notifiedAt": "2026-12-13T11:27:35.597+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "41a7174c-e893-403c-9956-158d9bf32597",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "badgeId": "bdg_galactic_master",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T11:27:35.053+00:00",
+    "notifiedAt": "2026-12-13T11:27:35.597+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
     "id": "43a35ed5-0124-46ba-9b98-2b87218f89c7",
     "userId": "cmxlmt0fi000c9wijp508ijk5",
     "badgeId": "bdg_first_steps",
@@ -65,6 +104,19 @@
     "reason": null,
     "awardedAt": "2026-12-13T09:18:46.992+00:00",
     "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "72bc0f31-df06-440a-b2b2-ebd4ffe53bea",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "badgeId": "bdg_cosmic_adventurer",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T11:27:35.053+00:00",
+    "notifiedAt": "2026-12-13T11:27:35.597+00:00",
     "revokedAt": null,
     "revokedById": null,
     "publicId": null
@@ -104,6 +156,45 @@
     "reason": null,
     "awardedAt": "2026-12-13T09:18:45.99+00:00",
     "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "976e3745-900e-4449-9af6-6dfa4ca756da",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "badgeId": "bdg_collector",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T11:27:35.053+00:00",
+    "notifiedAt": "2026-12-13T11:27:35.597+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "9c16f7d0-afb7-4a4d-93f8-4bcd32fa3d2d",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "badgeId": "bdg_space_traveler",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T11:27:35.053+00:00",
+    "notifiedAt": "2026-12-13T11:27:35.597+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "ccd2c4e4-5c88-473c-8495-f98c90037f92",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "badgeId": "bdg_beyond_the_stars",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T11:27:35.053+00:00",
+    "notifiedAt": "2026-12-13T11:27:35.597+00:00",
     "revokedAt": null,
     "revokedById": null,
     "publicId": null
@@ -161,6 +252,19 @@
     "publicId": null
    },
    {
+    "id": "d2067857-b92e-4f08-b618-0b8aa9d9418b",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "badgeId": "bdg_solar_pioneer",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T11:27:35.053+00:00",
+    "notifiedAt": "2026-12-13T11:27:35.597+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
     "id": "d55ed839-1b46-45bc-aeca-e0f2903cda68",
     "userId": "cmxlmt0g5000o9wijfj9f3tc4",
     "badgeId": "bdg_first_steps",
@@ -208,6 +312,19 @@
     "reason": null,
     "awardedAt": "2026-12-13T09:18:47.99+00:00",
     "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "fd34a240-1f11-407c-9a6e-c383bc022a2f",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "badgeId": "bdg_explorer",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T11:27:35.053+00:00",
+    "notifiedAt": "2026-12-13T11:27:35.597+00:00",
     "revokedAt": null,
     "revokedById": null,
     "publicId": null
@@ -4546,6 +4663,434 @@
     "entityId": "cmxlmt0g9000s9wijnl8w1t1h",
     "details": {},
     "createdAt": "2026-12-13T10:16:22.131+00:00"
+   },
+   {
+    "id": "cmxlregb60001cfijqxuqybmp",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregb20000cfijnk006vh5",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_1",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.85+00:00"
+   },
+   {
+    "id": "cmxlregbn0003cfijfzopkofy",
+    "actorId": "seed_admin",
+    "action": "credential.issued",
+    "entity": "Credential",
+    "entityId": "cmxlregbj0002cfije5bb7alm",
+    "details": {
+     "level": 2,
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "triggeringTransactionId": "cmxlregb20000cfijnk006vh5"
+    },
+    "createdAt": "2026-12-13T11:27:20.867+00:00"
+   },
+   {
+    "id": "cmxlregbo0005cfij6s8mtxnq",
+    "actorId": "seed_admin",
+    "action": "credential.issued",
+    "entity": "Credential",
+    "entityId": "cmxlregbo0004cfijt4ll6d4e",
+    "details": {
+     "level": 5,
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "triggeringTransactionId": "cmxlregb20000cfijnk006vh5"
+    },
+    "createdAt": "2026-12-13T11:27:20.868+00:00"
+   },
+   {
+    "id": "cmxlregbq0007cfijxt8j1gcq",
+    "actorId": "seed_admin",
+    "action": "credential.issued",
+    "entity": "Credential",
+    "entityId": "cmxlregbp0006cfijmcit7yx3",
+    "details": {
+     "level": 10,
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "triggeringTransactionId": "cmxlregb20000cfijnk006vh5"
+    },
+    "createdAt": "2026-12-13T11:27:20.87+00:00"
+   },
+   {
+    "id": "cmxlregbr0009cfij6y8pshbm",
+    "actorId": "seed_admin",
+    "action": "credential.issued",
+    "entity": "Credential",
+    "entityId": "cmxlregbq0008cfijj0mog2to",
+    "details": {
+     "level": 20,
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "triggeringTransactionId": "cmxlregb20000cfijnk006vh5"
+    },
+    "createdAt": "2026-12-13T11:27:20.871+00:00"
+   },
+   {
+    "id": "cmxlregby000bcfijx59taozu",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregbx000acfijtuvex6uy",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_2",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.878+00:00"
+   },
+   {
+    "id": "cmxlregc9000dcfijtqenl6uc",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregc6000ccfij68hl05ed",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_3",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.889+00:00"
+   },
+   {
+    "id": "cmxlregci000fcfij7gbrce00",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregch000ecfijblyifv1s",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_4",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.898+00:00"
+   },
+   {
+    "id": "cmxlregcm000hcfijzqr8639s",
+    "actorId": "seed_admin",
+    "action": "credential.issued",
+    "entity": "Credential",
+    "entityId": "cmxlregcl000gcfijkgpk9019",
+    "details": {
+     "level": 50,
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "triggeringTransactionId": "cmxlregch000ecfijblyifv1s"
+    },
+    "createdAt": "2026-12-13T11:27:20.902+00:00"
+   },
+   {
+    "id": "cmxlregct000jcfijgqjdcmcw",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregcs000icfij75u6u826",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_5",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.909+00:00"
+   },
+   {
+    "id": "cmxlregd1000lcfija56mvygo",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregd0000kcfijumm5juhc",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_6",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.917+00:00"
+   },
+   {
+    "id": "cmxlregda000ncfijwkb5ggqh",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregd9000mcfij8s6z4f19",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_7",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.926+00:00"
+   },
+   {
+    "id": "cmxlregdj000pcfijrxph8xmw",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregdi000ocfija85cwo9l",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_8",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.935+00:00"
+   },
+   {
+    "id": "cmxlregdr000rcfij84jun2zc",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregdq000qcfijti5e6ikc",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_9",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.943+00:00"
+   },
+   {
+    "id": "cmxlrege0000tcfijzvj1muez",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregdz000scfijv64wttqu",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_10",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.952+00:00"
+   },
+   {
+    "id": "cmxlrege8000vcfij2pb32ptw",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlrege8000ucfijq2vum90u",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_11",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.96+00:00"
+   },
+   {
+    "id": "cmxlregei000xcfij47h7pssl",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregei000wcfijegn421qu",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_12",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.97+00:00"
+   },
+   {
+    "id": "cmxlregep000zcfij75yf7h53",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregeo000ycfijyzvdc5nz",
+    "details": {
+     "points": 10000,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_13",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.977+00:00"
+   },
+   {
+    "id": "cmxlregew0011cfijc33ufk2l",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxlregev0010cfij8bm41pa6",
+    "details": {
+     "points": 1175,
+     "reason": "volunteering.bonus",
+     "source": "volunteering",
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "sourceId": "demo_max_level_14",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-13T11:27:20.984+00:00"
+   },
+   {
+    "id": "cmxlregf00013cfijphl9c4cp",
+    "actorId": "seed_admin",
+    "action": "credential.issued",
+    "entity": "Credential",
+    "entityId": "cmxlregez0012cfij6gtuuxhx",
+    "details": {
+     "level": 100,
+     "userId": "cmxlm8lau0000egijxn2xi0ku",
+     "triggeringTransactionId": "cmxlregev0010cfij8bm41pa6"
+    },
+    "createdAt": "2026-12-13T11:27:20.988+00:00"
+   },
+   {
+    "id": "cmxlrer6o00012fijiuhb2yh2",
+    "actorId": "cmxlm8lau0000egijxn2xi0ku",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlm8lbi0004egijzsr8gkq5",
+    "details": {},
+    "createdAt": "2026-12-13T11:27:34.944+00:00"
+   },
+   {
+    "id": "cmxlreran00022fij89kaedr6",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "fd34a240-1f11-407c-9a6e-c383bc022a2f",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "explorer",
+     "targetUserId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T11:27:35.087+00:00"
+   },
+   {
+    "id": "cmxlreraq00032fijvm45ytrc",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "9c16f7d0-afb7-4a4d-93f8-4bcd32fa3d2d",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "space_traveler",
+     "targetUserId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T11:27:35.09+00:00"
+   },
+   {
+    "id": "cmxlrerau00042fij4opz0g9l",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "72bc0f31-df06-440a-b2b2-ebd4ffe53bea",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "cosmic_adventurer",
+     "targetUserId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T11:27:35.094+00:00"
+   },
+   {
+    "id": "cmxlrerax00052fijnixy2tnw",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "09d01497-9b38-4aa3-8f04-5b95b2a69f77",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "universe_explorer",
+     "targetUserId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T11:27:35.097+00:00"
+   },
+   {
+    "id": "cmxlrerb000062fij4r5q1yss",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "d2067857-b92e-4f08-b618-0b8aa9d9418b",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "solar_pioneer",
+     "targetUserId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T11:27:35.1+00:00"
+   },
+   {
+    "id": "cmxlrerb700072fij1e99td11",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "40c88826-209a-41ab-8c1b-788c6c49d988",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "deep_space_explorer",
+     "targetUserId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T11:27:35.107+00:00"
+   },
+   {
+    "id": "cmxlrerba00082fijfj3oowrd",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "41a7174c-e893-403c-9956-158d9bf32597",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "galactic_master",
+     "targetUserId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T11:27:35.11+00:00"
+   },
+   {
+    "id": "cmxlrerbe00092fij8vzn6p4l",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "ccd2c4e4-5c88-473c-8495-f98c90037f92",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "beyond_the_stars",
+     "targetUserId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T11:27:35.114+00:00"
+   },
+   {
+    "id": "cmxlrerbg000a2fij8iadsayl",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "976e3745-900e-4449-9af6-6dfa4ca756da",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "collector",
+     "targetUserId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T11:27:35.117+00:00"
    }
   ],
   "AwardMetadata": [
@@ -4572,6 +5117,90 @@
     "ruleId": "cmxkbm8dj0001ldijffwozyj5",
     "ruleVersion": 1,
     "activityId": "e2e-mxkc2vd0-course"
+   },
+   {
+    "transactionId": "cmxlregb20000cfijnk006vh5",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_1"
+   },
+   {
+    "transactionId": "cmxlregbx000acfijtuvex6uy",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_2"
+   },
+   {
+    "transactionId": "cmxlregc6000ccfij68hl05ed",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_3"
+   },
+   {
+    "transactionId": "cmxlregch000ecfijblyifv1s",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_4"
+   },
+   {
+    "transactionId": "cmxlregcs000icfij75u6u826",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_5"
+   },
+   {
+    "transactionId": "cmxlregd0000kcfijumm5juhc",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_6"
+   },
+   {
+    "transactionId": "cmxlregd9000mcfij8s6z4f19",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_7"
+   },
+   {
+    "transactionId": "cmxlregdi000ocfija85cwo9l",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_8"
+   },
+   {
+    "transactionId": "cmxlregdq000qcfijti5e6ikc",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_9"
+   },
+   {
+    "transactionId": "cmxlregdz000scfijv64wttqu",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_10"
+   },
+   {
+    "transactionId": "cmxlrege8000ucfijq2vum90u",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_11"
+   },
+   {
+    "transactionId": "cmxlregei000wcfijegn421qu",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_12"
+   },
+   {
+    "transactionId": "cmxlregeo000ycfijyzvdc5nz",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_13"
+   },
+   {
+    "transactionId": "cmxlregev0010cfij8bm41pa6",
+    "ruleId": "rule_volunteering.bonus",
+    "ruleVersion": 1,
+    "activityId": "demo_max_level_14"
    }
   ],
   "Badge": [
@@ -4615,6 +5244,90 @@
     "issuer": "ROSPIN",
     "revokedAt": null,
     "triggeringTransactionId": "cmxkc308300063nijf404d3hl"
+   },
+   {
+    "id": "cmxlregbj0002cfije5bb7alm",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "milestoneLevelId": "cmxkbm8dz0005ldijut06m3zg",
+    "publicId": "9B_f-QOD97Ax0Oy1E1n3Wg",
+    "issuedAt": "2026-12-13T11:27:20.84+00:00",
+    "issuedLevelNumber": 2,
+    "issuedLevelLabelRo": "Explorator",
+    "issuedLevelLabelEn": "Explorer",
+    "issuedThreshold": 100,
+    "issuer": "ROSPIN",
+    "revokedAt": null,
+    "triggeringTransactionId": "cmxlregb20000cfijnk006vh5"
+   },
+   {
+    "id": "cmxlregbo0004cfijt4ll6d4e",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "milestoneLevelId": "level_5",
+    "publicId": "f2ccxQTgbn9fQtp2PlWRsw",
+    "issuedAt": "2026-12-13T11:27:20.84+00:00",
+    "issuedLevelNumber": 5,
+    "issuedLevelLabelRo": "Nivel 5",
+    "issuedLevelLabelEn": "Level 5",
+    "issuedThreshold": 550,
+    "issuer": "ROSPIN",
+    "revokedAt": null,
+    "triggeringTransactionId": "cmxlregb20000cfijnk006vh5"
+   },
+   {
+    "id": "cmxlregbp0006cfijmcit7yx3",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "milestoneLevelId": "level_10",
+    "publicId": "Aoby7a9NeCt-wvLLbD7FHQ",
+    "issuedAt": "2026-12-13T11:27:20.84+00:00",
+    "issuedLevelNumber": 10,
+    "issuedLevelLabelRo": "Nivel 10",
+    "issuedLevelLabelEn": "Level 10",
+    "issuedThreshold": 1800,
+    "issuer": "ROSPIN",
+    "revokedAt": null,
+    "triggeringTransactionId": "cmxlregb20000cfijnk006vh5"
+   },
+   {
+    "id": "cmxlregbq0008cfijj0mog2to",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "milestoneLevelId": "level_20",
+    "publicId": "C5HEFX_fGJBrcT73B8DRiQ",
+    "issuedAt": "2026-12-13T11:27:20.84+00:00",
+    "issuedLevelNumber": 20,
+    "issuedLevelLabelRo": "Nivel 20",
+    "issuedLevelLabelEn": "Level 20",
+    "issuedThreshold": 6175,
+    "issuer": "ROSPIN",
+    "revokedAt": null,
+    "triggeringTransactionId": "cmxlregb20000cfijnk006vh5"
+   },
+   {
+    "id": "cmxlregcl000gcfijkgpk9019",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "milestoneLevelId": "level_50",
+    "publicId": "Q8y2kPSOUwvccJ0elaiXRw",
+    "issuedAt": "2026-12-13T11:27:20.896+00:00",
+    "issuedLevelNumber": 50,
+    "issuedLevelLabelRo": "Nivel 50",
+    "issuedLevelLabelEn": "Level 50",
+    "issuedThreshold": 34300,
+    "issuer": "ROSPIN",
+    "revokedAt": null,
+    "triggeringTransactionId": "cmxlregch000ecfijblyifv1s"
+   },
+   {
+    "id": "cmxlregez0012cfij6gtuuxhx",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "milestoneLevelId": "level_100",
+    "publicId": "ShbFTRCQISNtI03b2mcgtg",
+    "issuedAt": "2026-12-13T11:27:20.983+00:00",
+    "issuedLevelNumber": 100,
+    "issuedLevelLabelRo": "Nivel 100",
+    "issuedLevelLabelEn": "Level 100",
+    "issuedThreshold": 131175,
+    "issuer": "ROSPIN",
+    "revokedAt": null,
+    "triggeringTransactionId": "cmxlregev0010cfij8bm41pa6"
    }
   ],
   "Event": [
@@ -5623,6 +6336,146 @@
     "sourceId": "e2e-mxkc2vd0-event",
     "idempotencyKey": "reversal:cmxkc304r00023nij3xic8zot:seed_voluntar",
     "createdAt": "2026-12-12T11:30:46.744+00:00"
+   },
+   {
+    "id": "cmxlregb20000cfijnk006vh5",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_1",
+    "idempotencyKey": "volunteering:demo_max_level_1:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.84+00:00"
+   },
+   {
+    "id": "cmxlregbx000acfijtuvex6uy",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_2",
+    "idempotencyKey": "volunteering:demo_max_level_2:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.876+00:00"
+   },
+   {
+    "id": "cmxlregc6000ccfij68hl05ed",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_3",
+    "idempotencyKey": "volunteering:demo_max_level_3:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.885+00:00"
+   },
+   {
+    "id": "cmxlregch000ecfijblyifv1s",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_4",
+    "idempotencyKey": "volunteering:demo_max_level_4:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.896+00:00"
+   },
+   {
+    "id": "cmxlregcs000icfij75u6u826",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_5",
+    "idempotencyKey": "volunteering:demo_max_level_5:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.907+00:00"
+   },
+   {
+    "id": "cmxlregd0000kcfijumm5juhc",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_6",
+    "idempotencyKey": "volunteering:demo_max_level_6:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.916+00:00"
+   },
+   {
+    "id": "cmxlregd9000mcfij8s6z4f19",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_7",
+    "idempotencyKey": "volunteering:demo_max_level_7:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.925+00:00"
+   },
+   {
+    "id": "cmxlregdi000ocfija85cwo9l",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_8",
+    "idempotencyKey": "volunteering:demo_max_level_8:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.934+00:00"
+   },
+   {
+    "id": "cmxlregdq000qcfijti5e6ikc",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_9",
+    "idempotencyKey": "volunteering:demo_max_level_9:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.941+00:00"
+   },
+   {
+    "id": "cmxlregdz000scfijv64wttqu",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_10",
+    "idempotencyKey": "volunteering:demo_max_level_10:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.951+00:00"
+   },
+   {
+    "id": "cmxlrege8000ucfijq2vum90u",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_11",
+    "idempotencyKey": "volunteering:demo_max_level_11:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.959+00:00"
+   },
+   {
+    "id": "cmxlregei000wcfijegn421qu",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_12",
+    "idempotencyKey": "volunteering:demo_max_level_12:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.969+00:00"
+   },
+   {
+    "id": "cmxlregeo000ycfijyzvdc5nz",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 10000,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_13",
+    "idempotencyKey": "volunteering:demo_max_level_13:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.976+00:00"
+   },
+   {
+    "id": "cmxlregev0010cfij8bm41pa6",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "points": 1175,
+    "reason": "volunteering.bonus",
+    "source": "volunteering",
+    "sourceId": "demo_max_level_14",
+    "idempotencyKey": "volunteering:demo_max_level_14:cmxlm8lau0000egijxn2xi0ku",
+    "createdAt": "2026-12-13T11:27:20.983+00:00"
    }
   ],
   "ProfileSettings": [
@@ -5743,7 +6596,7 @@
     "createdById": "seed_manager",
     "createdAt": "2026-12-13T09:02:49.183+00:00",
     "expiresAt": null,
-    "lastUsedAt": "2026-12-13T09:11:27.311+00:00",
+    "lastUsedAt": "2026-12-13T11:27:34.929+00:00",
     "revokedAt": null
    },
    {

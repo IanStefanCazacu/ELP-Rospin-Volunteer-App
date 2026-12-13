@@ -18,7 +18,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import pg from 'pg';
 import { keyFingerprint } from '../src/server/personal-data/key-id.ts';
-import { parseDbUrl, withDatabase } from './env.ts';
+import { parseDbUrl, requireEnv, withDatabase } from './env.ts';
 import { ROOT, runTool } from './tools.ts';
 import { ensureDatabase } from './db-server.ts';
 
@@ -144,7 +144,9 @@ async function importData(): Promise<void> {
   matchKey(file.keyFingerprint);
 
   const owner = parseDbUrl('MIGRATION_DATABASE_URL');
-  const admin = new pg.Client({ connectionString: withDatabase(owner.url, 'postgres') });
+  // Dropped as the PostgreSQL administrator: only it may disconnect a running app (which connects
+  // as the runtime role), so the import also works while `npm run dev` is open.
+  const admin = new pg.Client({ connectionString: withDatabase(new URL(requireEnv('DATABASE_ADMIN_URL')), 'postgres') });
   await admin.connect();
   try {
     await admin.query(`DROP DATABASE IF EXISTS "${owner.database}" WITH (FORCE)`);
