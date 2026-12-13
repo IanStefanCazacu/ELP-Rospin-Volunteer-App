@@ -10,6 +10,19 @@ if [ ! -f .env ]; then
   echo "created .env (local-only passwords; add OAuth client ids/secrets yourself — see docs/OAUTH_SETUP.md)"
 fi
 
+# Encryption key for volunteers' identity/payment details (CNP, ID card, address, IBAN). Added once
+# to an existing .env too; never replaced, because data encrypted with it would become unreadable.
+if ! grep -qE '^PERSONAL_DATA_KEY="?[0-9a-fA-F]{64}"?$' .env; then
+  if grep -qE '^PERSONAL_DATA_KEY=..' .env; then
+    echo "PERSONAL_DATA_KEY in .env is not 64 hex characters; fix it by hand (do not replace a key already in use)." >&2
+  else
+    pdkey="$(node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))')"
+    sed -i.bak '/^PERSONAL_DATA_KEY=/d' .env && rm -f .env.bak
+    printf '\n# Encrypts volunteers'"'"' CNP, ID card, address and IBAN. Keep it with the database backups; never change it.\nPERSONAL_DATA_KEY="%s"\n' "$pdkey" >> .env
+    echo "added PERSONAL_DATA_KEY to .env"
+  fi
+fi
+
 # PostgreSQL: docker compose if available, otherwise local binaries (initdb/pg_ctl) in ./.pgdata.
 if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
   docker compose up -d --wait db

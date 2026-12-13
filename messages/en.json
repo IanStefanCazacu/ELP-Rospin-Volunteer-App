@@ -72,7 +72,9 @@
     "ACCOUNT_EXISTS": "An account with this email address already exists. Choose the person from the volunteer list instead.",
     "CODE_NOT_ALLOWED": "Sign-in codes are only for volunteers added by a manager who have not connected Google or LinkedIn yet.",
     "TIME_IN_FUTURE": "Worked time must already have ended. Use an end time that is not later than now.",
-    "TIME_OUTSIDE_EVENT": "Worked time must be within the event’s start and end times."
+    "TIME_OUTSIDE_EVENT": "Worked time must be within the event’s start and end times.",
+    "PERSONAL_ID_IN_USE": "Another account already has this CNP. Search for the person in the volunteer list instead.",
+    "CNP_BIRTH_DATE_MISMATCH": "The CNP does not match the birth date of this account. Check both."
   },
   "signIn": {
     "title": "Sign in",
@@ -489,5 +491,39 @@
     "opened": "Opened",
     "note": "LinkedIn opens with the details filled in; you confirm and save them on LinkedIn. ROSPIN does not post anything for you.",
     "localWarning": "Test mode: this copy of BlueLine runs on a local address (for example localhost), so the confirmation link added to LinkedIn only opens on this computer. Anyone else who clicks it gets an error. Use this to try the feature, but don’t keep these entries on a real LinkedIn profile. The links work once BlueLine is online at a public https address."
+  },
+  "personalData": {
+    "legend": "Identity and payment details",
+    "note": "Stored encrypted. After the account is created, only administrators can see or change them.",
+    "cnp": "CNP",
+    "cnpHint": "Personal numeric code: 13 digits.",
+    "idCard": "ID card series and number",
+    "idCardShort": "ID card",
+    "idCardHint": "2 letters and 6 digits, for example CJ 123456.",
+    "iban": "IBAN",
+    "ibanHint": "For example RO49 AAAA 1B31 0075 9384 0000.",
+    "address": "Home address",
+    "addressHint": "Street, number, town and county, as on the ID card.",
+    "errors": {
+      "cnp": "The CNP is not valid: it needs 13 digits and the last one is a check digit. Check it digit by digit.",
+      "cnpBirth": "The CNP does not match the birth date entered above. Check both.",
+      "idCard": "Enter the ID card series (2 letters) and number (6 digits), for example CJ 123456.",
+      "address": "Enter the full address (5 to 300 characters).",
+      "iban": "The IBAN is not valid. Check it character by character (Romanian IBANs have 24 characters)."
+    },
+    "heading": "Volunteers’ identity and payment details",
+    "intro": "CNP, ID card, address and IBAN of accounts created by event managers. Values are stored encrypted; opening a person’s details is recorded in the audit log.",
+    "search": "Search volunteers",
+    "none": "No accounts have been created by event managers yet.",
+    "complete": "Complete",
+    "missing": "Missing",
+    "edit": "Edit",
+    "add": "Add details",
+    "editNamed": "Edit {name}’s details",
+    "addNamed": "Add {name}’s details",
+    "editing": "Details of {name}",
+    "save": "Save details",
+    "cancel": "Cancel",
+    "saved": "Details of {name} saved."
   }
 }

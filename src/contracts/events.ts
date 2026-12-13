@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { personalDataFields } from './personal-data.ts';
 
 export const MAX_DAILY_VOLUNTEER_MINUTES = 16 * 60;
 export const BASIS_POINTS = 10_000;
@@ -59,6 +60,8 @@ export const addVolunteerInput = z.object({
   branch: z.enum(['BUCURESTI', 'CLUJ_NAPOCA', 'TIMISOARA', 'PITESTI', 'BUZAU']),
   birthDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   eventId: id.optional(),
+  // Identity and payment details (stored encrypted; afterwards only admins can see or edit them).
+  ...personalDataFields.shape,
 }).strict();
 export type AddVolunteerInput = z.input<typeof addVolunteerInput>;
 export const issueSignInCodeInput = z.object({ userId: id }).strict();

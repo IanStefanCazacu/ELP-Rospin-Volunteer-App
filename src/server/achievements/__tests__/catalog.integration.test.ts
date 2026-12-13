@@ -105,3 +105,17 @@ describe('admin management', () => {
     await expect(db.prisma.achievementAward.deleteMany({ where: { userId: u.userId } })).rejects.toThrow();
   });
 });
+
+describe('audit trail', () => {
+  test('each automatic award gets exactly one audit row, written with it, even when evaluations race', async () => {
+    const u = await createUser(db);
+    await Promise.all([1, 2, 3, 4].map(() => evaluateAndGetProfileBadges(db.prisma, u.userId, 0, at('2026-12-12T11:00:00Z'))));
+    const awards = (await db.ownerQuery(`SELECT id FROM "AchievementAward" WHERE "userId" = $1 AND "awardSource" = 'automatic'`, [u.userId])).rows as Array<{ id: string }>;
+    expect(awards.length).toBeGreaterThan(0);
+    const rows = (await db.ownerQuery(
+      `SELECT "entityId", "actorId", details FROM "AuditLog" WHERE action = 'achievement.awarded' AND details->>'targetUserId' = $1`, [u.userId],
+    )).rows as Array<{ entityId: string; actorId: string | null; details: { source: string; badgeCode: string } }>;
+    expect(rows.map((r) => r.entityId).sort()).toEqual(awards.map((a) => a.id).sort());
+    expect(rows.every((r) => r.actorId === null && r.details.source === 'automatic' && r.details.badgeCode)).toBe(true);
+  });
+});

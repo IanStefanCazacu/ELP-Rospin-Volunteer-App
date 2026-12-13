@@ -12,6 +12,7 @@ import { APP_NAME, CREDENTIAL_ISSUER, DomainError, type ActorContext } from '../
 import type { Db } from '../db.ts';
 import { assertActor } from '../auth/session-store.ts';
 import { linksArePublic, requireAppOrigin } from '../auth/config.ts';
+import { writeAudit } from '../audit.ts';
 import { isWellFormedPublicId, newPublicId } from './credentials.ts';
 import { issueDateOf } from '../privacy/credentials.ts';
 
@@ -92,9 +93,16 @@ export async function prepareLinkedInBadges(db: Db, actorOrNull: ActorContext | 
   for (const a of awards) {
     let publicId = a.publicId;
     if (!publicId) {
-      // Conditional: two concurrent shares of the same award end with one id.
-      await db.achievementAward.updateMany({ where: { id: a.id, publicId: null }, data: { publicId: newPublicId() } });
-      publicId = (await db.achievementAward.findUniqueOrThrow({ where: { id: a.id }, select: { publicId: true } })).publicId!;
+      // Creating the public verification link is audited in the same transaction. Conditional
+      // update: two concurrent shares of the same award end with one id and one audit row.
+      publicId = await db.$transaction(async (tx) => {
+        const set = await tx.achievementAward.updateMany({ where: { id: a.id, publicId: null }, data: { publicId: newPublicId() } });
+        if (set.count === 1) {
+          await writeAudit(tx, { actorId: actor.userId, action: 'achievement.share_link_created', entity: 'AchievementAward',
+            entityId: a.id, details: { badgeCode: a.badge.code } });
+        }
+        return (await tx.achievementAward.findUniqueOrThrow({ where: { id: a.id }, select: { publicId: true } })).publicId!;
+      });
     }
     const { titleRo } = badgeTitles(a.badge.nameRo, a.badge.nameEn);
     const issueDate = issueDateOf(a.awardedAt);

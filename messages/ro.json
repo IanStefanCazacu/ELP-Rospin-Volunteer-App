@@ -72,7 +72,9 @@
     "ACCOUNT_EXISTS": "Există deja un cont cu această adresă de email. Alege persoana din lista de voluntari.",
     "CODE_NOT_ALLOWED": "Codurile de autentificare sunt doar pentru voluntarii adăugați de un manager care nu și-au conectat încă Google sau LinkedIn.",
     "TIME_IN_FUTURE": "Timpul lucrat trebuie să se fi încheiat deja. Alege o oră de final care nu este după ora actuală.",
-    "TIME_OUTSIDE_EVENT": "Timpul lucrat trebuie să fie între ora de început și ora de final a evenimentului."
+    "TIME_OUTSIDE_EVENT": "Timpul lucrat trebuie să fie între ora de început și ora de final a evenimentului.",
+    "PERSONAL_ID_IN_USE": "Un alt cont are deja acest CNP. Caută persoana în lista de voluntari.",
+    "CNP_BIRTH_DATE_MISMATCH": "CNP-ul nu se potrivește cu data nașterii acestui cont. Verifică-le pe amândouă."
   },
   "signIn": {
     "title": "Autentificare",
@@ -489,5 +491,39 @@
     "opened": "Deschis",
     "note": "LinkedIn se deschide cu detaliile completate; tu le confirmi și le salvezi pe LinkedIn. ROSPIN nu publică nimic în numele tău.",
     "localWarning": "Mod de test: această copie BlueLine rulează pe o adresă locală (de exemplu localhost), așa că linkul de confirmare adăugat pe LinkedIn se deschide doar pe acest calculator. Oricine altcineva dă clic primește o eroare. Folosește-l ca să încerci funcția, dar nu păstra aceste intrări pe un profil LinkedIn real. Linkurile funcționează după ce BlueLine este online, la o adresă https publică."
+  },
+  "personalData": {
+    "legend": "Date de identificare și plată",
+    "note": "Se păstrează criptate. După crearea contului, doar administratorii le pot vedea sau modifica.",
+    "cnp": "CNP",
+    "cnpHint": "Codul numeric personal: 13 cifre.",
+    "idCard": "Seria și numărul buletinului",
+    "idCardShort": "Buletin",
+    "idCardHint": "2 litere și 6 cifre, de exemplu CJ 123456.",
+    "iban": "IBAN",
+    "ibanHint": "De exemplu RO49 AAAA 1B31 0075 9384 0000.",
+    "address": "Domiciliul",
+    "addressHint": "Strada, numărul, localitatea și județul, ca în buletin.",
+    "errors": {
+      "cnp": "CNP-ul nu este valid: are 13 cifre, iar ultima este cifră de control. Verifică-l cifră cu cifră.",
+      "cnpBirth": "CNP-ul nu se potrivește cu data nașterii introdusă mai sus. Verifică-le pe amândouă.",
+      "idCard": "Introdu seria buletinului (2 litere) și numărul (6 cifre), de exemplu CJ 123456.",
+      "address": "Introdu adresa completă (între 5 și 300 de caractere).",
+      "iban": "IBAN-ul nu este valid. Verifică-l caracter cu caracter (IBAN-urile românești au 24 de caractere)."
+    },
+    "heading": "Date personale ale voluntarilor",
+    "intro": "CNP-ul, buletinul, adresa și IBAN-ul conturilor create de managerii de evenimente. Datele sunt criptate; deschiderea datelor unei persoane se înregistrează în jurnalul de audit.",
+    "search": "Caută voluntari",
+    "none": "Managerii de evenimente nu au creat încă niciun cont.",
+    "complete": "Complet",
+    "missing": "Lipsă",
+    "edit": "Modifică",
+    "add": "Adaugă datele",
+    "editNamed": "Modifică datele lui {name}",
+    "addNamed": "Adaugă datele lui {name}",
+    "editing": "Datele lui {name}",
+    "save": "Salvează datele",
+    "cancel": "Renunță",
+    "saved": "Datele lui {name} au fost salvate."
   }
 }

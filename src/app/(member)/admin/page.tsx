@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
-  getAccountStatus, listAdminBadges, listLevels, listPointRules, listRecentAwards, listSimulationTargets,
+  getAccountStatus, listAdminBadges, listLevels, listPointRules, listRecentAwards, listSimulationTargets, listVolunteerPersonalData,
 } from '../../../server/api.ts';
 import { getT } from '../../../i18n/server.ts';
 import { load, redirectForSessionCode } from '../../_lib/load.ts';
@@ -12,6 +12,7 @@ import { LevelsEditor } from '../../../components/admin/LevelsEditor.tsx';
 import { ReversalForm } from '../../../components/admin/ReversalForm.tsx';
 import { AdminSection } from '../../../components/admin/AdminSection.tsx';
 import { BadgeManager } from '../../../components/admin/BadgeManager.tsx';
+import { PersonalDataManager } from '../../../components/admin/PersonalDataManager.tsx';
 import { formatDateTime, formatSignedPoints, pickLocalized } from '../../../view-models/format.ts';
 import { toLevelDrafts } from '../../../view-models/levels.ts';
 
@@ -30,8 +31,9 @@ export default async function AdminPage() {
   }
   if (!status.data || !status.data.isAdmin) return <ErrorState code="FORBIDDEN" t={t} />;
 
-  const [targets, rules, levels, awards, adminBadges] = await Promise.all([
+  const [targets, rules, levels, awards, adminBadges, personal] = await Promise.all([
     load(listSimulationTargets), load(listPointRules), load(listLevels), load(listRecentAwards), load(listAdminBadges),
+    load(listVolunteerPersonalData),
   ]);
 
   return (
@@ -103,6 +105,11 @@ export default async function AdminPage() {
               locale={locale}
             />
           )}
+      </AdminSection>
+
+      <AdminSection id="personal-data" title={t('personalData.heading')} intro={t('personalData.intro')}>
+        {!personal.ok ? <ErrorState code={personal.code} t={t} headingLevel={2} />
+          : <PersonalDataManager initialRows={personal.data} />}
       </AdminSection>
       </div>
     </div>

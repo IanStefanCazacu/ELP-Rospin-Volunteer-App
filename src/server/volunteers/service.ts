@@ -12,6 +12,7 @@ import { activeActor, canCreateEvent, canManageEvent, requireManagedEvent } from
 import { MIN_SELF_SERVICE_AGE, ageOn, parseCalendarDate } from '../privacy/onboarding.ts';
 import { localDateOf } from '../points/business-day.ts';
 import { codeEligible } from './eligibility.ts';
+import { isDuplicateCnp, requirePersonalDataKey, storePersonalDataOnCreate } from '../personal-data/service.ts';
 
 /**
  * Manager-created volunteer accounts and their personal sign-in codes.
@@ -74,19 +75,20 @@ export async function createVolunteerAccount(
   }
   if (input.eventId) await requireManagedEvent(db, actor, input.eventId, { lock: false });
   const onboardingStatus = ageOn(birth, today) >= MIN_SELF_SERVICE_AGE ? 'ACTIVE' as const : 'BLOCKED_CONSENT' as const;
+  requirePersonalDataKey();
 
   try {
     return await db.$transaction(async (tx) => {
       if (await tx.user.findUnique({ where: { email: input.email }, select: { id: true } })) {
         throw new DomainError('ACCOUNT_EXISTS', 'an account with this email already exists');
       }
-      const user = await tx.user.create({ data: {
-        email: input.email, name: input.name, branch: input.branch,
-        birthDate: new Date(Date.UTC(birth.year, birth.month - 1, birth.day)), createdAt: now,
-      } });
+      const birthDate = new Date(Date.UTC(birth.year, birth.month - 1, birth.day));
+      const user = await tx.user.create({ data: { email: input.email, name: input.name, branch: input.branch, birthDate, createdAt: now } });
       await tx.profileSettings.create({ data: { userId: user.id, onboardingStatus, profilePublic: false } });
       await tx.userRole.create({ data: { userId: user.id, role: 'VOLUNTAR', branch: input.branch } });
       await tx.volunteerContact.create({ data: { userId: user.id, phone: input.phone, createdById: actor.userId, createdAt: now } });
+      await storePersonalDataOnCreate(tx, { userId: user.id, actorId: actor.userId, birthDate, now,
+        values: { cnp: input.cnp, idCard: input.idCard, address: input.address, iban: input.iban } });
       // No name, email, phone or birth date in the audit details (personal data).
       await writeAudit(tx, { actorId: actor.userId, action: 'volunteer.account_created', entity: 'User', entityId: user.id,
         details: { branch: input.branch, onboardingStatus, eventId: input.eventId ?? null } });
@@ -94,7 +96,10 @@ export async function createVolunteerAccount(
       return { userId: user.id, name: user.name, onboardingStatus, ...code };
     });
   } catch (e) {
-    if (isUniqueViolation(e)) throw new DomainError('ACCOUNT_EXISTS', 'an account with this email already exists');
+    if (isUniqueViolation(e)) {
+      if (await isDuplicateCnp(db, input.cnp)) throw new DomainError('PERSONAL_ID_IN_USE', 'another account already has this CNP', { field: 'cnp' });
+      throw new DomainError('ACCOUNT_EXISTS', 'an account with this email already exists');
+    }
     throw e;
   }
 }

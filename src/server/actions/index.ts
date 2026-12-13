@@ -1,4 +1,5 @@
 'use server';
+import { personalDataUserInput, savePersonalDataInput } from '../../contracts/personal-data.ts';
 /**
  * Browser-callable mutations (owner O). Every action is a public entry point: input is validated
  * with zod here, authorization happens in the services behind the facade — never in the UI.
@@ -125,6 +126,14 @@ export async function grantEventManagerAction(input: unknown) {
 export async function addVolunteerAction(input: unknown) {
   const v = parse(addVolunteerInput, input); if (!v) return invalid;
   return run('addVolunteer', () => api.addVolunteer(v));
+}
+export async function getPersonalDataAction(input: unknown) {
+  const v = parse(personalDataUserInput, input); if (!v) return invalid;
+  return run('getPersonalData', () => api.getVolunteerPersonalData(v.userId));
+}
+export async function savePersonalDataAction(input: unknown) {
+  const v = parse(savePersonalDataInput, input); if (!v) return invalid;
+  return run('savePersonalData', () => api.saveVolunteerPersonalData(v));
 }
 export async function issueSignInCodeAction(input: unknown) {
   const v = parse(issueSignInCodeInput, input); if (!v) return invalid;

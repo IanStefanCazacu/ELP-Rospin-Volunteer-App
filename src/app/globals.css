@@ -2046,3 +2046,18 @@ a.ranking__name:hover { text-decoration: underline; }
 .verify-badge__head .badge-svg { width: 2.5rem; height: 2.5rem; color: var(--c-yellow); flex: none; }
 
 .tag--live { border-color: var(--c-green, #3ddc97); color: var(--c-green, #3ddc97); }
+
+/* Personal data: add-volunteer fieldset and admin list */
+.personal-data-fields { border: 1px solid var(--border); border-radius: var(--radius-md); padding: .9rem 1rem 1rem; margin: 0; min-width: 0; }
+.personal-data-fields legend { font-weight: 700; padding: 0 .35rem; }
+.personal-data-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.personal-data-list__item { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .7rem .9rem;
+  border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--glass-bg); }
+.personal-data-list__who { flex: 1 1 14rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; min-width: 0; }
+.personal-data-list__values { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; flex: 2 1 18rem; }
+.personal-data-list__values div { display: flex; gap: .35rem; align-items: baseline; }
+.personal-data-list__values dt { font-size: .8rem; opacity: .75; }
+.personal-data-list__values dd { margin: 0; }
+.tag--ok { border-color: var(--c-green, #3ddc97); color: var(--c-green, #3ddc97); }
+.tag--missing { border-color: var(--c-yellow); color: var(--c-yellow); }
+.personal-data-fields .grid > .field:last-child { grid-column: 1 / -1; }

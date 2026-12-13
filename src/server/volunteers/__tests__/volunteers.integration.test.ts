@@ -7,6 +7,7 @@ import { assignVolunteer, createEvent, getEvent } from '../../events/service.ts'
 import { resolveActor } from '../../auth/session-store.ts';
 import { confirmSessionWithCode, createVolunteerAccount, formatCode, issueSignInCode, normalizeCode, redeemSignInCode } from '../service.ts';
 import { createLinkIntent } from '../../auth/link.ts';
+import { fakePersonalData } from '../../../../test/personal-data.ts';
 
 let db: TestDb;
 let mgr: ActorContext;
@@ -18,10 +19,12 @@ beforeAll(async () => {
 afterAll(async () => { await db?.drop(); });
 
 const NOW = new Date('2026-12-12T10:00:00Z');
-const volunteer = (over: Partial<AddVolunteerInput> = {}): AddVolunteerInput => ({
-  name: 'Ioana Test', email: `Ioana.Test${++n}@Example.com`, phone: '+40 712 345 678',
-  branch: 'CLUJ_NAPOCA', birthDate: '2000-05-17', ...over,
-});
+const volunteer = (over: Partial<AddVolunteerInput> = {}): AddVolunteerInput => {
+  const k = ++n;
+  const base = { name: 'Ioana Test', email: `Ioana.Test${k}@Example.com`, phone: '+40 712 345 678',
+    branch: 'CLUJ_NAPOCA' as const, birthDate: '2000-05-17', ...over };
+  return { ...fakePersonalData(base.birthDate, k), ...base };
+};
 async function codeOf(p: Promise<unknown>) {
   try { await p; } catch (e) { return e instanceof DomainError ? e.code : String(e); }
   return 'resolved';

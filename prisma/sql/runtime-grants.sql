@@ -36,5 +36,8 @@ GRANT UPDATE ("morning", "evening") ON "UserLoginDay" TO :runtime_role;
 -- Codes are never deleted: a new code revokes the old one.
 GRANT SELECT, INSERT ON "VolunteerContact" TO :runtime_role;
 GRANT UPDATE ("phone", "updatedAt") ON "VolunteerContact" TO :runtime_role;
+-- Encrypted identity/payment details: no DELETE, and the owner/creator columns never change.
+GRANT SELECT, INSERT ON "VolunteerPersonalData" TO :runtime_role;
+GRANT UPDATE ("cnpIndex", "cnp", "idCard", "address", "iban", "updatedById", "updatedAt") ON "VolunteerPersonalData" TO :runtime_role;
 GRANT SELECT, INSERT ON "SignInCode" TO :runtime_role;
 GRANT UPDATE ("lastUsedAt", "revokedAt") ON "SignInCode" TO :runtime_role;

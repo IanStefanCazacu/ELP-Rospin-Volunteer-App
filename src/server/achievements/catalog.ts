@@ -640,9 +640,21 @@ export async function evaluateAndGetProfileBadges(
     .map((c) => byCode.get(c)!)
     .filter((b) => !heldIds.has(b.id));
   if (toAward.length > 0) {
-    await db.achievementAward.createMany({
-      data: toAward.map((b) => ({ userId, badgeId: b.id, awardSource: 'automatic', awardedAt: now })),
-      skipDuplicates: true,
+    // Award and audit in one transaction. ON CONFLICT DO NOTHING (partial unique index on active
+    // awards) makes concurrent evaluations insert each award once, and only an inserted row is audited.
+    await db.$transaction(async (tx) => {
+      for (const b of toAward) {
+        const inserted = await tx.$queryRaw<Array<{ id: string }>>`
+          INSERT INTO "AchievementAward" ("id", "userId", "badgeId", "awardSource", "awardedAt")
+          VALUES (${randomUUID()}, ${userId}, ${b.id}, 'automatic', ${now})
+          ON CONFLICT DO NOTHING RETURNING "id"`;
+        if (inserted[0]) {
+          await writeAudit(tx, {
+            actorId: null, action: 'achievement.awarded', entity: 'AchievementAward', entityId: inserted[0].id,
+            details: { badgeCode: b.code, targetUserId: userId, source: 'automatic' },
+          });
+        }
+      }
     });
   }
   const finalRecords = toAward.length > 0 ? await activeAwards(db, userId) : held;

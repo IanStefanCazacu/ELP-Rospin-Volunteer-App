@@ -46,6 +46,11 @@ describe('badges on LinkedIn', () => {
     expect(all.map((f) => f.awardId)).toEqual(own.badges.map((b) => b.awardId));
     expect(all.find((f) => f.awardId === first)?.credentialId).toBe(one.credentialId); // set once, never changes
     expect(new Set(all.map((f) => f.credentialId)).size).toBe(all.length);
+    // Creating each public link is audited once (sharing again does not add rows).
+    const shareAudits = (await db.ownerQuery(
+      `SELECT "entityId" FROM "AuditLog" WHERE action = 'achievement.share_link_created' AND "actorId" = $1`, [u.userId],
+    )).rows as Array<{ entityId: string }>;
+    expect(shareAudits.map((r) => r.entityId).sort()).toEqual(all.map((f) => f.awardId).sort());
 
     // Someone else's award looks like an unknown one.
     const other = await member({ linkedIn: true });

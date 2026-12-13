@@ -6,6 +6,8 @@ import { addVolunteerAction, assignVolunteerAction, issueSignInCodeAction, searc
 import { useErrorMessage } from '../useErrorMessage.ts';
 import { pickLocalized } from '../../view-models/format.ts';
 import { EventField, useEventMutation } from './EventForms.tsx';
+import { PersonalDataFields, personalDataFromForm } from '../PersonalDataFields.tsx';
+import { firstPersonalDataError, type PersonalDataField } from '../../contracts/personal-data.ts';
 
 const BRANCHES = [
   ['BUCURESTI', 'București'], ['CLUJ_NAPOCA', 'Cluj-Napoca'], ['TIMISOARA', 'Timișoara'], ['PITESTI', 'Pitești'], ['BUZAU', 'Buzău'],
@@ -31,12 +33,22 @@ export function AddVolunteerForm({ eventId }: { eventId: string }) {
   const t = useTranslations('events'); const tc = useTranslations('common');
   const m = useEventMutation();
   const [added, setAdded] = useState<AddedVolunteerDTO | null>(null);
+  const tp = useTranslations('personalData');
+  const [invalidField, setInvalidField] = useState<PersonalDataField | null>(null);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); const form = e.currentTarget; const f = new FormData(form);
     setAdded(null);
+    const personal = personalDataFromForm(f);
+    const problem = firstPersonalDataError(personal, String(f.get('birthDate') ?? ''));
+    setInvalidField(problem?.field ?? null);
+    if (problem) {
+      m.invalid(tp(`errors.${problem.key}`));
+      (form.elements.namedItem(problem.field) as HTMLInputElement | null)?.focus();
+      return;
+    }
     m.run(addVolunteerAction, {
       eventId, name: f.get('name'), email: f.get('email'),
-      phone: f.get('phone'), branch: f.get('branch'), birthDate: f.get('birthDate'),
+      phone: f.get('phone'), branch: f.get('branch'), birthDate: f.get('birthDate'), ...personal,
     }, false, (data) => { setAdded(data as AddedVolunteerDTO); form.reset(); });
   }
   const today = new Date().toISOString().slice(0, 10);
@@ -54,6 +66,7 @@ export function AddVolunteerForm({ eventId }: { eventId: string }) {
           <input id="add-volunteer-birth" name="birthDate" type="date" min="1900-01-01" max={today} required aria-describedby="add-volunteer-birth-hint" />
         </div>
       </div>
+      <PersonalDataFields invalid={invalidField} />
       <button className="button--primary" disabled={m.pending}>{m.pending ? tc('working') : t('addVolunteerSave')}</button>
       {m.feedback}
     </form>

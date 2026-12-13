@@ -1,6 +1,7 @@
 import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
 import { BASE_URL, signInAs, type SeedUserKey } from './support/session.ts';
 import { openAdminSections } from './support/admin.ts';
+import { fakeCnp } from '../personal-data.ts';
 
 test.describe.configure({ mode: 'serial' });
 test.skip(process.env.E2E_SESSIONS !== '1', 'requires isolated seeded sessions');
@@ -167,6 +168,16 @@ test('manager adds a new volunteer with a personal code; the code is reusable un
   await form.getByLabel('Branch', { exact: true }).selectOption('CLUJ_NAPOCA');
   await form.getByLabel('Birth date', { exact: true }).fill('2001-02-03');
   await expect(form.getByLabel('Importance tier')).toHaveCount(0); // tiers are set on the volunteer list
+  // Identity and payment details are required; a CNP that does not match the birth date is caught at once.
+  const cnp = fakeCnp('2001-02-03', Date.now() % 1000);
+  await form.getByLabel('CNP', { exact: true }).fill(fakeCnp('2001-02-04', 1));
+  await form.getByLabel('ID card series and number', { exact: true }).fill('cj 123456');
+  await form.getByLabel('IBAN', { exact: true }).fill('RO49 AAAA 1B31 0075 9384 0000');
+  await form.getByLabel('Home address', { exact: true }).fill('Str. Exemplului nr. 1, Cluj-Napoca, jud. Cluj');
+  await form.getByRole('button', { name: 'Create account and code' }).click();
+  await expect(form.getByRole('alert')).toContainText('The CNP does not match the birth date');
+  await expect(form.getByLabel('CNP', { exact: true })).toBeFocused();
+  await form.getByLabel('CNP', { exact: true }).fill(cnp);
   await form.getByRole('button', { name: 'Create account and code' }).click();
   const code = (await manager.getByTestId('sign-in-code').innerText()).trim();
   expect(code).toMatch(/^[A-Z2-9]{5}-[A-Z2-9]{5}$/);
@@ -177,6 +188,7 @@ test('manager adds a new volunteer with a personal code; the code is reusable un
   const card = await openVolunteer(manager, 'Corina Cod (fictiv)');
   await expect(card.getByTestId('volunteer-contact')).toContainText(email);
   await expect(card.getByTestId('volunteer-contact')).toContainText('+40700000123');
+  await expect(card).not.toContainText(cnp); // managers never see the identity details again
 
   // The importance tier (points per hour) is changed on the volunteer's card.
   const tierForm = card.getByTestId('tier-form');
@@ -217,3 +229,28 @@ test('manager adds a new volunteer with a personal code; the code is reusable un
   const accepted = await signInWithCode(newCode);
   await expect(accepted).toHaveURL(/\/dashboard$/);
 });
+
+test('admin: identity and payment details list (masked), open one person, edit and save', async ({ browser }) => {
+  const admin = await pageAs(browser, 'admin');
+  await admin.goto('/admin');
+  await admin.locator('#personal-data > summary').click();
+  const panel = admin.getByTestId('personal-data-admin');
+  await panel.getByTestId('personal-data-search').fill('corina');
+  const row = panel.getByTestId('personal-data-row').filter({ hasText: 'Corina Cod (fictiv)' }).first();
+  await expect(row).toContainText('Complete');
+  await expect(row).toContainText('RO49 •••• •••• 0000');
+  await expect(row).toContainText('CJ ••••56');
+  await row.getByRole('button', { name: 'Edit Corina Cod (fictiv)’s details' }).click();
+  const form = panel.getByTestId('personal-data-form');
+  await expect(form.getByLabel('IBAN', { exact: true })).toHaveValue('RO49 AAAA 1B31 0075 9384 0000');
+  await expect(form.getByLabel('CNP', { exact: true })).toHaveValue(/^6010203|^5010203/);
+  await form.getByLabel('IBAN', { exact: true }).fill('RO49 AAAA 1B31 0075 9384 0001');
+  await form.getByRole('button', { name: 'Save details' }).click();
+  await expect(form.getByRole('alert')).toContainText('The IBAN is not valid');
+  await form.getByLabel('IBAN', { exact: true }).fill('RO49 AAAA 1B31 0075 9384 0000');
+  await form.getByLabel('Home address', { exact: true }).fill('Bd. Exemplului nr. 2, Timișoara, jud. Timiș');
+  await form.getByRole('button', { name: 'Save details' }).click();
+  await expect(panel.getByRole('status')).toContainText('Details of Corina Cod (fictiv) saved.');
+  await expect(panel.getByTestId('personal-data-form')).toHaveCount(0);
+});
+

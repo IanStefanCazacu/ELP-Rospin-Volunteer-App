@@ -14,6 +14,8 @@ export default defineConfig({
     globalSetup: ['test/global-setup.ts'],
     pool: 'forks',
     testTimeout: 30_000,
+    // Test-only key for encrypted personal data (never used outside tests).
+    env: { PERSONAL_DATA_KEY: '7e57'.repeat(16) },
     hookTimeout: 120_000,
   },
 });

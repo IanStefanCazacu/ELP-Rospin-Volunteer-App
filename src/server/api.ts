@@ -32,6 +32,8 @@ import * as volunteers from './volunteers/service.ts';
 import * as leaderboard from './leaderboard/service.ts';
 import * as badgeSharing from './achievements/sharing.ts';
 import * as authConfig from './auth/config.ts';
+import * as personalData from './personal-data/service.ts';
+import type { PersonalDataDTO, PersonalDataRowDTO } from '../contracts/personal-data.ts';
 import type { LeaderboardDTO, MemberProfileDTO } from '../contracts/leaderboard.ts';
 import type {
   CreateEventInput, EventStatusInput, AssignVolunteerInput, SubmitTimeInput, ReviewTimeInput,
@@ -309,4 +311,19 @@ export async function getLeaderboardView(period: unknown): Promise<LeaderboardDT
 export async function getMemberProfileView(userId: string): Promise<MemberProfileDTO> {
   if (await debug.isDebugMode()) throw new DomainError('NOT_FOUND', 'profile not found');
   return leaderboard.getMemberProfile(prisma, await actor(), userId);
+}
+
+// ---- volunteers' identity and payment details (global ADMIN; values encrypted, reads audited)
+
+export async function listVolunteerPersonalData(): Promise<PersonalDataRowDTO[]> {
+  if (await debug.isDebugMode()) return [];
+  return personalData.listPersonalDataAdmin(prisma, await actor());
+}
+export async function getVolunteerPersonalData(userId: string): Promise<PersonalDataDTO | null> {
+  if (await debug.isDebugMode()) throw new DomainError('NOT_FOUND', 'not available in offline debug mode');
+  return personalData.getPersonalDataAdmin(prisma, await actor(), userId);
+}
+export async function saveVolunteerPersonalData(input: unknown): Promise<PersonalDataRowDTO> {
+  if (await debug.isDebugMode()) throw new DomainError('FORBIDDEN', 'not available in offline debug mode');
+  return personalData.savePersonalDataAdmin(prisma, await actor(), input);
 }
