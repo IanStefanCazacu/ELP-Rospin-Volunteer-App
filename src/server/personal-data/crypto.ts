@@ -11,8 +11,12 @@ import 'server-only';
  * data unreadable. Losing the key loses the data; back it up with the database backups' owner.
  */
 import { createCipheriv, createDecipheriv, createHmac, hkdfSync, randomBytes } from 'node:crypto';
+import { linksArePublic } from '../auth/config.ts';
+import { keyFingerprint } from './key-id.ts';
 
 const VERSION = 'pd1';
+/** Fingerprint of the PUBLIC demo key in .env.example (test data only; see README). */
+export const DEMO_KEY_FINGERPRINT = '67a6ae118a8a7641';
 
 export class PersonalDataKeyMissing extends Error {
   constructor() { super('PERSONAL_DATA_KEY is missing or not 32 bytes (hex or base64); run npm run setup or set it'); }
@@ -22,6 +26,10 @@ function masterKey(): Buffer {
   const raw = (process.env.PERSONAL_DATA_KEY ?? '').trim();
   const key = /^[0-9a-fA-F]{64}$/.test(raw) ? Buffer.from(raw, 'hex') : Buffer.from(raw, 'base64');
   if (key.length !== 32) throw new PersonalDataKeyMissing();
+  // The demo key is public: never let it protect real people's data on a public deployment.
+  if (keyFingerprint(raw) === DEMO_KEY_FINGERPRINT && linksArePublic()) {
+    throw new Error('PERSONAL_DATA_KEY is the public demo key from .env.example; set a new random key before going online');
+  }
   return key;
 }
 const derive = (purpose: string) =>

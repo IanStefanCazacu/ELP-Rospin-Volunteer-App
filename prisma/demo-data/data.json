@@ -1,0 +1,6296 @@
+{
+ "format": 1,
+ "exportedAt": "2026-12-13T10:23:01.439Z",
+ "keyFingerprint": "67a6ae118a8a7641",
+ "tables": {
+  "AchievementAward": [
+   {
+    "id": "2df9f328-a9ae-4663-8af1-b4d74210506e",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "badgeId": "bdg_first_login",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:02:57.378+00:00",
+    "notifiedAt": "2026-12-13T09:11:24.832+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "36f779b9-bc4a-479f-93ee-bac88d4932ca",
+    "userId": "cmxlmt0fv000i9wijmqh59oh8",
+    "badgeId": "bdg_first_steps",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:18:48.972+00:00",
+    "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "3d2bc4e8-02a0-4976-ab45-80bb8d384651",
+    "userId": "cmxlmt0ec00009wij2kip4u3r",
+    "badgeId": "bdg_first_login",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:18:45.99+00:00",
+    "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "43a35ed5-0124-46ba-9b98-2b87218f89c7",
+    "userId": "cmxlmt0fi000c9wijp508ijk5",
+    "badgeId": "bdg_first_steps",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:18:47.99+00:00",
+    "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "4589f488-b78a-402d-812c-a111cded9c9e",
+    "userId": "cmxlmt0f500069wijc2zxlndx",
+    "badgeId": "bdg_first_steps",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:18:46.992+00:00",
+    "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "818730ee-e540-429b-857c-bc48befbdd1f",
+    "userId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "badgeId": "bdg_first_login",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:18:49.963+00:00",
+    "notifiedAt": "2026-12-13T10:16:23.157+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "8d2a81a2-d6f6-434e-83a7-2dafdd91dc94",
+    "userId": "cmxlmt0fv000i9wijmqh59oh8",
+    "badgeId": "bdg_first_login",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:18:48.972+00:00",
+    "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "8eb83325-d3f6-48f3-85e2-ef2c903d51c9",
+    "userId": "cmxlmt0ec00009wij2kip4u3r",
+    "badgeId": "bdg_first_steps",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:18:45.99+00:00",
+    "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "cmxkhc61c0000dfijlkuz16zw",
+    "userId": "cmxkf6ksk0003smij46bkumj4",
+    "badgeId": "bdg_first_login",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-12T13:57:51.848+00:00",
+    "notifiedAt": "2026-12-12T13:59:50.849+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "cmxkhc61c0001dfijyogqv9gr",
+    "userId": "cmxkf6ksk0003smij46bkumj4",
+    "badgeId": "bdg_first_steps",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-12T13:57:51.848+00:00",
+    "notifiedAt": "2026-12-12T13:59:50.849+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "cmxlj4ewl0003o4ijcylfpjgp",
+    "userId": "seed_admin",
+    "badgeId": "bdg_founders_mark",
+    "awardSource": "manual",
+    "awardedById": "cmxkf6ksk0003smij46bkumj4",
+    "reason": null,
+    "awardedAt": "2026-12-13T07:35:35.541+00:00",
+    "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "cmxlj5s1y0005o4ijhcm70mjo",
+    "userId": "seed_admin",
+    "badgeId": "bdg_community_star",
+    "awardSource": "manual",
+    "awardedById": "cmxkf6ksk0003smij46bkumj4",
+    "reason": null,
+    "awardedAt": "2026-12-13T07:36:39.238+00:00",
+    "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "d55ed839-1b46-45bc-aeca-e0f2903cda68",
+    "userId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "badgeId": "bdg_first_steps",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:18:49.963+00:00",
+    "notifiedAt": "2026-12-13T10:16:23.157+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "d87f4870-1f55-48e6-aa55-4f24dbef2fc8",
+    "userId": "cmxlmt0f500069wijc2zxlndx",
+    "badgeId": "bdg_first_login",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:18:46.992+00:00",
+    "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "e8755f39-0955-4541-aca0-17c2bd27d02c",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "badgeId": "bdg_first_steps",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:02:57.378+00:00",
+    "notifiedAt": "2026-12-13T09:11:24.832+00:00",
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   },
+   {
+    "id": "f40d17e9-61e4-4844-9ad7-c2770bbb3f40",
+    "userId": "cmxlmt0fi000c9wijp508ijk5",
+    "badgeId": "bdg_first_login",
+    "awardSource": "automatic",
+    "awardedById": null,
+    "reason": null,
+    "awardedAt": "2026-12-13T09:18:47.99+00:00",
+    "notifiedAt": null,
+    "revokedAt": null,
+    "revokedById": null,
+    "publicId": null
+   }
+  ],
+  "AchievementBadge": [
+   {
+    "id": "bdg_beyond_the_stars",
+    "code": "beyond_the_stars",
+    "nameRo": "Dincolo de Stele",
+    "nameEn": "Beyond the Stars",
+    "descriptionRo": "Ai completat întreaga categorie Dincolo de Galaxie.",
+    "descriptionEn": "Completed the Beyond the Galaxy category.",
+    "icon": "diamond",
+    "category": "progression",
+    "rarity": "legendary",
+    "awardType": "automatic",
+    "unlockRequirement": "category == beyond",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_collector",
+    "code": "collector",
+    "nameRo": "Colecționar",
+    "nameEn": "Collector",
+    "descriptionRo": "Ai obținut 10 insigne diferite.",
+    "descriptionEn": "Earned 10 different badges.",
+    "icon": "trophy",
+    "category": "special",
+    "rarity": "rare",
+    "awardType": "automatic",
+    "unlockRequirement": "badges >= 10",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_community_star",
+    "code": "community_star",
+    "nameRo": "Steaua Comunității",
+    "nameEn": "Community Star",
+    "descriptionRo": "Pentru contribuții remarcabile în comunitatea ROSPIN.",
+    "descriptionEn": "Awarded for outstanding community contributions.",
+    "icon": "star",
+    "category": "exclusive",
+    "rarity": "epic",
+    "awardType": "manual",
+    "unlockRequirement": null,
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_completionist",
+    "code": "completionist",
+    "nameRo": "Perfecționist",
+    "nameEn": "Completionist",
+    "descriptionRo": "Ai obținut fiecare insignă automată disponibilă.",
+    "descriptionEn": "Earned every automatically obtainable badge.",
+    "icon": "gem",
+    "category": "special",
+    "rarity": "legendary",
+    "awardType": "automatic",
+    "unlockRequirement": "all_auto_badges",
+    "hidden": true,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_cosmic_adventurer",
+    "code": "cosmic_adventurer",
+    "nameRo": "Aventurier Cosmic",
+    "nameEn": "Cosmic Adventurer",
+    "descriptionRo": "Ai completat 20 de niveluri cosmice.",
+    "descriptionEn": "Completed 20 cosmic levels.",
+    "icon": "sparkles",
+    "category": "progression",
+    "rarity": "epic",
+    "awardType": "automatic",
+    "unlockRequirement": "levels >= 20",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_custom_award",
+    "code": "custom_award",
+    "nameRo": "Distincție Personalizată",
+    "nameEn": "Custom Award",
+    "descriptionRo": "Insignă specială acordată de un administrator pentru ocazii unice.",
+    "descriptionEn": "An administrator-defined badge for special occasions.",
+    "icon": "diamond",
+    "category": "exclusive",
+    "rarity": "epic",
+    "awardType": "manual",
+    "unlockRequirement": null,
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_dedicated",
+    "code": "dedicated",
+    "nameRo": "Dedicat",
+    "nameEn": "Dedicated",
+    "descriptionRo": "Ai menținut o serie de conectare de 30 de zile consecutive.",
+    "descriptionEn": "Maintained a 30-day consecutive login streak.",
+    "icon": "clock",
+    "category": "activity",
+    "rarity": "epic",
+    "awardType": "automatic",
+    "unlockRequirement": "streak >= 30",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_deep_space_explorer",
+    "code": "deep_space_explorer",
+    "nameRo": "Explorator Spațiu Profund",
+    "nameEn": "Deep Space Explorer",
+    "descriptionRo": "Ai completat întreaga categorie Spațiul Profund.",
+    "descriptionEn": "Completed the Deep Space category.",
+    "icon": "star",
+    "category": "progression",
+    "rarity": "epic",
+    "awardType": "automatic",
+    "unlockRequirement": "category == deep",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_developers_choice",
+    "code": "developers_choice",
+    "nameRo": "Alegerea Dezvoltatorilor",
+    "nameEn": "Developer's Choice",
+    "descriptionRo": "Acordată de echipa de dezvoltare a platformei.",
+    "descriptionEn": "Awarded by the platform development team.",
+    "icon": "sparkles",
+    "category": "exclusive",
+    "rarity": "epic",
+    "awardType": "manual",
+    "unlockRequirement": null,
+    "hidden": true,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_early_bird",
+    "code": "early_bird",
+    "nameRo": "Matinal",
+    "nameEn": "Early Bird",
+    "descriptionRo": "Te-ai conectat dimineața în 7 zile diferite.",
+    "descriptionEn": "Logged in during the morning on 7 different days.",
+    "icon": "sunrise",
+    "category": "activity",
+    "rarity": "rare",
+    "awardType": "automatic",
+    "unlockRequirement": "morning_days >= 7",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_explorer",
+    "code": "explorer",
+    "nameRo": "Explorator",
+    "nameEn": "Explorer",
+    "descriptionRo": "Ai completat 5 niveluri cosmice.",
+    "descriptionEn": "Completed 5 cosmic levels.",
+    "icon": "compass",
+    "category": "progression",
+    "rarity": "rare",
+    "awardType": "automatic",
+    "unlockRequirement": "levels >= 5",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_first_login",
+    "code": "first_login",
+    "nameRo": "Prima Conectare",
+    "nameEn": "First Login",
+    "descriptionRo": "Te-ai conectat pentru prima dată pe platforma ROSPIN.",
+    "descriptionEn": "Logged in to the ROSPIN platform for the first time.",
+    "icon": "calendar",
+    "category": "activity",
+    "rarity": "common",
+    "awardType": "automatic",
+    "unlockRequirement": "login_days >= 1",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_first_steps",
+    "code": "first_steps",
+    "nameRo": "Primii Pași",
+    "nameEn": "First Steps",
+    "descriptionRo": "Ai atins primul tău nivel cosmic.",
+    "descriptionEn": "Completed your first cosmic level.",
+    "icon": "rocket",
+    "category": "progression",
+    "rarity": "common",
+    "awardType": "automatic",
+    "unlockRequirement": "levels >= 1",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_founders_mark",
+    "code": "founders_mark",
+    "nameRo": "Amprenta Fondatorilor",
+    "nameEn": "Founder's Mark",
+    "descriptionRo": "Acordată membrilor fondatori ai comunității ROSPIN.",
+    "descriptionEn": "Awarded to founding members of ROSPIN.",
+    "icon": "crown",
+    "category": "exclusive",
+    "rarity": "legendary",
+    "awardType": "manual",
+    "unlockRequirement": null,
+    "hidden": true,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_galactic_master",
+    "code": "galactic_master",
+    "nameRo": "Maestru Galactic",
+    "nameEn": "Galactic Master",
+    "descriptionRo": "Ai completat întreaga categorie Minuni Galactice.",
+    "descriptionEn": "Completed the Galactic Wonders category.",
+    "icon": "sparkles",
+    "category": "progression",
+    "rarity": "epic",
+    "awardType": "automatic",
+    "unlockRequirement": "category == galactic",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_hall_of_fame",
+    "code": "hall_of_fame",
+    "nameRo": "Hall of Fame",
+    "nameEn": "Hall of Fame",
+    "descriptionRo": "Rezervată utilizatorilor cu realizări excepționale.",
+    "descriptionEn": "Reserved for exceptional users.",
+    "icon": "trophy",
+    "category": "exclusive",
+    "rarity": "legendary",
+    "awardType": "manual",
+    "unlockRequirement": null,
+    "hidden": true,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_night_owl",
+    "code": "night_owl",
+    "nameRo": "Bufniță de Noapte",
+    "nameEn": "Night Owl",
+    "descriptionRo": "Te-ai conectat seara în 7 zile diferite.",
+    "descriptionEn": "Logged in during the evening on 7 different days.",
+    "icon": "moon",
+    "category": "activity",
+    "rarity": "rare",
+    "awardType": "automatic",
+    "unlockRequirement": "evening_days >= 7",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_regular_visitor",
+    "code": "regular_visitor",
+    "nameRo": "Vizitator Frecvent",
+    "nameEn": "Regular Visitor",
+    "descriptionRo": "Te-ai conectat 3 zile consecutive.",
+    "descriptionEn": "Logged in for 3 consecutive days.",
+    "icon": "flame",
+    "category": "activity",
+    "rarity": "common",
+    "awardType": "automatic",
+    "unlockRequirement": "streak >= 3",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_rospin_legend",
+    "code": "rospin_legend",
+    "nameRo": "Legendă ROSPIN",
+    "nameEn": "Rospin Legend",
+    "descriptionRo": "Distincție exclusivă de recunoaștere ROSPIN.",
+    "descriptionEn": "An exclusive ROSPIN recognition badge.",
+    "icon": "gem",
+    "category": "exclusive",
+    "rarity": "legendary",
+    "awardType": "manual",
+    "unlockRequirement": null,
+    "hidden": true,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_solar_pioneer",
+    "code": "solar_pioneer",
+    "nameRo": "Pionier Solar",
+    "nameEn": "Solar Pioneer",
+    "descriptionRo": "Ai completat întreaga categorie Sistemul Solar.",
+    "descriptionEn": "Completed the Solar System category.",
+    "icon": "planet",
+    "category": "progression",
+    "rarity": "rare",
+    "awardType": "automatic",
+    "unlockRequirement": "category == solar",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_space_traveler",
+    "code": "space_traveler",
+    "nameRo": "Călător Spațial",
+    "nameEn": "Space Traveler",
+    "descriptionRo": "Ai completat 10 niveluri cosmice.",
+    "descriptionEn": "Completed 10 cosmic levels.",
+    "icon": "planet",
+    "category": "progression",
+    "rarity": "rare",
+    "awardType": "automatic",
+    "unlockRequirement": "levels >= 10",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_special_guest",
+    "code": "special_guest",
+    "nameRo": "Invitat Special",
+    "nameEn": "Special Guest",
+    "descriptionRo": "Acordată colaboratorilor și invitaților speciali.",
+    "descriptionEn": "Awarded to invited guests or collaborators.",
+    "icon": "award",
+    "category": "exclusive",
+    "rarity": "rare",
+    "awardType": "manual",
+    "unlockRequirement": null,
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_universe_explorer",
+    "code": "universe_explorer",
+    "nameRo": "Explorator al Universului",
+    "nameEn": "Universe Explorer",
+    "descriptionRo": "Ai completat toate cele 32 de niveluri cosmice.",
+    "descriptionEn": "Completed all 32 cosmic levels.",
+    "icon": "crown",
+    "category": "progression",
+    "rarity": "legendary",
+    "awardType": "automatic",
+    "unlockRequirement": "levels >= 32",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_unstoppable",
+    "code": "unstoppable",
+    "nameRo": "De Neoprit",
+    "nameEn": "Unstoppable",
+    "descriptionRo": "Ai menținut o serie de conectare de 100 de zile consecutive.",
+    "descriptionEn": "Maintained a 100-day consecutive login streak.",
+    "icon": "crown",
+    "category": "activity",
+    "rarity": "legendary",
+    "awardType": "automatic",
+    "unlockRequirement": "streak >= 100",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_veteran",
+    "code": "veteran",
+    "nameRo": "Veteran ROSPIN",
+    "nameEn": "Veteran",
+    "descriptionRo": "Ești membru activ al platformei de cel puțin 6 luni.",
+    "descriptionEn": "Active member of the platform for 6 months.",
+    "icon": "shield",
+    "category": "special",
+    "rarity": "epic",
+    "awardType": "automatic",
+    "unlockRequirement": "account_age_days >= 180",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   },
+   {
+    "id": "bdg_week_warrior",
+    "code": "week_warrior",
+    "nameRo": "Luptător Săptămânal",
+    "nameEn": "Week Warrior",
+    "descriptionRo": "Ai menținut o serie de conectare de 7 zile consecutive.",
+    "descriptionEn": "Maintained a 7-day consecutive login streak.",
+    "icon": "flame",
+    "category": "activity",
+    "rarity": "rare",
+    "awardType": "automatic",
+    "unlockRequirement": "streak >= 7",
+    "hidden": false,
+    "builtIn": true,
+    "createdAt": "2026-01-01T00:00:00+00:00",
+    "updatedAt": "2026-12-12T13:57:51.545+00:00"
+   }
+  ],
+  "AuditLog": [
+   {
+    "id": "cmxkbm8en000bldijqu5aa74i",
+    "actorId": null,
+    "action": "seed.userCreated",
+    "entity": "User",
+    "entityId": "seed_admin",
+    "details": {
+     "fictional": true
+    },
+    "createdAt": "2026-12-12T11:17:43.823+00:00"
+   },
+   {
+    "id": "cmxkbm8et000eldij9vh19bha",
+    "actorId": null,
+    "action": "seed.userCreated",
+    "entity": "User",
+    "entityId": "seed_coordonator",
+    "details": {
+     "fictional": true
+    },
+    "createdAt": "2026-12-12T11:17:43.829+00:00"
+   },
+   {
+    "id": "cmxkbm8ey000hldijpf6ru038",
+    "actorId": null,
+    "action": "seed.userCreated",
+    "entity": "User",
+    "entityId": "seed_responsabil",
+    "details": {
+     "fictional": true
+    },
+    "createdAt": "2026-12-12T11:17:43.834+00:00"
+   },
+   {
+    "id": "cmxkbm8f3000kldijs8tljudd",
+    "actorId": null,
+    "action": "seed.userCreated",
+    "entity": "User",
+    "entityId": "seed_financiar",
+    "details": {
+     "fictional": true
+    },
+    "createdAt": "2026-12-12T11:17:43.839+00:00"
+   },
+   {
+    "id": "cmxkbm8f9000nldijb1lkniyz",
+    "actorId": null,
+    "action": "seed.userCreated",
+    "entity": "User",
+    "entityId": "seed_editor_curs",
+    "details": {
+     "fictional": true
+    },
+    "createdAt": "2026-12-12T11:17:43.845+00:00"
+   },
+   {
+    "id": "cmxkbm8fe000qldijl7qazhgc",
+    "actorId": null,
+    "action": "seed.userCreated",
+    "entity": "User",
+    "entityId": "seed_editor_stiri",
+    "details": {
+     "fictional": true
+    },
+    "createdAt": "2026-12-12T11:17:43.85+00:00"
+   },
+   {
+    "id": "cmxkbm8fk000tldij6ow62vx9",
+    "actorId": null,
+    "action": "seed.userCreated",
+    "entity": "User",
+    "entityId": "seed_staff",
+    "details": {
+     "fictional": true
+    },
+    "createdAt": "2026-12-12T11:17:43.856+00:00"
+   },
+   {
+    "id": "cmxkbm8fq000wldijtpncopzl",
+    "actorId": null,
+    "action": "seed.userCreated",
+    "entity": "User",
+    "entityId": "seed_voluntar",
+    "details": {
+     "fictional": true
+    },
+    "createdAt": "2026-12-12T11:17:43.862+00:00"
+   },
+   {
+    "id": "cmxkbm8fz0010ldijt3fs7urb",
+    "actorId": null,
+    "action": "seed.userCreated",
+    "entity": "User",
+    "entityId": "seed_minor_17",
+    "details": {
+     "fictional": true
+    },
+    "createdAt": "2026-12-12T11:17:43.871+00:00"
+   },
+   {
+    "id": "cmxkbm8g40012ldijzkyl8y06",
+    "actorId": null,
+    "action": "seed.userCreated",
+    "entity": "User",
+    "entityId": "seed_minor_15",
+    "details": {
+     "fictional": true
+    },
+    "createdAt": "2026-12-12T11:17:43.876+00:00"
+   },
+   {
+    "id": "cmxkbm8hi001eldijcpievk1f",
+    "actorId": null,
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxkbm8hh001dldijn33gt920",
+    "details": {
+     "points": 50,
+     "reason": "volunteering.shift",
+     "source": "volunteering",
+     "userId": "seed_voluntar",
+     "sourceId": "tura-planetariu-03",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-12T11:17:43.926+00:00"
+   },
+   {
+    "id": "cmxkbm8hq001gldijrdj2muph",
+    "actorId": null,
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxkbm8hp001fldij8f4rpke5",
+    "details": {
+     "points": 30,
+     "reason": "course.completed",
+     "source": "courses",
+     "userId": "seed_minor_17",
+     "sourceId": "rachete-apa-1",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-12T11:17:43.934+00:00"
+   },
+   {
+    "id": "cmxkc304v00033nijpd7n80t8",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxkc304r00023nij3xic8zot",
+    "details": {
+     "points": 40,
+     "reason": "event.checkin",
+     "source": "events",
+     "userId": "seed_voluntar",
+     "sourceId": "e2e-mxkc2vd0-event",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-12T11:30:46.255+00:00"
+   },
+   {
+    "id": "cmxkc305200053nijk3pmx04l",
+    "actorId": "seed_admin",
+    "action": "badge.issued",
+    "entity": "UserBadge",
+    "entityId": "cmxkc305100043nijm6uvrco9",
+    "details": {
+     "badge": "first_event",
+     "userId": "seed_voluntar",
+     "triggeringTransactionId": "cmxkc304r00023nij3xic8zot"
+    },
+    "createdAt": "2026-12-12T11:30:46.262+00:00"
+   },
+   {
+    "id": "cmxkc308400073nijkbk6vmsj",
+    "actorId": "seed_admin",
+    "action": "points.awarded",
+    "entity": "PointTransaction",
+    "entityId": "cmxkc308300063nijf404d3hl",
+    "details": {
+     "points": 30,
+     "reason": "course.completed",
+     "source": "courses",
+     "userId": "seed_voluntar",
+     "sourceId": "e2e-mxkc2vd0-course",
+     "ruleVersion": 1
+    },
+    "createdAt": "2026-12-12T11:30:46.372+00:00"
+   },
+   {
+    "id": "cmxkc308800093nijeedm03m5",
+    "actorId": "seed_admin",
+    "action": "credential.issued",
+    "entity": "Credential",
+    "entityId": "cmxkc308700083nijx95j0889",
+    "details": {
+     "level": 2,
+     "userId": "seed_voluntar",
+     "triggeringTransactionId": "cmxkc308300063nijf404d3hl"
+    },
+    "createdAt": "2026-12-12T11:30:46.376+00:00"
+   },
+   {
+    "id": "cmxkc30ij000c3nijl6zacj70",
+    "actorId": "seed_admin",
+    "action": "points.reversed",
+    "entity": "PointReversal",
+    "entityId": "cmxkc30ii000b3nijtt7unqdp",
+    "details": {
+     "points": -40,
+     "reason": "E2E fictional correction",
+     "userId": "seed_voluntar",
+     "originalTransactionId": "cmxkc304r00023nij3xic8zot",
+     "correctionTransactionId": "cmxkc30ih000a3nij6pif3i0w"
+    },
+    "createdAt": "2026-12-12T11:30:46.747+00:00"
+   },
+   {
+    "id": "cmxkei4t500026zij3u3f4523",
+    "actorId": null,
+    "action": "seed.userCreated",
+    "entity": "User",
+    "entityId": "seed_manager",
+    "details": {
+     "fictional": true
+    },
+    "createdAt": "2026-12-12T12:38:31.385+00:00"
+   },
+   {
+    "id": "cmxkfbo8a0007smij83n451oq",
+    "actorId": "cmxkf6ksk0003smij46bkumj4",
+    "action": "auth.debug_login",
+    "entity": "User",
+    "entityId": "cmxkf6ksk0003smij46bkumj4",
+    "details": {
+     "debug": true
+    },
+    "createdAt": "2026-12-12T13:01:29.578+00:00"
+   },
+   {
+    "id": "cmxkfreq1000asmij6ynh1g5d",
+    "actorId": "cmxkf6ksk0003smij46bkumj4",
+    "action": "auth.debug_login",
+    "entity": "User",
+    "entityId": "cmxkf6ksk0003smij46bkumj4",
+    "details": {
+     "debug": true
+    },
+    "createdAt": "2026-12-12T13:13:43.753+00:00"
+   },
+   {
+    "id": "cmxkfsyth000124ij40mu5vpg",
+    "actorId": null,
+    "action": "role.adminGranted",
+    "entity": "User",
+    "entityId": "cmxkf6ksk0003smij46bkumj4",
+    "details": {
+     "via": "provision-admin script"
+    },
+    "createdAt": "2026-12-12T13:14:56.453+00:00"
+   },
+   {
+    "id": "cmxkgmtv6000esmijbww3v6id",
+    "actorId": "cmxkf6ksk0003smij46bkumj4",
+    "action": "auth.debug_login",
+    "entity": "User",
+    "entityId": "cmxkf6ksk0003smij46bkumj4",
+    "details": {
+     "debug": true
+    },
+    "createdAt": "2026-12-12T13:38:09.714+00:00"
+   },
+   {
+    "id": "cmxktajum002sh3ijpyn07z5n",
+    "actorId": "cmxkf6ksk0003smij46bkumj4",
+    "action": "levels.updated",
+    "entity": "Level",
+    "entityId": "all",
+    "details": {
+     "after": [
+      {
+       "number": 1,
+       "threshold": 0,
+       "credentialMilestone": false
+      },
+      {
+       "number": 2,
+       "threshold": 100,
+       "credentialMilestone": true
+      },
+      {
+       "number": 3,
+       "threshold": 225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 4,
+       "threshold": 385,
+       "credentialMilestone": false
+      },
+      {
+       "number": 5,
+       "threshold": 550,
+       "credentialMilestone": true
+      },
+      {
+       "number": 6,
+       "threshold": 750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 7,
+       "threshold": 975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 8,
+       "threshold": 1225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 9,
+       "threshold": 1500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 10,
+       "threshold": 1800,
+       "credentialMilestone": true
+      },
+      {
+       "number": 11,
+       "threshold": 2125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 12,
+       "threshold": 2475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 13,
+       "threshold": 2850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 14,
+       "threshold": 3250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 15,
+       "threshold": 3675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 16,
+       "threshold": 4125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 17,
+       "threshold": 4600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 18,
+       "threshold": 5100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 19,
+       "threshold": 5625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 20,
+       "threshold": 6175,
+       "credentialMilestone": true
+      },
+      {
+       "number": 21,
+       "threshold": 6750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 22,
+       "threshold": 7350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 23,
+       "threshold": 7975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 24,
+       "threshold": 8625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 25,
+       "threshold": 9300,
+       "credentialMilestone": false
+      },
+      {
+       "number": 26,
+       "threshold": 10000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 27,
+       "threshold": 10725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 28,
+       "threshold": 11475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 29,
+       "threshold": 12250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 30,
+       "threshold": 13050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 31,
+       "threshold": 13875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 32,
+       "threshold": 14725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 33,
+       "threshold": 15600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 34,
+       "threshold": 16500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 35,
+       "threshold": 17425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 36,
+       "threshold": 18375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 37,
+       "threshold": 19350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 38,
+       "threshold": 20350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 39,
+       "threshold": 21375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 40,
+       "threshold": 22425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 41,
+       "threshold": 23500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 42,
+       "threshold": 24600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 43,
+       "threshold": 25725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 44,
+       "threshold": 26875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 45,
+       "threshold": 28050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 46,
+       "threshold": 29250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 47,
+       "threshold": 30475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 48,
+       "threshold": 31725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 49,
+       "threshold": 33000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 50,
+       "threshold": 34300,
+       "credentialMilestone": true
+      },
+      {
+       "number": 51,
+       "threshold": 35625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 52,
+       "threshold": 36975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 53,
+       "threshold": 38350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 54,
+       "threshold": 39750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 55,
+       "threshold": 41175,
+       "credentialMilestone": false
+      },
+      {
+       "number": 56,
+       "threshold": 42625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 57,
+       "threshold": 44100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 58,
+       "threshold": 45600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 59,
+       "threshold": 47125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 60,
+       "threshold": 48675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 61,
+       "threshold": 50250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 62,
+       "threshold": 51850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 63,
+       "threshold": 53475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 64,
+       "threshold": 55125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 65,
+       "threshold": 56800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 66,
+       "threshold": 58500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 67,
+       "threshold": 60225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 68,
+       "threshold": 61975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 69,
+       "threshold": 63750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 70,
+       "threshold": 65550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 71,
+       "threshold": 67375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 72,
+       "threshold": 69225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 73,
+       "threshold": 71100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 74,
+       "threshold": 73000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 75,
+       "threshold": 74925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 76,
+       "threshold": 76875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 77,
+       "threshold": 78850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 78,
+       "threshold": 80850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 79,
+       "threshold": 82875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 80,
+       "threshold": 84925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 81,
+       "threshold": 87000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 82,
+       "threshold": 89100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 83,
+       "threshold": 91225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 84,
+       "threshold": 93375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 85,
+       "threshold": 95550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 86,
+       "threshold": 97750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 87,
+       "threshold": 99975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 88,
+       "threshold": 102225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 89,
+       "threshold": 104500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 90,
+       "threshold": 106800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 91,
+       "threshold": 109125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 92,
+       "threshold": 111475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 93,
+       "threshold": 113850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 94,
+       "threshold": 116250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 95,
+       "threshold": 118675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 96,
+       "threshold": 121125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 97,
+       "threshold": 123600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 98,
+       "threshold": 126100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 99,
+       "threshold": 128625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 100,
+       "threshold": 131175,
+       "credentialMilestone": true
+      }
+     ],
+     "before": [
+      {
+       "number": 1,
+       "threshold": 0,
+       "credentialMilestone": false
+      },
+      {
+       "number": 2,
+       "threshold": 100,
+       "credentialMilestone": true
+      },
+      {
+       "number": 3,
+       "threshold": 225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 4,
+       "threshold": 375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 5,
+       "threshold": 550,
+       "credentialMilestone": true
+      },
+      {
+       "number": 6,
+       "threshold": 750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 7,
+       "threshold": 975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 8,
+       "threshold": 1225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 9,
+       "threshold": 1500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 10,
+       "threshold": 1800,
+       "credentialMilestone": true
+      },
+      {
+       "number": 11,
+       "threshold": 2125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 12,
+       "threshold": 2475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 13,
+       "threshold": 2850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 14,
+       "threshold": 3250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 15,
+       "threshold": 3675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 16,
+       "threshold": 4125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 17,
+       "threshold": 4600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 18,
+       "threshold": 5100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 19,
+       "threshold": 5625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 20,
+       "threshold": 6175,
+       "credentialMilestone": true
+      },
+      {
+       "number": 21,
+       "threshold": 6750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 22,
+       "threshold": 7350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 23,
+       "threshold": 7975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 24,
+       "threshold": 8625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 25,
+       "threshold": 9300,
+       "credentialMilestone": false
+      },
+      {
+       "number": 26,
+       "threshold": 10000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 27,
+       "threshold": 10725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 28,
+       "threshold": 11475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 29,
+       "threshold": 12250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 30,
+       "threshold": 13050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 31,
+       "threshold": 13875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 32,
+       "threshold": 14725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 33,
+       "threshold": 15600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 34,
+       "threshold": 16500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 35,
+       "threshold": 17425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 36,
+       "threshold": 18375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 37,
+       "threshold": 19350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 38,
+       "threshold": 20350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 39,
+       "threshold": 21375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 40,
+       "threshold": 22425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 41,
+       "threshold": 23500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 42,
+       "threshold": 24600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 43,
+       "threshold": 25725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 44,
+       "threshold": 26875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 45,
+       "threshold": 28050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 46,
+       "threshold": 29250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 47,
+       "threshold": 30475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 48,
+       "threshold": 31725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 49,
+       "threshold": 33000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 50,
+       "threshold": 34300,
+       "credentialMilestone": true
+      },
+      {
+       "number": 51,
+       "threshold": 35625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 52,
+       "threshold": 36975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 53,
+       "threshold": 38350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 54,
+       "threshold": 39750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 55,
+       "threshold": 41175,
+       "credentialMilestone": false
+      },
+      {
+       "number": 56,
+       "threshold": 42625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 57,
+       "threshold": 44100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 58,
+       "threshold": 45600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 59,
+       "threshold": 47125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 60,
+       "threshold": 48675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 61,
+       "threshold": 50250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 62,
+       "threshold": 51850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 63,
+       "threshold": 53475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 64,
+       "threshold": 55125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 65,
+       "threshold": 56800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 66,
+       "threshold": 58500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 67,
+       "threshold": 60225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 68,
+       "threshold": 61975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 69,
+       "threshold": 63750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 70,
+       "threshold": 65550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 71,
+       "threshold": 67375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 72,
+       "threshold": 69225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 73,
+       "threshold": 71100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 74,
+       "threshold": 73000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 75,
+       "threshold": 74925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 76,
+       "threshold": 76875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 77,
+       "threshold": 78850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 78,
+       "threshold": 80850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 79,
+       "threshold": 82875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 80,
+       "threshold": 84925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 81,
+       "threshold": 87000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 82,
+       "threshold": 89100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 83,
+       "threshold": 91225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 84,
+       "threshold": 93375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 85,
+       "threshold": 95550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 86,
+       "threshold": 97750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 87,
+       "threshold": 99975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 88,
+       "threshold": 102225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 89,
+       "threshold": 104500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 90,
+       "threshold": 106800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 91,
+       "threshold": 109125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 92,
+       "threshold": 111475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 93,
+       "threshold": 113850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 94,
+       "threshold": 116250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 95,
+       "threshold": 118675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 96,
+       "threshold": 121125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 97,
+       "threshold": 123600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 98,
+       "threshold": 126100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 99,
+       "threshold": 128625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 100,
+       "threshold": 131175,
+       "credentialMilestone": true
+      }
+     ]
+    },
+    "createdAt": "2026-12-12T19:32:31.87+00:00"
+   },
+   {
+    "id": "cmxktaou7005lh3ij7gfuq62t",
+    "actorId": "cmxkf6ksk0003smij46bkumj4",
+    "action": "levels.updated",
+    "entity": "Level",
+    "entityId": "all",
+    "details": {
+     "after": [
+      {
+       "number": 1,
+       "threshold": 0,
+       "credentialMilestone": false
+      },
+      {
+       "number": 2,
+       "threshold": 100,
+       "credentialMilestone": true
+      },
+      {
+       "number": 3,
+       "threshold": 225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 4,
+       "threshold": 385,
+       "credentialMilestone": false
+      },
+      {
+       "number": 5,
+       "threshold": 550,
+       "credentialMilestone": true
+      },
+      {
+       "number": 6,
+       "threshold": 750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 7,
+       "threshold": 975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 8,
+       "threshold": 1225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 9,
+       "threshold": 1510,
+       "credentialMilestone": false
+      },
+      {
+       "number": 10,
+       "threshold": 1800,
+       "credentialMilestone": true
+      },
+      {
+       "number": 11,
+       "threshold": 2125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 12,
+       "threshold": 2475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 13,
+       "threshold": 2850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 14,
+       "threshold": 3250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 15,
+       "threshold": 3675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 16,
+       "threshold": 4125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 17,
+       "threshold": 4600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 18,
+       "threshold": 5100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 19,
+       "threshold": 5625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 20,
+       "threshold": 6175,
+       "credentialMilestone": true
+      },
+      {
+       "number": 21,
+       "threshold": 6750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 22,
+       "threshold": 7350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 23,
+       "threshold": 7975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 24,
+       "threshold": 8625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 25,
+       "threshold": 9300,
+       "credentialMilestone": false
+      },
+      {
+       "number": 26,
+       "threshold": 10000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 27,
+       "threshold": 10725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 28,
+       "threshold": 11475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 29,
+       "threshold": 12250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 30,
+       "threshold": 13050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 31,
+       "threshold": 13875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 32,
+       "threshold": 14725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 33,
+       "threshold": 15600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 34,
+       "threshold": 16500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 35,
+       "threshold": 17425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 36,
+       "threshold": 18375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 37,
+       "threshold": 19350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 38,
+       "threshold": 20350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 39,
+       "threshold": 21375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 40,
+       "threshold": 22425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 41,
+       "threshold": 23500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 42,
+       "threshold": 24600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 43,
+       "threshold": 25725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 44,
+       "threshold": 26875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 45,
+       "threshold": 28050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 46,
+       "threshold": 29250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 47,
+       "threshold": 30475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 48,
+       "threshold": 31725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 49,
+       "threshold": 33000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 50,
+       "threshold": 34300,
+       "credentialMilestone": true
+      },
+      {
+       "number": 51,
+       "threshold": 35625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 52,
+       "threshold": 36975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 53,
+       "threshold": 38350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 54,
+       "threshold": 39750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 55,
+       "threshold": 41175,
+       "credentialMilestone": false
+      },
+      {
+       "number": 56,
+       "threshold": 42625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 57,
+       "threshold": 44100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 58,
+       "threshold": 45600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 59,
+       "threshold": 47125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 60,
+       "threshold": 48675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 61,
+       "threshold": 50250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 62,
+       "threshold": 51850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 63,
+       "threshold": 53475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 64,
+       "threshold": 55125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 65,
+       "threshold": 56800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 66,
+       "threshold": 58500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 67,
+       "threshold": 60225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 68,
+       "threshold": 61975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 69,
+       "threshold": 63750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 70,
+       "threshold": 65550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 71,
+       "threshold": 67375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 72,
+       "threshold": 69225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 73,
+       "threshold": 71100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 74,
+       "threshold": 73000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 75,
+       "threshold": 74925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 76,
+       "threshold": 76875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 77,
+       "threshold": 78850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 78,
+       "threshold": 80850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 79,
+       "threshold": 82875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 80,
+       "threshold": 84925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 81,
+       "threshold": 87000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 82,
+       "threshold": 89100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 83,
+       "threshold": 91225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 84,
+       "threshold": 93375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 85,
+       "threshold": 95550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 86,
+       "threshold": 97750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 87,
+       "threshold": 99975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 88,
+       "threshold": 102225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 89,
+       "threshold": 104500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 90,
+       "threshold": 106800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 91,
+       "threshold": 109125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 92,
+       "threshold": 111475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 93,
+       "threshold": 113850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 94,
+       "threshold": 116250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 95,
+       "threshold": 118675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 96,
+       "threshold": 121125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 97,
+       "threshold": 123600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 98,
+       "threshold": 126100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 99,
+       "threshold": 128625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 100,
+       "threshold": 131175,
+       "credentialMilestone": true
+      }
+     ],
+     "before": [
+      {
+       "number": 1,
+       "threshold": 0,
+       "credentialMilestone": false
+      },
+      {
+       "number": 2,
+       "threshold": 100,
+       "credentialMilestone": true
+      },
+      {
+       "number": 3,
+       "threshold": 225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 4,
+       "threshold": 385,
+       "credentialMilestone": false
+      },
+      {
+       "number": 5,
+       "threshold": 550,
+       "credentialMilestone": true
+      },
+      {
+       "number": 6,
+       "threshold": 750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 7,
+       "threshold": 975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 8,
+       "threshold": 1225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 9,
+       "threshold": 1500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 10,
+       "threshold": 1800,
+       "credentialMilestone": true
+      },
+      {
+       "number": 11,
+       "threshold": 2125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 12,
+       "threshold": 2475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 13,
+       "threshold": 2850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 14,
+       "threshold": 3250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 15,
+       "threshold": 3675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 16,
+       "threshold": 4125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 17,
+       "threshold": 4600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 18,
+       "threshold": 5100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 19,
+       "threshold": 5625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 20,
+       "threshold": 6175,
+       "credentialMilestone": true
+      },
+      {
+       "number": 21,
+       "threshold": 6750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 22,
+       "threshold": 7350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 23,
+       "threshold": 7975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 24,
+       "threshold": 8625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 25,
+       "threshold": 9300,
+       "credentialMilestone": false
+      },
+      {
+       "number": 26,
+       "threshold": 10000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 27,
+       "threshold": 10725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 28,
+       "threshold": 11475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 29,
+       "threshold": 12250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 30,
+       "threshold": 13050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 31,
+       "threshold": 13875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 32,
+       "threshold": 14725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 33,
+       "threshold": 15600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 34,
+       "threshold": 16500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 35,
+       "threshold": 17425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 36,
+       "threshold": 18375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 37,
+       "threshold": 19350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 38,
+       "threshold": 20350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 39,
+       "threshold": 21375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 40,
+       "threshold": 22425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 41,
+       "threshold": 23500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 42,
+       "threshold": 24600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 43,
+       "threshold": 25725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 44,
+       "threshold": 26875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 45,
+       "threshold": 28050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 46,
+       "threshold": 29250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 47,
+       "threshold": 30475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 48,
+       "threshold": 31725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 49,
+       "threshold": 33000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 50,
+       "threshold": 34300,
+       "credentialMilestone": true
+      },
+      {
+       "number": 51,
+       "threshold": 35625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 52,
+       "threshold": 36975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 53,
+       "threshold": 38350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 54,
+       "threshold": 39750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 55,
+       "threshold": 41175,
+       "credentialMilestone": false
+      },
+      {
+       "number": 56,
+       "threshold": 42625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 57,
+       "threshold": 44100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 58,
+       "threshold": 45600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 59,
+       "threshold": 47125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 60,
+       "threshold": 48675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 61,
+       "threshold": 50250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 62,
+       "threshold": 51850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 63,
+       "threshold": 53475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 64,
+       "threshold": 55125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 65,
+       "threshold": 56800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 66,
+       "threshold": 58500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 67,
+       "threshold": 60225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 68,
+       "threshold": 61975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 69,
+       "threshold": 63750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 70,
+       "threshold": 65550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 71,
+       "threshold": 67375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 72,
+       "threshold": 69225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 73,
+       "threshold": 71100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 74,
+       "threshold": 73000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 75,
+       "threshold": 74925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 76,
+       "threshold": 76875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 77,
+       "threshold": 78850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 78,
+       "threshold": 80850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 79,
+       "threshold": 82875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 80,
+       "threshold": 84925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 81,
+       "threshold": 87000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 82,
+       "threshold": 89100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 83,
+       "threshold": 91225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 84,
+       "threshold": 93375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 85,
+       "threshold": 95550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 86,
+       "threshold": 97750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 87,
+       "threshold": 99975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 88,
+       "threshold": 102225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 89,
+       "threshold": 104500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 90,
+       "threshold": 106800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 91,
+       "threshold": 109125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 92,
+       "threshold": 111475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 93,
+       "threshold": 113850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 94,
+       "threshold": 116250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 95,
+       "threshold": 118675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 96,
+       "threshold": 121125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 97,
+       "threshold": 123600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 98,
+       "threshold": 126100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 99,
+       "threshold": 128625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 100,
+       "threshold": 131175,
+       "credentialMilestone": true
+      }
+     ]
+    },
+    "createdAt": "2026-12-12T19:32:38.335+00:00"
+   },
+   {
+    "id": "cmxktblq3008eh3ijvyzw0kat",
+    "actorId": "cmxkf6ksk0003smij46bkumj4",
+    "action": "levels.updated",
+    "entity": "Level",
+    "entityId": "all",
+    "details": {
+     "after": [
+      {
+       "number": 1,
+       "threshold": 0,
+       "credentialMilestone": false
+      },
+      {
+       "number": 2,
+       "threshold": 100,
+       "credentialMilestone": true
+      },
+      {
+       "number": 3,
+       "threshold": 225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 4,
+       "threshold": 375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 5,
+       "threshold": 550,
+       "credentialMilestone": true
+      },
+      {
+       "number": 6,
+       "threshold": 750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 7,
+       "threshold": 975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 8,
+       "threshold": 1225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 9,
+       "threshold": 1500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 10,
+       "threshold": 1800,
+       "credentialMilestone": true
+      },
+      {
+       "number": 11,
+       "threshold": 2125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 12,
+       "threshold": 2475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 13,
+       "threshold": 2850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 14,
+       "threshold": 3250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 15,
+       "threshold": 3675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 16,
+       "threshold": 4125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 17,
+       "threshold": 4600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 18,
+       "threshold": 5100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 19,
+       "threshold": 5625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 20,
+       "threshold": 6175,
+       "credentialMilestone": true
+      },
+      {
+       "number": 21,
+       "threshold": 6750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 22,
+       "threshold": 7350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 23,
+       "threshold": 7975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 24,
+       "threshold": 8625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 25,
+       "threshold": 9300,
+       "credentialMilestone": false
+      },
+      {
+       "number": 26,
+       "threshold": 10000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 27,
+       "threshold": 10725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 28,
+       "threshold": 11475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 29,
+       "threshold": 12250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 30,
+       "threshold": 13050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 31,
+       "threshold": 13875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 32,
+       "threshold": 14725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 33,
+       "threshold": 15600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 34,
+       "threshold": 16500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 35,
+       "threshold": 17425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 36,
+       "threshold": 18375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 37,
+       "threshold": 19350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 38,
+       "threshold": 20350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 39,
+       "threshold": 21375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 40,
+       "threshold": 22425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 41,
+       "threshold": 23500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 42,
+       "threshold": 24600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 43,
+       "threshold": 25725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 44,
+       "threshold": 26875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 45,
+       "threshold": 28050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 46,
+       "threshold": 29250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 47,
+       "threshold": 30475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 48,
+       "threshold": 31725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 49,
+       "threshold": 33000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 50,
+       "threshold": 34300,
+       "credentialMilestone": true
+      },
+      {
+       "number": 51,
+       "threshold": 35625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 52,
+       "threshold": 36975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 53,
+       "threshold": 38350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 54,
+       "threshold": 39750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 55,
+       "threshold": 41175,
+       "credentialMilestone": false
+      },
+      {
+       "number": 56,
+       "threshold": 42625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 57,
+       "threshold": 44100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 58,
+       "threshold": 45600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 59,
+       "threshold": 47125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 60,
+       "threshold": 48675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 61,
+       "threshold": 50250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 62,
+       "threshold": 51850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 63,
+       "threshold": 53475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 64,
+       "threshold": 55125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 65,
+       "threshold": 56800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 66,
+       "threshold": 58500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 67,
+       "threshold": 60225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 68,
+       "threshold": 61975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 69,
+       "threshold": 63750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 70,
+       "threshold": 65550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 71,
+       "threshold": 67375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 72,
+       "threshold": 69225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 73,
+       "threshold": 71100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 74,
+       "threshold": 73000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 75,
+       "threshold": 74925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 76,
+       "threshold": 76875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 77,
+       "threshold": 78850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 78,
+       "threshold": 80850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 79,
+       "threshold": 82875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 80,
+       "threshold": 84925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 81,
+       "threshold": 87000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 82,
+       "threshold": 89100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 83,
+       "threshold": 91225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 84,
+       "threshold": 93375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 85,
+       "threshold": 95550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 86,
+       "threshold": 97750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 87,
+       "threshold": 99975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 88,
+       "threshold": 102225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 89,
+       "threshold": 104500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 90,
+       "threshold": 106800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 91,
+       "threshold": 109125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 92,
+       "threshold": 111475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 93,
+       "threshold": 113850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 94,
+       "threshold": 116250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 95,
+       "threshold": 118675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 96,
+       "threshold": 121125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 97,
+       "threshold": 123600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 98,
+       "threshold": 126100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 99,
+       "threshold": 128625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 100,
+       "threshold": 131175,
+       "credentialMilestone": true
+      }
+     ],
+     "before": [
+      {
+       "number": 1,
+       "threshold": 0,
+       "credentialMilestone": false
+      },
+      {
+       "number": 2,
+       "threshold": 100,
+       "credentialMilestone": true
+      },
+      {
+       "number": 3,
+       "threshold": 225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 4,
+       "threshold": 385,
+       "credentialMilestone": false
+      },
+      {
+       "number": 5,
+       "threshold": 550,
+       "credentialMilestone": true
+      },
+      {
+       "number": 6,
+       "threshold": 750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 7,
+       "threshold": 975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 8,
+       "threshold": 1225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 9,
+       "threshold": 1510,
+       "credentialMilestone": false
+      },
+      {
+       "number": 10,
+       "threshold": 1800,
+       "credentialMilestone": true
+      },
+      {
+       "number": 11,
+       "threshold": 2125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 12,
+       "threshold": 2475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 13,
+       "threshold": 2850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 14,
+       "threshold": 3250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 15,
+       "threshold": 3675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 16,
+       "threshold": 4125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 17,
+       "threshold": 4600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 18,
+       "threshold": 5100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 19,
+       "threshold": 5625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 20,
+       "threshold": 6175,
+       "credentialMilestone": true
+      },
+      {
+       "number": 21,
+       "threshold": 6750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 22,
+       "threshold": 7350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 23,
+       "threshold": 7975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 24,
+       "threshold": 8625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 25,
+       "threshold": 9300,
+       "credentialMilestone": false
+      },
+      {
+       "number": 26,
+       "threshold": 10000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 27,
+       "threshold": 10725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 28,
+       "threshold": 11475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 29,
+       "threshold": 12250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 30,
+       "threshold": 13050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 31,
+       "threshold": 13875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 32,
+       "threshold": 14725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 33,
+       "threshold": 15600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 34,
+       "threshold": 16500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 35,
+       "threshold": 17425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 36,
+       "threshold": 18375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 37,
+       "threshold": 19350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 38,
+       "threshold": 20350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 39,
+       "threshold": 21375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 40,
+       "threshold": 22425,
+       "credentialMilestone": false
+      },
+      {
+       "number": 41,
+       "threshold": 23500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 42,
+       "threshold": 24600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 43,
+       "threshold": 25725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 44,
+       "threshold": 26875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 45,
+       "threshold": 28050,
+       "credentialMilestone": false
+      },
+      {
+       "number": 46,
+       "threshold": 29250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 47,
+       "threshold": 30475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 48,
+       "threshold": 31725,
+       "credentialMilestone": false
+      },
+      {
+       "number": 49,
+       "threshold": 33000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 50,
+       "threshold": 34300,
+       "credentialMilestone": true
+      },
+      {
+       "number": 51,
+       "threshold": 35625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 52,
+       "threshold": 36975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 53,
+       "threshold": 38350,
+       "credentialMilestone": false
+      },
+      {
+       "number": 54,
+       "threshold": 39750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 55,
+       "threshold": 41175,
+       "credentialMilestone": false
+      },
+      {
+       "number": 56,
+       "threshold": 42625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 57,
+       "threshold": 44100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 58,
+       "threshold": 45600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 59,
+       "threshold": 47125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 60,
+       "threshold": 48675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 61,
+       "threshold": 50250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 62,
+       "threshold": 51850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 63,
+       "threshold": 53475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 64,
+       "threshold": 55125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 65,
+       "threshold": 56800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 66,
+       "threshold": 58500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 67,
+       "threshold": 60225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 68,
+       "threshold": 61975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 69,
+       "threshold": 63750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 70,
+       "threshold": 65550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 71,
+       "threshold": 67375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 72,
+       "threshold": 69225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 73,
+       "threshold": 71100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 74,
+       "threshold": 73000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 75,
+       "threshold": 74925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 76,
+       "threshold": 76875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 77,
+       "threshold": 78850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 78,
+       "threshold": 80850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 79,
+       "threshold": 82875,
+       "credentialMilestone": false
+      },
+      {
+       "number": 80,
+       "threshold": 84925,
+       "credentialMilestone": false
+      },
+      {
+       "number": 81,
+       "threshold": 87000,
+       "credentialMilestone": false
+      },
+      {
+       "number": 82,
+       "threshold": 89100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 83,
+       "threshold": 91225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 84,
+       "threshold": 93375,
+       "credentialMilestone": false
+      },
+      {
+       "number": 85,
+       "threshold": 95550,
+       "credentialMilestone": false
+      },
+      {
+       "number": 86,
+       "threshold": 97750,
+       "credentialMilestone": false
+      },
+      {
+       "number": 87,
+       "threshold": 99975,
+       "credentialMilestone": false
+      },
+      {
+       "number": 88,
+       "threshold": 102225,
+       "credentialMilestone": false
+      },
+      {
+       "number": 89,
+       "threshold": 104500,
+       "credentialMilestone": false
+      },
+      {
+       "number": 90,
+       "threshold": 106800,
+       "credentialMilestone": false
+      },
+      {
+       "number": 91,
+       "threshold": 109125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 92,
+       "threshold": 111475,
+       "credentialMilestone": false
+      },
+      {
+       "number": 93,
+       "threshold": 113850,
+       "credentialMilestone": false
+      },
+      {
+       "number": 94,
+       "threshold": 116250,
+       "credentialMilestone": false
+      },
+      {
+       "number": 95,
+       "threshold": 118675,
+       "credentialMilestone": false
+      },
+      {
+       "number": 96,
+       "threshold": 121125,
+       "credentialMilestone": false
+      },
+      {
+       "number": 97,
+       "threshold": 123600,
+       "credentialMilestone": false
+      },
+      {
+       "number": 98,
+       "threshold": 126100,
+       "credentialMilestone": false
+      },
+      {
+       "number": 99,
+       "threshold": 128625,
+       "credentialMilestone": false
+      },
+      {
+       "number": 100,
+       "threshold": 131175,
+       "credentialMilestone": true
+      }
+     ]
+    },
+    "createdAt": "2026-12-12T19:33:20.955+00:00"
+   },
+   {
+    "id": "cmxlgwcde000340ijhricwztx",
+    "actorId": "cmxkf6ksk0003smij46bkumj4",
+    "action": "event.created",
+    "entity": "Event",
+    "entityId": "cmxlgwcd8000240ij1qrwlnra",
+    "details": {
+     "branch": "CLUJ_NAPOCA",
+     "endsAt": "2026-12-13T08:33:00.000Z",
+     "startsAt": "2026-12-13T06:33:00.000Z"
+    },
+    "createdAt": "2026-12-13T06:33:19.778+00:00"
+   },
+   {
+    "id": "cmxlhav3d000740ij14i82ylu",
+    "actorId": "cmxkf6ksk0003smij46bkumj4",
+    "action": "event.volunteerAssigned",
+    "entity": "EventAssignment",
+    "entityId": "cmxlhav3b000640ijzj346vbo",
+    "details": {
+     "tierId": "tier_standard",
+     "userId": "seed_minor_17",
+     "eventId": "cmxlgwcd8000240ij1qrwlnra",
+     "previousTierId": null
+    },
+    "createdAt": "2026-12-13T06:44:37.225+00:00"
+   },
+   {
+    "id": "cmxlhvj3x0001o4ijlkxzrntt",
+    "actorId": "cmxkf6ksk0003smij46bkumj4",
+    "action": "auth.debug_login",
+    "entity": "User",
+    "entityId": "cmxkf6ksk0003smij46bkumj4",
+    "details": {
+     "debug": true
+    },
+    "createdAt": "2026-12-13T07:00:41.469+00:00"
+   },
+   {
+    "id": "cmxlj4ewq0004o4ijp0gfkfyk",
+    "actorId": "cmxkf6ksk0003smij46bkumj4",
+    "action": "achievement.granted",
+    "entity": "AchievementAward",
+    "entityId": "cmxlj4ewl0003o4ijcylfpjgp",
+    "details": {
+     "badgeCode": "founders_mark",
+     "hasMessage": false,
+     "targetUserId": "seed_admin"
+    },
+    "createdAt": "2026-12-13T07:35:35.546+00:00"
+   },
+   {
+    "id": "cmxlj5s1z0006o4ij12krex0z",
+    "actorId": "cmxkf6ksk0003smij46bkumj4",
+    "action": "achievement.granted",
+    "entity": "AchievementAward",
+    "entityId": "cmxlj5s1y0005o4ijhcm70mjo",
+    "details": {
+     "badgeCode": "community_star",
+     "hasMessage": false,
+     "targetUserId": "seed_admin"
+    },
+    "createdAt": "2026-12-13T07:36:39.239+00:00"
+   },
+   {
+    "id": "cmxlm8lb90002egij8fzszep7",
+    "actorId": "seed_manager",
+    "action": "personalData.created",
+    "entity": "VolunteerPersonalData",
+    "entityId": "cmxlm8lau0000egijxn2xi0ku",
+    "details": {
+     "fields": [
+      "cnp",
+      "idCard",
+      "address",
+      "iban"
+     ]
+    },
+    "createdAt": "2026-12-13T09:02:49.317+00:00"
+   },
+   {
+    "id": "cmxlm8lbb0003egijd8a01ont",
+    "actorId": "seed_manager",
+    "action": "volunteer.account_created",
+    "entity": "User",
+    "entityId": "cmxlm8lau0000egijxn2xi0ku",
+    "details": {
+     "branch": "CLUJ_NAPOCA",
+     "eventId": null,
+     "onboardingStatus": "ACTIVE"
+    },
+    "createdAt": "2026-12-13T09:02:49.319+00:00"
+   },
+   {
+    "id": "cmxlm8lbj0005egijqccmfitw",
+    "actorId": "seed_manager",
+    "action": "volunteer.code_issued",
+    "entity": "SignInCode",
+    "entityId": "cmxlm8lbi0004egijzsr8gkq5",
+    "details": {
+     "userId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T09:02:49.327+00:00"
+   },
+   {
+    "id": "cmxlm8rer00002wij6rgn1suk",
+    "actorId": "cmxlm8lau0000egijxn2xi0ku",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlm8lbi0004egijzsr8gkq5",
+    "details": {},
+    "createdAt": "2026-12-13T09:02:57.219+00:00"
+   },
+   {
+    "id": "cmxlm8rkd00012wijwvi1v1rp",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "2df9f328-a9ae-4663-8af1-b4d74210506e",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_login",
+     "targetUserId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T09:02:57.421+00:00"
+   },
+   {
+    "id": "cmxlm8rkh00022wijrs6ymgwb",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "e8755f39-0955-4541-aca0-17c2bd27d02c",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_steps",
+     "targetUserId": "cmxlm8lau0000egijxn2xi0ku"
+    },
+    "createdAt": "2026-12-13T09:02:57.425+00:00"
+   },
+   {
+    "id": "cmxlmhr0f0000tqij83uicylx",
+    "actorId": "cmxlm8lau0000egijxn2xi0ku",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlm8lbi0004egijzsr8gkq5",
+    "details": {},
+    "createdAt": "2026-12-13T09:09:56.607+00:00"
+   },
+   {
+    "id": "cmxlmhzz50001tqijzzyxqf7l",
+    "actorId": "cmxlm8lau0000egijxn2xi0ku",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlm8lbi0004egijzsr8gkq5",
+    "details": {},
+    "createdAt": "2026-12-13T09:10:08.225+00:00"
+   },
+   {
+    "id": "cmxlmiq6j0002tqijfat8bv7z",
+    "actorId": "cmxlm8lau0000egijxn2xi0ku",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlm8lbi0004egijzsr8gkq5",
+    "details": {},
+    "createdAt": "2026-12-13T09:10:42.187+00:00"
+   },
+   {
+    "id": "cmxlmjmex0003tqij35hll59e",
+    "actorId": "cmxlm8lau0000egijxn2xi0ku",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlm8lbi0004egijzsr8gkq5",
+    "details": {},
+    "createdAt": "2026-12-13T09:11:23.961+00:00"
+   },
+   {
+    "id": "cmxlmjmtz0004tqij67wqvlsg",
+    "actorId": "cmxlm8lau0000egijxn2xi0ku",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlm8lbi0004egijzsr8gkq5",
+    "details": {},
+    "createdAt": "2026-12-13T09:11:24.503+00:00"
+   },
+   {
+    "id": "cmxlmjp030005tqijc3hwiaj5",
+    "actorId": "cmxlm8lau0000egijxn2xi0ku",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlm8lbi0004egijzsr8gkq5",
+    "details": {},
+    "createdAt": "2026-12-13T09:11:27.315+00:00"
+   },
+   {
+    "id": "cmxlmt0ep00029wijcj28e0zt",
+    "actorId": "seed_manager",
+    "action": "personalData.created",
+    "entity": "VolunteerPersonalData",
+    "entityId": "cmxlmt0ec00009wij2kip4u3r",
+    "details": {
+     "fields": [
+      "cnp",
+      "idCard",
+      "address",
+      "iban"
+     ]
+    },
+    "createdAt": "2026-12-13T09:18:42.001+00:00"
+   },
+   {
+    "id": "cmxlmt0eq00039wijj7o9apc5",
+    "actorId": "seed_manager",
+    "action": "volunteer.account_created",
+    "entity": "User",
+    "entityId": "cmxlmt0ec00009wij2kip4u3r",
+    "details": {
+     "branch": "BUCURESTI",
+     "eventId": null,
+     "onboardingStatus": "ACTIVE"
+    },
+    "createdAt": "2026-12-13T09:18:42.002+00:00"
+   },
+   {
+    "id": "cmxlmt0ey00059wijye9om3xn",
+    "actorId": "seed_manager",
+    "action": "volunteer.code_issued",
+    "entity": "SignInCode",
+    "entityId": "cmxlmt0ex00049wijdf9bvjoo",
+    "details": {
+     "userId": "cmxlmt0ec00009wij2kip4u3r"
+    },
+    "createdAt": "2026-12-13T09:18:42.01+00:00"
+   },
+   {
+    "id": "cmxlmt0fa00089wijvh811xbk",
+    "actorId": "seed_manager",
+    "action": "personalData.created",
+    "entity": "VolunteerPersonalData",
+    "entityId": "cmxlmt0f500069wijc2zxlndx",
+    "details": {
+     "fields": [
+      "cnp",
+      "idCard",
+      "address",
+      "iban"
+     ]
+    },
+    "createdAt": "2026-12-13T09:18:42.022+00:00"
+   },
+   {
+    "id": "cmxlmt0fa00099wijbseik14t",
+    "actorId": "seed_manager",
+    "action": "volunteer.account_created",
+    "entity": "User",
+    "entityId": "cmxlmt0f500069wijc2zxlndx",
+    "details": {
+     "branch": "CLUJ_NAPOCA",
+     "eventId": null,
+     "onboardingStatus": "ACTIVE"
+    },
+    "createdAt": "2026-12-13T09:18:42.022+00:00"
+   },
+   {
+    "id": "cmxlmt0fc000b9wij3dh6j314",
+    "actorId": "seed_manager",
+    "action": "volunteer.code_issued",
+    "entity": "SignInCode",
+    "entityId": "cmxlmt0fc000a9wijdix710i1",
+    "details": {
+     "userId": "cmxlmt0f500069wijc2zxlndx"
+    },
+    "createdAt": "2026-12-13T09:18:42.024+00:00"
+   },
+   {
+    "id": "cmxlmt0fo000e9wijfphr5myk",
+    "actorId": "seed_manager",
+    "action": "personalData.created",
+    "entity": "VolunteerPersonalData",
+    "entityId": "cmxlmt0fi000c9wijp508ijk5",
+    "details": {
+     "fields": [
+      "cnp",
+      "idCard",
+      "address",
+      "iban"
+     ]
+    },
+    "createdAt": "2026-12-13T09:18:42.036+00:00"
+   },
+   {
+    "id": "cmxlmt0fq000f9wij31hprp3l",
+    "actorId": "seed_manager",
+    "action": "volunteer.account_created",
+    "entity": "User",
+    "entityId": "cmxlmt0fi000c9wijp508ijk5",
+    "details": {
+     "branch": "TIMISOARA",
+     "eventId": null,
+     "onboardingStatus": "ACTIVE"
+    },
+    "createdAt": "2026-12-13T09:18:42.038+00:00"
+   },
+   {
+    "id": "cmxlmt0fr000h9wij6mfmndxy",
+    "actorId": "seed_manager",
+    "action": "volunteer.code_issued",
+    "entity": "SignInCode",
+    "entityId": "cmxlmt0fr000g9wij8nam5d4o",
+    "details": {
+     "userId": "cmxlmt0fi000c9wijp508ijk5"
+    },
+    "createdAt": "2026-12-13T09:18:42.039+00:00"
+   },
+   {
+    "id": "cmxlmt0fy000k9wijssppog43",
+    "actorId": "seed_manager",
+    "action": "personalData.created",
+    "entity": "VolunteerPersonalData",
+    "entityId": "cmxlmt0fv000i9wijmqh59oh8",
+    "details": {
+     "fields": [
+      "cnp",
+      "idCard",
+      "address",
+      "iban"
+     ]
+    },
+    "createdAt": "2026-12-13T09:18:42.046+00:00"
+   },
+   {
+    "id": "cmxlmt0fy000l9wij39pntczy",
+    "actorId": "seed_manager",
+    "action": "volunteer.account_created",
+    "entity": "User",
+    "entityId": "cmxlmt0fv000i9wijmqh59oh8",
+    "details": {
+     "branch": "PITESTI",
+     "eventId": null,
+     "onboardingStatus": "ACTIVE"
+    },
+    "createdAt": "2026-12-13T09:18:42.046+00:00"
+   },
+   {
+    "id": "cmxlmt0fz000n9wij84jnxoay",
+    "actorId": "seed_manager",
+    "action": "volunteer.code_issued",
+    "entity": "SignInCode",
+    "entityId": "cmxlmt0fz000m9wij8dm9ymxg",
+    "details": {
+     "userId": "cmxlmt0fv000i9wijmqh59oh8"
+    },
+    "createdAt": "2026-12-13T09:18:42.047+00:00"
+   },
+   {
+    "id": "cmxlmt0g8000q9wijwq59nwpf",
+    "actorId": "seed_manager",
+    "action": "personalData.created",
+    "entity": "VolunteerPersonalData",
+    "entityId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "details": {
+     "fields": [
+      "cnp",
+      "idCard",
+      "address",
+      "iban"
+     ]
+    },
+    "createdAt": "2026-12-13T09:18:42.056+00:00"
+   },
+   {
+    "id": "cmxlmt0g8000r9wijcnzj8viu",
+    "actorId": "seed_manager",
+    "action": "volunteer.account_created",
+    "entity": "User",
+    "entityId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "details": {
+     "branch": "BUZAU",
+     "eventId": null,
+     "onboardingStatus": "ACTIVE"
+    },
+    "createdAt": "2026-12-13T09:18:42.056+00:00"
+   },
+   {
+    "id": "cmxlmt0g9000t9wijs7i67462",
+    "actorId": "seed_manager",
+    "action": "volunteer.code_issued",
+    "entity": "SignInCode",
+    "entityId": "cmxlmt0g9000s9wijnl8w1t1h",
+    "details": {
+     "userId": "cmxlmt0g5000o9wijfj9f3tc4"
+    },
+    "createdAt": "2026-12-13T09:18:42.057+00:00"
+   },
+   {
+    "id": "cmxlmt3eo0006tqij75bmf9l3",
+    "actorId": "cmxlmt0ec00009wij2kip4u3r",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlmt0ex00049wijdf9bvjoo",
+    "details": {},
+    "createdAt": "2026-12-13T09:18:45.888+00:00"
+   },
+   {
+    "id": "cmxlmt3ij0007tqij1rbzkhay",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "3d2bc4e8-02a0-4976-ab45-80bb8d384651",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_login",
+     "targetUserId": "cmxlmt0ec00009wij2kip4u3r"
+    },
+    "createdAt": "2026-12-13T09:18:46.027+00:00"
+   },
+   {
+    "id": "cmxlmt3im0008tqijz63j6ymc",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "8eb83325-d3f6-48f3-85e2-ef2c903d51c9",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_steps",
+     "targetUserId": "cmxlmt0ec00009wij2kip4u3r"
+    },
+    "createdAt": "2026-12-13T09:18:46.03+00:00"
+   },
+   {
+    "id": "cmxlmt4780009tqijmcnn4ezx",
+    "actorId": "cmxlmt0f500069wijc2zxlndx",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlmt0fc000a9wijdix710i1",
+    "details": {},
+    "createdAt": "2026-12-13T09:18:46.916+00:00"
+   },
+   {
+    "id": "cmxlmt4a8000atqijkp0i0ou1",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "d87f4870-1f55-48e6-aa55-4f24dbef2fc8",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_login",
+     "targetUserId": "cmxlmt0f500069wijc2zxlndx"
+    },
+    "createdAt": "2026-12-13T09:18:47.024+00:00"
+   },
+   {
+    "id": "cmxlmt4aa000btqijbk8j54me",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "4589f488-b78a-402d-812c-a111cded9c9e",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_steps",
+     "targetUserId": "cmxlmt0f500069wijc2zxlndx"
+    },
+    "createdAt": "2026-12-13T09:18:47.026+00:00"
+   },
+   {
+    "id": "cmxlmt4yx000ctqij3pgi51ev",
+    "actorId": "cmxlmt0fi000c9wijp508ijk5",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlmt0fr000g9wij8nam5d4o",
+    "details": {},
+    "createdAt": "2026-12-13T09:18:47.913+00:00"
+   },
+   {
+    "id": "cmxlmt51y000dtqij4fk2bjvw",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "f40d17e9-61e4-4844-9ad7-c2770bbb3f40",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_login",
+     "targetUserId": "cmxlmt0fi000c9wijp508ijk5"
+    },
+    "createdAt": "2026-12-13T09:18:48.022+00:00"
+   },
+   {
+    "id": "cmxlmt521000etqijlteo653f",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "43a35ed5-0124-46ba-9b98-2b87218f89c7",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_steps",
+     "targetUserId": "cmxlmt0fi000c9wijp508ijk5"
+    },
+    "createdAt": "2026-12-13T09:18:48.025+00:00"
+   },
+   {
+    "id": "cmxlmt5q9000ftqijzfjc2x58",
+    "actorId": "cmxlmt0fv000i9wijmqh59oh8",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlmt0fz000m9wij8dm9ymxg",
+    "details": {},
+    "createdAt": "2026-12-13T09:18:48.897+00:00"
+   },
+   {
+    "id": "cmxlmt5t4000gtqija4zc2mjt",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "8d2a81a2-d6f6-434e-83a7-2dafdd91dc94",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_login",
+     "targetUserId": "cmxlmt0fv000i9wijmqh59oh8"
+    },
+    "createdAt": "2026-12-13T09:18:49+00:00"
+   },
+   {
+    "id": "cmxlmt5t7000htqiju8o2gxw6",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "36f779b9-bc4a-479f-93ee-bac88d4932ca",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_steps",
+     "targetUserId": "cmxlmt0fv000i9wijmqh59oh8"
+    },
+    "createdAt": "2026-12-13T09:18:49.003+00:00"
+   },
+   {
+    "id": "cmxlmt6hw000itqijjawz3f7a",
+    "actorId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlmt0g9000s9wijnl8w1t1h",
+    "details": {},
+    "createdAt": "2026-12-13T09:18:49.892+00:00"
+   },
+   {
+    "id": "cmxlmt6kq000jtqijlppxmhwq",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "818730ee-e540-429b-857c-bc48befbdd1f",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_login",
+     "targetUserId": "cmxlmt0g5000o9wijfj9f3tc4"
+    },
+    "createdAt": "2026-12-13T09:18:49.994+00:00"
+   },
+   {
+    "id": "cmxlmt6ks000ktqijdcgqga32",
+    "actorId": null,
+    "action": "achievement.awarded",
+    "entity": "AchievementAward",
+    "entityId": "d55ed839-1b46-45bc-aeca-e0f2903cda68",
+    "details": {
+     "source": "automatic",
+     "badgeCode": "first_steps",
+     "targetUserId": "cmxlmt0g5000o9wijfj9f3tc4"
+    },
+    "createdAt": "2026-12-13T09:18:49.996+00:00"
+   },
+   {
+    "id": "cmxlov69f00002fij3iu37de2",
+    "actorId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "action": "auth.code_sign_in",
+    "entity": "SignInCode",
+    "entityId": "cmxlmt0g9000s9wijnl8w1t1h",
+    "details": {},
+    "createdAt": "2026-12-13T10:16:22.131+00:00"
+   }
+  ],
+  "AwardMetadata": [
+   {
+    "transactionId": "cmxkbm8hh001dldijn33gt920",
+    "ruleId": "cmxkbm8dq0003ldijzcg234o4",
+    "ruleVersion": 1,
+    "activityId": "tura-planetariu-03"
+   },
+   {
+    "transactionId": "cmxkbm8hp001fldij8f4rpke5",
+    "ruleId": "cmxkbm8dj0001ldijffwozyj5",
+    "ruleVersion": 1,
+    "activityId": "rachete-apa-1"
+   },
+   {
+    "transactionId": "cmxkc304r00023nij3xic8zot",
+    "ruleId": "cmxkbm8de0000ldijneoogk7q",
+    "ruleVersion": 1,
+    "activityId": "e2e-mxkc2vd0-event"
+   },
+   {
+    "transactionId": "cmxkc308300063nijf404d3hl",
+    "ruleId": "cmxkbm8dj0001ldijffwozyj5",
+    "ruleVersion": 1,
+    "activityId": "e2e-mxkc2vd0-course"
+   }
+  ],
+  "Badge": [
+   {
+    "id": "cmxkbm8e60007ldij9e49gtpm",
+    "code": "first_event",
+    "ruleType": "FIRST_ACTIVITY",
+    "ruleParams": {
+     "source": "events"
+    },
+    "labelRo": "Primul eveniment",
+    "labelEn": "First event",
+    "descriptionRo": "Ai participat la primul tău eveniment ROSPIN.",
+    "descriptionEn": "You attended your first ROSPIN event."
+   },
+   {
+    "id": "cmxkbm8e90008ldij13hcrrkj",
+    "code": "three_courses",
+    "ruleType": "DISTINCT_ACTIVITIES",
+    "ruleParams": {
+     "count": 3,
+     "source": "courses"
+    },
+    "labelRo": "Trei cursuri",
+    "labelEn": "Three courses",
+    "descriptionRo": "Ai terminat trei cursuri diferite.",
+    "descriptionEn": "You completed three different courses."
+   }
+  ],
+  "Credential": [
+   {
+    "id": "cmxkc308700083nijx95j0889",
+    "userId": "seed_voluntar",
+    "milestoneLevelId": "cmxkbm8dz0005ldijut06m3zg",
+    "publicId": "uDoJBwZ-YS-va2F5Nf9NvA",
+    "issuedAt": "2026-12-12T11:30:46.37+00:00",
+    "issuedLevelNumber": 2,
+    "issuedLevelLabelRo": "Explorator",
+    "issuedLevelLabelEn": "Explorer",
+    "issuedThreshold": 100,
+    "issuer": "ROSPIN",
+    "revokedAt": null,
+    "triggeringTransactionId": "cmxkc308300063nijf404d3hl"
+   }
+  ],
+  "Event": [
+   {
+    "id": "cmxlgwcd8000240ij1qrwlnra",
+    "managerId": "cmxkf6ksk0003smij46bkumj4",
+    "title": "bhjn",
+    "description": "",
+    "branch": "CLUJ_NAPOCA",
+    "startsAt": "2026-12-13T06:33:00+00:00",
+    "endsAt": "2026-12-13T08:33:00+00:00",
+    "status": "SCHEDULED",
+    "createdAt": "2026-12-13T06:33:19.772+00:00",
+    "updatedAt": "2026-12-13T06:33:19.772+00:00"
+   }
+  ],
+  "EventAssignment": [
+   {
+    "id": "cmxlhav3b000640ijzj346vbo",
+    "eventId": "cmxlgwcd8000240ij1qrwlnra",
+    "userId": "seed_minor_17",
+    "tierId": "tier_standard",
+    "createdAt": "2026-12-13T06:44:37.223+00:00"
+   }
+  ],
+  "EventSettings": [
+   {
+    "id": "events",
+    "pointsPerHour": 60,
+    "maxBonusPoints": 200,
+    "managerDailyBonusCap": 1000,
+    "maxMultiplierBps": 30000,
+    "maxMultiplierHours": 24,
+    "updatedAt": "2026-12-12T12:38:09.62+00:00"
+   }
+  ],
+  "ImportanceTier": [
+   {
+    "id": "tier_critical",
+    "code": "critical",
+    "labelRo": "Esențial",
+    "labelEn": "Critical",
+    "multiplierBps": 20000,
+    "enabled": true,
+    "version": 1
+   },
+   {
+    "id": "tier_important",
+    "code": "important",
+    "labelRo": "Important",
+    "labelEn": "Important",
+    "multiplierBps": 15000,
+    "enabled": true,
+    "version": 1
+   },
+   {
+    "id": "tier_standard",
+    "code": "standard",
+    "labelRo": "Standard",
+    "labelEn": "Standard",
+    "multiplierBps": 10000,
+    "enabled": true,
+    "version": 1
+   }
+  ],
+  "Level": [
+   {
+    "id": "cmxkbm8dw0004ldijmrjida6h",
+    "number": 1,
+    "labelRo": "Cadet",
+    "labelEn": "Cadet",
+    "threshold": 0,
+    "credentialMilestone": false
+   },
+   {
+    "id": "cmxkbm8dz0005ldijut06m3zg",
+    "number": 2,
+    "labelRo": "Explorator",
+    "labelEn": "Explorer",
+    "threshold": 100,
+    "credentialMilestone": true
+   },
+   {
+    "id": "cmxkbm8e10006ldijxrbpoax7",
+    "number": 3,
+    "labelRo": "Navigator",
+    "labelEn": "Navigator",
+    "threshold": 225,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_10",
+    "number": 10,
+    "labelRo": "Nivel 10",
+    "labelEn": "Level 10",
+    "threshold": 1800,
+    "credentialMilestone": true
+   },
+   {
+    "id": "level_100",
+    "number": 100,
+    "labelRo": "Nivel 100",
+    "labelEn": "Level 100",
+    "threshold": 131175,
+    "credentialMilestone": true
+   },
+   {
+    "id": "level_11",
+    "number": 11,
+    "labelRo": "Nivel 11",
+    "labelEn": "Level 11",
+    "threshold": 2125,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_12",
+    "number": 12,
+    "labelRo": "Nivel 12",
+    "labelEn": "Level 12",
+    "threshold": 2475,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_13",
+    "number": 13,
+    "labelRo": "Nivel 13",
+    "labelEn": "Level 13",
+    "threshold": 2850,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_14",
+    "number": 14,
+    "labelRo": "Nivel 14",
+    "labelEn": "Level 14",
+    "threshold": 3250,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_15",
+    "number": 15,
+    "labelRo": "Nivel 15",
+    "labelEn": "Level 15",
+    "threshold": 3675,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_16",
+    "number": 16,
+    "labelRo": "Nivel 16",
+    "labelEn": "Level 16",
+    "threshold": 4125,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_17",
+    "number": 17,
+    "labelRo": "Nivel 17",
+    "labelEn": "Level 17",
+    "threshold": 4600,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_18",
+    "number": 18,
+    "labelRo": "Nivel 18",
+    "labelEn": "Level 18",
+    "threshold": 5100,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_19",
+    "number": 19,
+    "labelRo": "Nivel 19",
+    "labelEn": "Level 19",
+    "threshold": 5625,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_20",
+    "number": 20,
+    "labelRo": "Nivel 20",
+    "labelEn": "Level 20",
+    "threshold": 6175,
+    "credentialMilestone": true
+   },
+   {
+    "id": "level_21",
+    "number": 21,
+    "labelRo": "Nivel 21",
+    "labelEn": "Level 21",
+    "threshold": 6750,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_22",
+    "number": 22,
+    "labelRo": "Nivel 22",
+    "labelEn": "Level 22",
+    "threshold": 7350,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_23",
+    "number": 23,
+    "labelRo": "Nivel 23",
+    "labelEn": "Level 23",
+    "threshold": 7975,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_24",
+    "number": 24,
+    "labelRo": "Nivel 24",
+    "labelEn": "Level 24",
+    "threshold": 8625,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_25",
+    "number": 25,
+    "labelRo": "Nivel 25",
+    "labelEn": "Level 25",
+    "threshold": 9300,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_26",
+    "number": 26,
+    "labelRo": "Nivel 26",
+    "labelEn": "Level 26",
+    "threshold": 10000,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_27",
+    "number": 27,
+    "labelRo": "Nivel 27",
+    "labelEn": "Level 27",
+    "threshold": 10725,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_28",
+    "number": 28,
+    "labelRo": "Nivel 28",
+    "labelEn": "Level 28",
+    "threshold": 11475,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_29",
+    "number": 29,
+    "labelRo": "Nivel 29",
+    "labelEn": "Level 29",
+    "threshold": 12250,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_30",
+    "number": 30,
+    "labelRo": "Nivel 30",
+    "labelEn": "Level 30",
+    "threshold": 13050,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_31",
+    "number": 31,
+    "labelRo": "Nivel 31",
+    "labelEn": "Level 31",
+    "threshold": 13875,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_32",
+    "number": 32,
+    "labelRo": "Nivel 32",
+    "labelEn": "Level 32",
+    "threshold": 14725,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_33",
+    "number": 33,
+    "labelRo": "Nivel 33",
+    "labelEn": "Level 33",
+    "threshold": 15600,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_34",
+    "number": 34,
+    "labelRo": "Nivel 34",
+    "labelEn": "Level 34",
+    "threshold": 16500,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_35",
+    "number": 35,
+    "labelRo": "Nivel 35",
+    "labelEn": "Level 35",
+    "threshold": 17425,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_36",
+    "number": 36,
+    "labelRo": "Nivel 36",
+    "labelEn": "Level 36",
+    "threshold": 18375,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_37",
+    "number": 37,
+    "labelRo": "Nivel 37",
+    "labelEn": "Level 37",
+    "threshold": 19350,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_38",
+    "number": 38,
+    "labelRo": "Nivel 38",
+    "labelEn": "Level 38",
+    "threshold": 20350,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_39",
+    "number": 39,
+    "labelRo": "Nivel 39",
+    "labelEn": "Level 39",
+    "threshold": 21375,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_4",
+    "number": 4,
+    "labelRo": "Nivel 4",
+    "labelEn": "Level 4",
+    "threshold": 375,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_40",
+    "number": 40,
+    "labelRo": "Nivel 40",
+    "labelEn": "Level 40",
+    "threshold": 22425,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_41",
+    "number": 41,
+    "labelRo": "Nivel 41",
+    "labelEn": "Level 41",
+    "threshold": 23500,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_42",
+    "number": 42,
+    "labelRo": "Nivel 42",
+    "labelEn": "Level 42",
+    "threshold": 24600,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_43",
+    "number": 43,
+    "labelRo": "Nivel 43",
+    "labelEn": "Level 43",
+    "threshold": 25725,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_44",
+    "number": 44,
+    "labelRo": "Nivel 44",
+    "labelEn": "Level 44",
+    "threshold": 26875,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_45",
+    "number": 45,
+    "labelRo": "Nivel 45",
+    "labelEn": "Level 45",
+    "threshold": 28050,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_46",
+    "number": 46,
+    "labelRo": "Nivel 46",
+    "labelEn": "Level 46",
+    "threshold": 29250,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_47",
+    "number": 47,
+    "labelRo": "Nivel 47",
+    "labelEn": "Level 47",
+    "threshold": 30475,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_48",
+    "number": 48,
+    "labelRo": "Nivel 48",
+    "labelEn": "Level 48",
+    "threshold": 31725,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_49",
+    "number": 49,
+    "labelRo": "Nivel 49",
+    "labelEn": "Level 49",
+    "threshold": 33000,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_5",
+    "number": 5,
+    "labelRo": "Nivel 5",
+    "labelEn": "Level 5",
+    "threshold": 550,
+    "credentialMilestone": true
+   },
+   {
+    "id": "level_50",
+    "number": 50,
+    "labelRo": "Nivel 50",
+    "labelEn": "Level 50",
+    "threshold": 34300,
+    "credentialMilestone": true
+   },
+   {
+    "id": "level_51",
+    "number": 51,
+    "labelRo": "Nivel 51",
+    "labelEn": "Level 51",
+    "threshold": 35625,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_52",
+    "number": 52,
+    "labelRo": "Nivel 52",
+    "labelEn": "Level 52",
+    "threshold": 36975,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_53",
+    "number": 53,
+    "labelRo": "Nivel 53",
+    "labelEn": "Level 53",
+    "threshold": 38350,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_54",
+    "number": 54,
+    "labelRo": "Nivel 54",
+    "labelEn": "Level 54",
+    "threshold": 39750,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_55",
+    "number": 55,
+    "labelRo": "Nivel 55",
+    "labelEn": "Level 55",
+    "threshold": 41175,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_56",
+    "number": 56,
+    "labelRo": "Nivel 56",
+    "labelEn": "Level 56",
+    "threshold": 42625,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_57",
+    "number": 57,
+    "labelRo": "Nivel 57",
+    "labelEn": "Level 57",
+    "threshold": 44100,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_58",
+    "number": 58,
+    "labelRo": "Nivel 58",
+    "labelEn": "Level 58",
+    "threshold": 45600,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_59",
+    "number": 59,
+    "labelRo": "Nivel 59",
+    "labelEn": "Level 59",
+    "threshold": 47125,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_6",
+    "number": 6,
+    "labelRo": "Nivel 6",
+    "labelEn": "Level 6",
+    "threshold": 750,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_60",
+    "number": 60,
+    "labelRo": "Nivel 60",
+    "labelEn": "Level 60",
+    "threshold": 48675,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_61",
+    "number": 61,
+    "labelRo": "Nivel 61",
+    "labelEn": "Level 61",
+    "threshold": 50250,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_62",
+    "number": 62,
+    "labelRo": "Nivel 62",
+    "labelEn": "Level 62",
+    "threshold": 51850,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_63",
+    "number": 63,
+    "labelRo": "Nivel 63",
+    "labelEn": "Level 63",
+    "threshold": 53475,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_64",
+    "number": 64,
+    "labelRo": "Nivel 64",
+    "labelEn": "Level 64",
+    "threshold": 55125,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_65",
+    "number": 65,
+    "labelRo": "Nivel 65",
+    "labelEn": "Level 65",
+    "threshold": 56800,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_66",
+    "number": 66,
+    "labelRo": "Nivel 66",
+    "labelEn": "Level 66",
+    "threshold": 58500,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_67",
+    "number": 67,
+    "labelRo": "Nivel 67",
+    "labelEn": "Level 67",
+    "threshold": 60225,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_68",
+    "number": 68,
+    "labelRo": "Nivel 68",
+    "labelEn": "Level 68",
+    "threshold": 61975,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_69",
+    "number": 69,
+    "labelRo": "Nivel 69",
+    "labelEn": "Level 69",
+    "threshold": 63750,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_7",
+    "number": 7,
+    "labelRo": "Nivel 7",
+    "labelEn": "Level 7",
+    "threshold": 975,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_70",
+    "number": 70,
+    "labelRo": "Nivel 70",
+    "labelEn": "Level 70",
+    "threshold": 65550,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_71",
+    "number": 71,
+    "labelRo": "Nivel 71",
+    "labelEn": "Level 71",
+    "threshold": 67375,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_72",
+    "number": 72,
+    "labelRo": "Nivel 72",
+    "labelEn": "Level 72",
+    "threshold": 69225,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_73",
+    "number": 73,
+    "labelRo": "Nivel 73",
+    "labelEn": "Level 73",
+    "threshold": 71100,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_74",
+    "number": 74,
+    "labelRo": "Nivel 74",
+    "labelEn": "Level 74",
+    "threshold": 73000,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_75",
+    "number": 75,
+    "labelRo": "Nivel 75",
+    "labelEn": "Level 75",
+    "threshold": 74925,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_76",
+    "number": 76,
+    "labelRo": "Nivel 76",
+    "labelEn": "Level 76",
+    "threshold": 76875,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_77",
+    "number": 77,
+    "labelRo": "Nivel 77",
+    "labelEn": "Level 77",
+    "threshold": 78850,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_78",
+    "number": 78,
+    "labelRo": "Nivel 78",
+    "labelEn": "Level 78",
+    "threshold": 80850,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_79",
+    "number": 79,
+    "labelRo": "Nivel 79",
+    "labelEn": "Level 79",
+    "threshold": 82875,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_8",
+    "number": 8,
+    "labelRo": "Nivel 8",
+    "labelEn": "Level 8",
+    "threshold": 1225,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_80",
+    "number": 80,
+    "labelRo": "Nivel 80",
+    "labelEn": "Level 80",
+    "threshold": 84925,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_81",
+    "number": 81,
+    "labelRo": "Nivel 81",
+    "labelEn": "Level 81",
+    "threshold": 87000,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_82",
+    "number": 82,
+    "labelRo": "Nivel 82",
+    "labelEn": "Level 82",
+    "threshold": 89100,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_83",
+    "number": 83,
+    "labelRo": "Nivel 83",
+    "labelEn": "Level 83",
+    "threshold": 91225,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_84",
+    "number": 84,
+    "labelRo": "Nivel 84",
+    "labelEn": "Level 84",
+    "threshold": 93375,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_85",
+    "number": 85,
+    "labelRo": "Nivel 85",
+    "labelEn": "Level 85",
+    "threshold": 95550,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_86",
+    "number": 86,
+    "labelRo": "Nivel 86",
+    "labelEn": "Level 86",
+    "threshold": 97750,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_87",
+    "number": 87,
+    "labelRo": "Nivel 87",
+    "labelEn": "Level 87",
+    "threshold": 99975,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_88",
+    "number": 88,
+    "labelRo": "Nivel 88",
+    "labelEn": "Level 88",
+    "threshold": 102225,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_89",
+    "number": 89,
+    "labelRo": "Nivel 89",
+    "labelEn": "Level 89",
+    "threshold": 104500,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_9",
+    "number": 9,
+    "labelRo": "Nivel 9",
+    "labelEn": "Level 9",
+    "threshold": 1500,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_90",
+    "number": 90,
+    "labelRo": "Nivel 90",
+    "labelEn": "Level 90",
+    "threshold": 106800,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_91",
+    "number": 91,
+    "labelRo": "Nivel 91",
+    "labelEn": "Level 91",
+    "threshold": 109125,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_92",
+    "number": 92,
+    "labelRo": "Nivel 92",
+    "labelEn": "Level 92",
+    "threshold": 111475,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_93",
+    "number": 93,
+    "labelRo": "Nivel 93",
+    "labelEn": "Level 93",
+    "threshold": 113850,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_94",
+    "number": 94,
+    "labelRo": "Nivel 94",
+    "labelEn": "Level 94",
+    "threshold": 116250,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_95",
+    "number": 95,
+    "labelRo": "Nivel 95",
+    "labelEn": "Level 95",
+    "threshold": 118675,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_96",
+    "number": 96,
+    "labelRo": "Nivel 96",
+    "labelEn": "Level 96",
+    "threshold": 121125,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_97",
+    "number": 97,
+    "labelRo": "Nivel 97",
+    "labelEn": "Level 97",
+    "threshold": 123600,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_98",
+    "number": 98,
+    "labelRo": "Nivel 98",
+    "labelEn": "Level 98",
+    "threshold": 126100,
+    "credentialMilestone": false
+   },
+   {
+    "id": "level_99",
+    "number": 99,
+    "labelRo": "Nivel 99",
+    "labelEn": "Level 99",
+    "threshold": 128625,
+    "credentialMilestone": false
+   }
+  ],
+  "ManagerBonus": [],
+  "PointReversal": [
+   {
+    "id": "cmxkc30ii000b3nijtt7unqdp",
+    "originalTransactionId": "cmxkc304r00023nij3xic8zot",
+    "correctionTransactionId": "cmxkc30ih000a3nij6pif3i0w",
+    "reason": "E2E fictional correction",
+    "actorId": "seed_admin",
+    "createdAt": "2026-12-12T11:30:46.744+00:00"
+   }
+  ],
+  "PointRule": [
+   {
+    "id": "cmxkbm8de0000ldijneoogk7q",
+    "code": "event.checkin",
+    "source": "events",
+    "points": 40,
+    "enabled": true,
+    "dailyCap": null,
+    "version": 1,
+    "labelRo": "Check-in la eveniment",
+    "labelEn": "Event check-in",
+    "updatedAt": "2026-12-12T11:17:43.778+00:00",
+    "pricingMode": "FIXED"
+   },
+   {
+    "id": "cmxkbm8dj0001ldijffwozyj5",
+    "code": "course.completed",
+    "source": "courses",
+    "points": 30,
+    "enabled": true,
+    "dailyCap": null,
+    "version": 1,
+    "labelRo": "Curs terminat",
+    "labelEn": "Course completed",
+    "updatedAt": "2026-12-12T11:17:43.783+00:00",
+    "pricingMode": "FIXED"
+   },
+   {
+    "id": "cmxkbm8dn0002ldijoh0nnmtx",
+    "code": "game.result",
+    "source": "games",
+    "points": 30,
+    "enabled": true,
+    "dailyCap": null,
+    "version": 1,
+    "labelRo": "Rezultat validat la joc",
+    "labelEn": "Validated game result",
+    "updatedAt": "2026-12-12T11:17:43.787+00:00",
+    "pricingMode": "FIXED"
+   },
+   {
+    "id": "cmxkbm8dq0003ldijzcg234o4",
+    "code": "volunteering.shift",
+    "source": "volunteering",
+    "points": 50,
+    "enabled": true,
+    "dailyCap": null,
+    "version": 1,
+    "labelRo": "Tură de voluntariat",
+    "labelEn": "Volunteering shift",
+    "updatedAt": "2026-12-12T11:17:43.79+00:00",
+    "pricingMode": "FIXED"
+   },
+   {
+    "id": "rule_volunteering.bonus",
+    "code": "volunteering.bonus",
+    "source": "volunteering",
+    "points": 1,
+    "enabled": true,
+    "dailyCap": null,
+    "version": 1,
+    "labelRo": "Bonus de la manager",
+    "labelEn": "Manager bonus",
+    "updatedAt": "2026-12-12T12:38:09.624+00:00",
+    "pricingMode": "MANUAL"
+   },
+   {
+    "id": "rule_volunteering.hourly",
+    "code": "volunteering.hourly",
+    "source": "volunteering",
+    "points": 60,
+    "enabled": true,
+    "dailyCap": null,
+    "version": 1,
+    "labelRo": "Ore de voluntariat aprobate",
+    "labelEn": "Approved volunteer hours",
+    "updatedAt": "2026-12-12T12:38:09.624+00:00",
+    "pricingMode": "HOURLY"
+   }
+  ],
+  "PointTransaction": [
+   {
+    "id": "cmxkbm8hh001dldijn33gt920",
+    "userId": "seed_voluntar",
+    "points": 50,
+    "reason": "volunteering.shift",
+    "source": "volunteering",
+    "sourceId": "tura-planetariu-03",
+    "idempotencyKey": "volunteering:tura-planetariu-03:seed_voluntar",
+    "createdAt": "2026-12-12T11:17:43.925+00:00"
+   },
+   {
+    "id": "cmxkbm8hp001fldij8f4rpke5",
+    "userId": "seed_minor_17",
+    "points": 30,
+    "reason": "course.completed",
+    "source": "courses",
+    "sourceId": "rachete-apa-1",
+    "idempotencyKey": "course:rachete-apa-1:seed_minor_17",
+    "createdAt": "2026-12-12T11:17:43.932+00:00"
+   },
+   {
+    "id": "cmxkc304r00023nij3xic8zot",
+    "userId": "seed_voluntar",
+    "points": 40,
+    "reason": "event.checkin",
+    "source": "events",
+    "sourceId": "e2e-mxkc2vd0-event",
+    "idempotencyKey": "event:e2e-mxkc2vd0-event:seed_voluntar",
+    "createdAt": "2026-12-12T11:30:46.249+00:00"
+   },
+   {
+    "id": "cmxkc308300063nijf404d3hl",
+    "userId": "seed_voluntar",
+    "points": 30,
+    "reason": "course.completed",
+    "source": "courses",
+    "sourceId": "e2e-mxkc2vd0-course",
+    "idempotencyKey": "course:e2e-mxkc2vd0-course:seed_voluntar",
+    "createdAt": "2026-12-12T11:30:46.37+00:00"
+   },
+   {
+    "id": "cmxkc30ih000a3nij6pif3i0w",
+    "userId": "seed_voluntar",
+    "points": -40,
+    "reason": "points.reversal",
+    "source": "events",
+    "sourceId": "e2e-mxkc2vd0-event",
+    "idempotencyKey": "reversal:cmxkc304r00023nij3xic8zot:seed_voluntar",
+    "createdAt": "2026-12-12T11:30:46.744+00:00"
+   }
+  ],
+  "ProfileSettings": [
+   {
+    "userId": "cmxkf6ksk0003smij46bkumj4",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-12T13:01:29.575+00:00"
+   },
+   {
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-13T09:02:49.305+00:00"
+   },
+   {
+    "userId": "cmxlmt0ec00009wij2kip4u3r",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-13T09:18:41.992+00:00"
+   },
+   {
+    "userId": "cmxlmt0f500069wijc2zxlndx",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-13T09:18:42.018+00:00"
+   },
+   {
+    "userId": "cmxlmt0fi000c9wijp508ijk5",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-13T09:18:42.031+00:00"
+   },
+   {
+    "userId": "cmxlmt0fv000i9wijmqh59oh8",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-13T09:18:42.043+00:00"
+   },
+   {
+    "userId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-13T09:18:42.053+00:00"
+   },
+   {
+    "userId": "seed_admin",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-12T11:17:43.822+00:00"
+   },
+   {
+    "userId": "seed_coordonator",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-12T11:17:43.828+00:00"
+   },
+   {
+    "userId": "seed_editor_curs",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-12T11:17:43.844+00:00"
+   },
+   {
+    "userId": "seed_editor_stiri",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-12T11:17:43.85+00:00"
+   },
+   {
+    "userId": "seed_financiar",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-12T11:17:43.839+00:00"
+   },
+   {
+    "userId": "seed_manager",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-12T12:38:31.383+00:00"
+   },
+   {
+    "userId": "seed_minor_15",
+    "profilePublic": false,
+    "onboardingStatus": "BLOCKED_CONSENT",
+    "updatedAt": "2026-12-12T11:17:43.875+00:00"
+   },
+   {
+    "userId": "seed_minor_17",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-12T11:17:43.87+00:00"
+   },
+   {
+    "userId": "seed_responsabil",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-12T11:17:43.833+00:00"
+   },
+   {
+    "userId": "seed_staff",
+    "profilePublic": false,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-12T11:17:43.855+00:00"
+   },
+   {
+    "userId": "seed_voluntar",
+    "profilePublic": true,
+    "onboardingStatus": "ACTIVE",
+    "updatedAt": "2026-12-12T11:17:43.861+00:00"
+   }
+  ],
+  "SignInCode": [
+   {
+    "id": "cmxlm8lbi0004egijzsr8gkq5",
+    "codeHash": "69be7046572bffddbfa10dbab6ef2d706204c13a01949e296c3512c160c628a6",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:02:49.183+00:00",
+    "expiresAt": null,
+    "lastUsedAt": "2026-12-13T09:11:27.311+00:00",
+    "revokedAt": null
+   },
+   {
+    "id": "cmxlmt0ex00049wijdf9bvjoo",
+    "codeHash": "e827909025146ac5820a1641bca847d38f4836789e289a8085d08859b822bad4",
+    "userId": "cmxlmt0ec00009wij2kip4u3r",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:41.879+00:00",
+    "expiresAt": null,
+    "lastUsedAt": "2026-12-13T09:18:45.877+00:00",
+    "revokedAt": null
+   },
+   {
+    "id": "cmxlmt0fc000a9wijdix710i1",
+    "codeHash": "66d1feefd618fa5e67c4ea6f2ef37520e4e76efc994633f6fa8e781e318911b3",
+    "userId": "cmxlmt0f500069wijc2zxlndx",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.015+00:00",
+    "expiresAt": null,
+    "lastUsedAt": "2026-12-13T09:18:46.91+00:00",
+    "revokedAt": null
+   },
+   {
+    "id": "cmxlmt0fr000g9wij8nam5d4o",
+    "codeHash": "aed8aa05068e129c66f63fe619a50e2cf1fee0edd1b0f9cf0889fe6f72e8e417",
+    "userId": "cmxlmt0fi000c9wijp508ijk5",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.027+00:00",
+    "expiresAt": null,
+    "lastUsedAt": "2026-12-13T09:18:47.907+00:00",
+    "revokedAt": null
+   },
+   {
+    "id": "cmxlmt0fz000m9wij8dm9ymxg",
+    "codeHash": "5723d4093fcd23ccac14f88c970e987138f62bdcbc01eb32194628eb16be092d",
+    "userId": "cmxlmt0fv000i9wijmqh59oh8",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.041+00:00",
+    "expiresAt": null,
+    "lastUsedAt": "2026-12-13T09:18:48.892+00:00",
+    "revokedAt": null
+   },
+   {
+    "id": "cmxlmt0g9000s9wijnl8w1t1h",
+    "codeHash": "134005d9b83f532e48c6456770a0a7f95cb5588bac6526bd944701edc74df5b4",
+    "userId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.05+00:00",
+    "expiresAt": null,
+    "lastUsedAt": "2026-12-13T10:16:22.077+00:00",
+    "revokedAt": null
+   }
+  ],
+  "TimedMultiplier": [],
+  "User": [
+   {
+    "id": "cmxkf6ksk0003smij46bkumj4",
+    "email": "debug_account@rospin.local",
+    "name": "debug_account",
+    "birthDate": "1995-01-01",
+    "branch": null,
+    "createdAt": "2026-12-12T12:57:31.844+00:00"
+   },
+   {
+    "id": "cmxlm8lau0000egijxn2xi0ku",
+    "email": "tudor.test.202612130902@example.com",
+    "name": "Tudor Test (fictiv)",
+    "birthDate": "1999-08-21",
+    "branch": "CLUJ_NAPOCA",
+    "createdAt": "2026-12-13T09:02:49.183+00:00"
+   },
+   {
+    "id": "cmxlmt0ec00009wij2kip4u3r",
+    "email": "ana.ionescu.521879@example.com",
+    "name": "Ana Ionescu (fictiv)",
+    "birthDate": "2000-03-14",
+    "branch": "BUCURESTI",
+    "createdAt": "2026-12-13T09:18:41.879+00:00"
+   },
+   {
+    "id": "cmxlmt0f500069wijc2zxlndx",
+    "email": "mihai.popa.521879@example.com",
+    "name": "Mihai Popa (fictiv)",
+    "birthDate": "1997-11-02",
+    "branch": "CLUJ_NAPOCA",
+    "createdAt": "2026-12-13T09:18:42.015+00:00"
+   },
+   {
+    "id": "cmxlmt0fi000c9wijp508ijk5",
+    "email": "elena.dumitru.521879@example.com",
+    "name": "Elena Dumitru (fictiv)",
+    "birthDate": "2002-07-25",
+    "branch": "TIMISOARA",
+    "createdAt": "2026-12-13T09:18:42.027+00:00"
+   },
+   {
+    "id": "cmxlmt0fv000i9wijmqh59oh8",
+    "email": "andrei.stan.521879@example.com",
+    "name": "Andrei Stan (fictiv)",
+    "birthDate": "1999-01-30",
+    "branch": "PITESTI",
+    "createdAt": "2026-12-13T09:18:42.041+00:00"
+   },
+   {
+    "id": "cmxlmt0g5000o9wijfj9f3tc4",
+    "email": "ioana.marin.521879@example.com",
+    "name": "Ioana Marin (fictiv)",
+    "birthDate": "2004-09-09",
+    "branch": "BUZAU",
+    "createdAt": "2026-12-13T09:18:42.05+00:00"
+   },
+   {
+    "id": "seed_admin",
+    "email": "admin@example.com",
+    "name": "Ada Admin (fictiv)",
+    "birthDate": "1990-03-14",
+    "branch": "CLUJ_NAPOCA",
+    "createdAt": "2026-12-12T11:17:43.818+00:00"
+   },
+   {
+    "id": "seed_coordonator",
+    "email": "coordonator@example.com",
+    "name": "Codrin Coordonator (fictiv)",
+    "birthDate": "1988-07-02",
+    "branch": "CLUJ_NAPOCA",
+    "createdAt": "2026-12-12T11:17:43.826+00:00"
+   },
+   {
+    "id": "seed_editor_curs",
+    "email": "editor.curs@example.com",
+    "name": "Elena Editor Curs (fictiv)",
+    "birthDate": "1995-05-30",
+    "branch": "TIMISOARA",
+    "createdAt": "2026-12-12T11:17:43.842+00:00"
+   },
+   {
+    "id": "seed_editor_stiri",
+    "email": "editor.stiri@example.com",
+    "name": "Ștefan Editor Știri (fictiv)",
+    "birthDate": "1993-09-12",
+    "branch": "PITESTI",
+    "createdAt": "2026-12-12T11:17:43.848+00:00"
+   },
+   {
+    "id": "seed_financiar",
+    "email": "financiar@example.com",
+    "name": "Filip Financiar (fictiv)",
+    "birthDate": "1985-01-09",
+    "branch": "BUCURESTI",
+    "createdAt": "2026-12-12T11:17:43.837+00:00"
+   },
+   {
+    "id": "seed_manager",
+    "email": "manager@example.com",
+    "name": "Mihai Manager (fictiv)",
+    "birthDate": "1994-06-10",
+    "branch": "CLUJ_NAPOCA",
+    "createdAt": "2026-12-12T12:38:31.378+00:00"
+   },
+   {
+    "id": "seed_minor_15",
+    "email": "minor15@example.com",
+    "name": "Matei Minor 15 (fictiv)",
+    "birthDate": "2011-11-02",
+    "branch": "BUZAU",
+    "createdAt": "2026-12-12T11:17:43.874+00:00"
+   },
+   {
+    "id": "seed_minor_17",
+    "email": "minor17@example.com",
+    "name": "Mara Minoră 17 (fictiv)",
+    "birthDate": "2009-11-02",
+    "branch": "TIMISOARA",
+    "createdAt": "2026-12-12T11:17:43.87+00:00"
+   },
+   {
+    "id": "seed_responsabil",
+    "email": "responsabil@example.com",
+    "name": "Raluca Responsabil (fictiv)",
+    "birthDate": "1992-11-20",
+    "branch": "BUCURESTI",
+    "createdAt": "2026-12-12T11:17:43.832+00:00"
+   },
+   {
+    "id": "seed_staff",
+    "email": "staff@example.com",
+    "name": "Sorina Staff Eveniment (fictiv)",
+    "birthDate": "1999-12-01",
+    "branch": "BUZAU",
+    "createdAt": "2026-12-12T11:17:43.854+00:00"
+   },
+   {
+    "id": "seed_voluntar",
+    "email": "voluntar@example.com",
+    "name": "Victor Voluntar (fictiv)",
+    "birthDate": "2001-04-18",
+    "branch": "CLUJ_NAPOCA",
+    "createdAt": "2026-12-12T11:17:43.859+00:00"
+   }
+  ],
+  "UserBadge": [
+   {
+    "id": "cmxkc305100043nijm6uvrco9",
+    "userId": "seed_voluntar",
+    "badgeId": "cmxkbm8e60007ldij9e49gtpm",
+    "issuedAt": "2026-12-12T11:30:46.249+00:00",
+    "triggeringTransactionId": "cmxkc304r00023nij3xic8zot"
+   }
+  ],
+  "UserLoginDay": [
+   {
+    "userId": "cmxkf6ksk0003smij46bkumj4",
+    "day": "2026-12-12",
+    "morning": false,
+    "evening": true
+   },
+   {
+    "userId": "cmxkf6ksk0003smij46bkumj4",
+    "day": "2026-12-13",
+    "morning": true,
+    "evening": false
+   },
+   {
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "day": "2026-12-13",
+    "morning": true,
+    "evening": false
+   },
+   {
+    "userId": "cmxlmt0ec00009wij2kip4u3r",
+    "day": "2026-12-13",
+    "morning": true,
+    "evening": false
+   },
+   {
+    "userId": "cmxlmt0f500069wijc2zxlndx",
+    "day": "2026-12-13",
+    "morning": true,
+    "evening": false
+   },
+   {
+    "userId": "cmxlmt0fi000c9wijp508ijk5",
+    "day": "2026-12-13",
+    "morning": true,
+    "evening": false
+   },
+   {
+    "userId": "cmxlmt0fv000i9wijmqh59oh8",
+    "day": "2026-12-13",
+    "morning": true,
+    "evening": false
+   },
+   {
+    "userId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "day": "2026-12-13",
+    "morning": true,
+    "evening": false
+   }
+  ],
+  "UserRole": [
+   {
+    "id": "cmxkbm8ej0009ldijsapvobcz",
+    "userId": "seed_admin",
+    "role": "ADMIN",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8el000aldijodxv3b3c",
+    "userId": "seed_admin",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8er000cldijpgfuxlif",
+    "userId": "seed_coordonator",
+    "role": "COORDONATOR_FILIALA",
+    "branch": "CLUJ_NAPOCA"
+   },
+   {
+    "id": "cmxkbm8er000dldijaccojmm3",
+    "userId": "seed_coordonator",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8ex000fldij6tgcceuk",
+    "userId": "seed_responsabil",
+    "role": "RESPONSABIL_VOLUNTARI",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8ex000gldij3uxleb3o",
+    "userId": "seed_responsabil",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8f2000ildijdcir17ri",
+    "userId": "seed_financiar",
+    "role": "FINANCIAR",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8f2000jldijcqkxw9zt",
+    "userId": "seed_financiar",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8f7000lldijh1zk1lty",
+    "userId": "seed_editor_curs",
+    "role": "EDITOR_CURS",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8f8000mldijruicxipr",
+    "userId": "seed_editor_curs",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8fd000oldij0niy58ip",
+    "userId": "seed_editor_stiri",
+    "role": "EDITOR_STIRI",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8fd000pldijs9osgqwd",
+    "userId": "seed_editor_stiri",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8fi000rldij6gnbbwms",
+    "userId": "seed_staff",
+    "role": "STAFF_EVENIMENT",
+    "branch": "BUZAU"
+   },
+   {
+    "id": "cmxkbm8fj000sldijerpyd3q7",
+    "userId": "seed_staff",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8fo000uldij4cx2ywzn",
+    "userId": "seed_voluntar",
+    "role": "VOLUNTAR",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8fp000vldijug1tmbk8",
+    "userId": "seed_voluntar",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8fy000zldijvnj471hu",
+    "userId": "seed_minor_17",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkbm8g30011ldiji2i23g2y",
+    "userId": "seed_minor_15",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkei4t000006zijov0et28k",
+    "userId": "seed_manager",
+    "role": "EVENT_MANAGER",
+    "branch": null
+   },
+   {
+    "id": "cmxkei4t100016zijnvmg0759",
+    "userId": "seed_manager",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkfbo890006smijc1cad03e",
+    "userId": "cmxkf6ksk0003smij46bkumj4",
+    "role": "PARTICIPANT",
+    "branch": null
+   },
+   {
+    "id": "cmxkfsytf000024ijgk66s8oy",
+    "userId": "cmxkf6ksk0003smij46bkumj4",
+    "role": "ADMIN",
+    "branch": null
+   },
+   {
+    "id": "cmxlm8laz0001egijtxekz3zz",
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "role": "VOLUNTAR",
+    "branch": "CLUJ_NAPOCA"
+   },
+   {
+    "id": "cmxlmt0ei00019wijqoeu7zjy",
+    "userId": "cmxlmt0ec00009wij2kip4u3r",
+    "role": "VOLUNTAR",
+    "branch": "BUCURESTI"
+   },
+   {
+    "id": "cmxlmt0f700079wijrhrmn29p",
+    "userId": "cmxlmt0f500069wijc2zxlndx",
+    "role": "VOLUNTAR",
+    "branch": "CLUJ_NAPOCA"
+   },
+   {
+    "id": "cmxlmt0fk000d9wijjaauiw2m",
+    "userId": "cmxlmt0fi000c9wijp508ijk5",
+    "role": "VOLUNTAR",
+    "branch": "TIMISOARA"
+   },
+   {
+    "id": "cmxlmt0fw000j9wijt8591ukx",
+    "userId": "cmxlmt0fv000i9wijmqh59oh8",
+    "role": "VOLUNTAR",
+    "branch": "PITESTI"
+   },
+   {
+    "id": "cmxlmt0g6000p9wij58srtbjc",
+    "userId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "role": "VOLUNTAR",
+    "branch": "BUZAU"
+   }
+  ],
+  "VolunteerContact": [
+   {
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "phone": "+40700000321",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:02:49.183+00:00",
+    "updatedAt": "2026-12-13T09:02:49.309+00:00"
+   },
+   {
+    "userId": "cmxlmt0ec00009wij2kip4u3r",
+    "phone": "+40700000400",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:41.879+00:00",
+    "updatedAt": "2026-12-13T09:18:41.995+00:00"
+   },
+   {
+    "userId": "cmxlmt0f500069wijc2zxlndx",
+    "phone": "+40700000411",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.015+00:00",
+    "updatedAt": "2026-12-13T09:18:42.019+00:00"
+   },
+   {
+    "userId": "cmxlmt0fi000c9wijp508ijk5",
+    "phone": "+40700000422",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.027+00:00",
+    "updatedAt": "2026-12-13T09:18:42.033+00:00"
+   },
+   {
+    "userId": "cmxlmt0fv000i9wijmqh59oh8",
+    "phone": "+40700000433",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.041+00:00",
+    "updatedAt": "2026-12-13T09:18:42.044+00:00"
+   },
+   {
+    "userId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "phone": "+40700000444",
+    "createdById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.05+00:00",
+    "updatedAt": "2026-12-13T09:18:42.055+00:00"
+   }
+  ],
+  "VolunteerPersonalData": [
+   {
+    "userId": "cmxlm8lau0000egijxn2xi0ku",
+    "cnpIndex": "UcxXZJowFFkoOLwpErmEWWpNH-XjjdcYxo_QiPiYIZ0",
+    "cnp": "pd1.pPc2Xp5kTZkawPja.-Q0AMcyTiXYYPAxKTQ._NQCQgc3gPG1JT6zY2p--g",
+    "idCard": "pd1.YKIVFq7Xi83OFnvC.Vjozm-z-tQI.nD51BnlkXKAjiknjgt-L9A",
+    "address": "pd1.UQe74_mtiri7-2BM.U5Q5Oo9pCkLybpkmnHN_F2ExBA-L_mDaBdQjpA5cywn2UI80jZiCEjbUpUm-.880ItOpfdNqjswka6OfMNA",
+    "iban": "pd1.g2RWa5f9TNX9BzZl.FXAp3Gbd9Z2aPEawGmyV2UOJSz22wiy1.YEClSm-_iYCcN3QkMzEimg",
+    "createdById": "seed_manager",
+    "updatedById": "seed_manager",
+    "createdAt": "2026-12-13T09:02:49.183+00:00",
+    "updatedAt": "2026-12-13T09:02:49.183+00:00"
+   },
+   {
+    "userId": "cmxlmt0ec00009wij2kip4u3r",
+    "cnpIndex": "PP18ivDe1IgJAMyRMaKcwlGYgZU1qea56eAtQAQOzjM",
+    "cnp": "pd1.KK5mZyJyC_Xwre3J.eYp60AkZtdJaT5j-Eg.yRKjgFW1f44dF2qIQv7hFQ",
+    "idCard": "pd1.YFTiZyvh5mfacgCD.uvaZ747QBuI.zYWpSSMl6YfbMjTzdIXaMw",
+    "address": "pd1.lciWv5_nB4KT9Sht.zXRAGRvuz52Cm7sTThyQgjtHbnpmkSIfgnlvh_LupK3ewwdp6_saa8Aw5Q.XWe35GozFu7Blwhfj3zrpA",
+    "iban": "pd1.p9igzlHOsPZCc46R.F5OvHlV44yB9VFwsTzTmtL1yFD2Rd-8K.Btutc7CKsyZLjH2qCPiOVA",
+    "createdById": "seed_manager",
+    "updatedById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:41.879+00:00",
+    "updatedAt": "2026-12-13T09:18:41.879+00:00"
+   },
+   {
+    "userId": "cmxlmt0f500069wijc2zxlndx",
+    "cnpIndex": "-L3Z-IfPC8jivqw4VhmiHG7FzllsLMtu-tH_wRKHiC8",
+    "cnp": "pd1.EZsJNktgGAml5g_p.8Kt8sjaie9_4rNghdA.ZIQmIV6eOi6O3VBsMr4P-Q",
+    "idCard": "pd1.8X0hWv-uB988nBha.crmQzXRkd08.w84ibZtNf_-5oQMPpXoPEA",
+    "address": "pd1.rZGw4HbJ0Gz5VFxm.PcT2zTXws4UVQLM3EJzZFPHjqyuBBhWEzp9m0Lg2CL6oebC3MiMK4TNhVdXdVKLwEpk.fP81K18sohgIYnRWRDqxQQ",
+    "iban": "pd1.KXDUUa9i4rE7QGkX.jX0sfbb7pjmSwmFX_pjeCaugdIl7YVj2.wVEkOXlvznqttKVy0hKcvA",
+    "createdById": "seed_manager",
+    "updatedById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.015+00:00",
+    "updatedAt": "2026-12-13T09:18:42.015+00:00"
+   },
+   {
+    "userId": "cmxlmt0fi000c9wijp508ijk5",
+    "cnpIndex": "ISYiCs_U73nw4d4xgTnv-ozsmQo4DI1QFweEb2fNzSk",
+    "cnp": "pd1.2a4Nyen9gTB_54-c.n6ez3fIz-nF6Y4Sqcw.9qabaLM9MXmQmJVKajlyaA",
+    "idCard": "pd1.81ihIOKIGFivkqL9.FOzDJtvEaWQ.QPxyFdnBK6K3kFONiw-KNA",
+    "address": "pd1.sHZ32vXRs9g41FkZ.ULmdcF2UEALYPyhbbc5wBpNA083uU5GJyiIFLA3n0DHWdHGVvabQBJPZJj_rTw.8MW_nbVSNdpVJDA6dt5Lmw",
+    "iban": "pd1.VivI8IR-g1elj8F4.8DZ2MRTtsmTEfTCVZjNsa50c7bzKrAz6.hXeQ2oKBmQbxEQiYWlMmjA",
+    "createdById": "seed_manager",
+    "updatedById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.027+00:00",
+    "updatedAt": "2026-12-13T09:18:42.027+00:00"
+   },
+   {
+    "userId": "cmxlmt0fv000i9wijmqh59oh8",
+    "cnpIndex": "Vx5BM0iI8zP3YefYpmeoO4ykQcV0WVjMH3odGVB-9bg",
+    "cnp": "pd1.QACaJxb467YlD6ND.HAp3EFUfsxAlVWmZgQ.eotyLcJEiIqlZQXsRw1QuA",
+    "idCard": "pd1.S7rcQ4F9zwtSB_LQ.7YMbVVxrhH8.KwGC5UCoNH8FA4eLOkFKjg",
+    "address": "pd1.ooTqmk4-XS2qC465.9vmrwctg4qgubGv0MA1wxRHqt9Aqg6nGxykGb3P_bkJH4DrcURawW78G7GI.ot4cTImBwOyOR3jyYElgJA",
+    "iban": "pd1.NXe4VQumcz7Vpetz.vWLDuS2LZNj7NZ2fSMFGmc5YFq_wsPh4.5L5ytvvWBxCqkJYd9CI2cg",
+    "createdById": "seed_manager",
+    "updatedById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.041+00:00",
+    "updatedAt": "2026-12-13T09:18:42.041+00:00"
+   },
+   {
+    "userId": "cmxlmt0g5000o9wijfj9f3tc4",
+    "cnpIndex": "wzS34Pm8Pfo3xwJO-1Xz2teER6ucREgejXz-Q0BCzoA",
+    "cnp": "pd1.NrJBgDrYsSIkXaeN.3toOxavdthlpzWLcmA._4pUGe_CSz9aBHSNlXGaHw",
+    "idCard": "pd1.Y33pKYQYIPyFqFLe.lOmQp6jPH4I.n5Vg5Bl1f_5wNX-a6uzDDg",
+    "address": "pd1.roFsZfSedzh6OAAd.61pH6_YCrJru2C6rV-owKMI-LZbwIvB6mjw_exvoiZ1pM4wGYxNI.S_9JZZNPIln8a-T0-a5ejw",
+    "iban": "pd1.5KKWhICcBfF3zGuP.O9blI5x1p2sKf9cqmoj9Nu8u7noyyaG7.U4UKVTHFfkzuKEdIeecOfQ",
+    "createdById": "seed_manager",
+    "updatedById": "seed_manager",
+    "createdAt": "2026-12-13T09:18:42.05+00:00",
+    "updatedAt": "2026-12-13T09:18:42.05+00:00"
+   }
+  ],
+  "VolunteerTimeEntry": []
+ }
+}

@@ -22,6 +22,8 @@
     "db:bootstrap": "tsx scripts/db-bootstrap.ts",
     "db:migrate": "tsx scripts/db-migrate.ts",
     "db:seed": "tsx --conditions=react-server prisma/seed.ts",
+    "db:export": "tsx scripts/demo-data.ts export",
+    "db:import": "tsx scripts/demo-data.ts import",
     "postinstall": "prisma generate",
     "admin:grant": "tsx scripts/provision-admin.ts",
     "volunteers:demo": "tsx --conditions=react-server scripts/demo-volunteers.ts",

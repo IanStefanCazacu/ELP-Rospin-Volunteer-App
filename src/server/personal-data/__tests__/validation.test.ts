@@ -72,3 +72,20 @@ describe('encryption', () => {
     } finally { process.env.PERSONAL_DATA_KEY = saved; }
   });
 });
+
+describe('public demo key', () => {
+  it('works on localhost / the local network, refuses a public https address', async () => {
+    const { readFileSync } = await import('node:fs');
+    const demo = readFileSync(new URL('../../../../.env.example', import.meta.url), 'utf8').match(/^PERSONAL_DATA_KEY="([0-9a-f]{64})"/m)![1];
+    const saved = { key: process.env.PERSONAL_DATA_KEY, origin: process.env.APP_ORIGIN };
+    try {
+      process.env.PERSONAL_DATA_KEY = demo;
+      process.env.APP_ORIGIN = 'http://localhost:3000';
+      expect(decryptField('u', 'cnp', encryptField('u', 'cnp', 'x'))).toBe('x');
+      process.env.APP_ORIGIN = 'https://blueline.rospin.org';
+      expect(() => encryptField('u', 'cnp', 'x')).toThrow(/public demo key/);
+      process.env.PERSONAL_DATA_KEY = saved.key; // any other key is fine online
+      expect(decryptField('u', 'cnp', encryptField('u', 'cnp', 'x'))).toBe('x');
+    } finally { process.env.PERSONAL_DATA_KEY = saved.key; process.env.APP_ORIGIN = saved.origin; }
+  });
+});
