@@ -309,7 +309,7 @@ Requested capabilities:
 
 Confirmed policy and implementation choices:
 
-- A manager may have any number of scheduled events, with no more than two overlapping at an instant; adjacent end/start times do not overlap. Include completed historical schedules and exclude cancelled schedules.
+- A manager may have any number of scheduled events, including any number running at the same time (the earlier two-overlapping-events limit was removed on 2026-12-13 at the product owner's request).
 - Importance uses admin-configured point multipliers; initial tiers are Standard ×1, Important ×1.5, Critical ×2. Global base rate starts at 60 points/hour, adjustable by ADMIN from 1 to 60.
 - Daily time is capped at sixteen elapsed hours across every event in Europe/Bucharest. Pending and approved entries reserve the budget, overlaps/future/out-of-event work are rejected, and a single submission is also bounded to sixteen hours. Rejection releases pending time; a ledger reversal does not release approved time.
 - Volunteers submit completed intervals; the event manager approves or rejects with a reason. Submission snapshots pricing and award computation. Approval commits work review, ledger, achievements and audit together.
@@ -336,7 +336,7 @@ Extension agent dispatch (supersedes the original lane file allocation only for 
 | B | Pricing-mode extension, scoped manager authorization and bonus service, ledger/approval atomicity tests |
 | C | Manager dashboard, event volunteer assignments, importance controls, time and bonus forms, RO/EN and browser flows |
 
-Freeze A/B's shared transaction interface and file ownership before dispatch. Gate the work with tests for simultaneous attempts to exceed two events; unauthorized cross-manager access; duplicate/overlapping/cross-midnight time; global daily limits; historical weighting; bonus budget races; approval/bonus rollback on audit failure; and retained LinkedIn/privacy/credential behavior.
+Freeze A/B's shared transaction interface and file ownership before dispatch. Gate the work with tests for unauthorized cross-manager access; duplicate/overlapping/cross-midnight time; global daily limits; historical weighting; bonus budget races; approval/bonus rollback on audit failure; and retained LinkedIn/privacy/credential behavior.
 
 Acceptance evidence is recorded in the implementation handoff after final integrated checks; do not infer real provider login success from test-only seeded sessions. See README for the operational manager/volunteer flow and scoring configuration.
 

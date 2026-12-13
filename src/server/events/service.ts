@@ -1,7 +1,6 @@
 import 'server-only';
 import {
   DomainError, isGlobalAdmin, createEventInput, eventStatusInput, assignVolunteerInput,
-  MAX_CONCURRENT_MANAGER_EVENTS,
   type ActorContext, type CreateEventInput, type EventStatusInput, type AssignVolunteerInput,
   type EventsPageDTO, type EventDetailDTO, type EventSummaryDTO, type EventUserOptionDTO,
 } from '../../contracts/index.ts';
@@ -9,7 +8,7 @@ import type { Db, Tx } from '../db.ts';
 import { writeAudit } from '../audit.ts';
 import { lockActiveUser } from '../points/ledger.ts';
 import { activeActor, canCreateEvent, canManageEvent, requireManagedEvent, transaction } from './access.ts';
-import { assertInterval, maxConcurrency } from './policy.ts';
+import { assertInterval } from './policy.ts';
 import { codeEligible } from '../volunteers/eligibility.ts';
 import { settingsDTO, summaryDTO, tierDTO, timeDTO } from './dto.ts';
 import { readEventSettings } from './settings.ts';
@@ -84,13 +83,7 @@ export async function createEvent(db: Db, actorOrNull: ActorContext | null, raw:
     throw new DomainError('FORBIDDEN', 'manager grant does not cover this branch');
   }
   return transaction(db, async (tx) => {
-    // Serialize every schedule write for this manager, including the empty-schedule case.
-    await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtextextended(${`event-schedule:${actor.userId}`}, 0))`;
-    const existing = await tx.event.findMany({ where: { managerId: actor.userId, status: { not: 'CANCELLED' },
-      startsAt: { lt: interval.endsAt }, endsAt: { gt: interval.startsAt } }, select: { startsAt: true, endsAt: true } });
-    if (maxConcurrency([...existing, interval]) > MAX_CONCURRENT_MANAGER_EVENTS) {
-      throw new DomainError('EVENT_LIMIT_EXCEEDED', 'a manager can run at most two concurrent events');
-    }
+    // No limit on how many events a manager runs at the same time (decided 2026-12-13).
     const event = await tx.event.create({ data: { ...input, ...interval, branch, managerId: actor.userId }, include: summaryInclude });
     await writeAudit(tx, { actorId: actor.userId, action: 'event.created', entity: 'Event', entityId: event.id,
       details: { startsAt: input.startsAt, endsAt: input.endsAt, branch } });

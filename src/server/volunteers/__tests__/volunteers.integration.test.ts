@@ -27,7 +27,7 @@ async function codeOf(p: Promise<unknown>) {
   return 'resolved';
 }
 let day = 0;
-/** A separate day per event, so the two-concurrent-events limit never applies here. */
+/** A separate day per event, so the events in these tests never overlap. */
 const event = () => { const d = String(++day).padStart(2, '0'); return createEvent(db.prisma, mgr, {
   title: 'Fictional ROSPIN event', description: '', branch: null, startsAt: `2027-01-${d}T08:00:00Z`, endsAt: `2027-01-${d}T16:00:00Z`,
 }); };

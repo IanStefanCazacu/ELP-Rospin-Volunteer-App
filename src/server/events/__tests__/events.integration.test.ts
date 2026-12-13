@@ -37,19 +37,16 @@ const work = (assignmentId: string, start = '2026-01-15T08:00:00Z', end = '2026-
   assignmentId, requestId: requestId(), startsAt: start, endsAt: end,
 });
 
-test('three concurrent event creations admit exactly two; cancelled schedule frees a slot', async () => {
+test('no limit on simultaneous events: five concurrent creations for one manager all succeed', async () => {
   const m = await manager();
-  const results = await Promise.allSettled(Array.from({ length: 3 }, () => createEvent(db.prisma, m, eventInput())));
-  const success = results.filter((r) => r.status === 'fulfilled');
-  expect(success).toHaveLength(2);
-  const failure = results.find((r) => r.status === 'rejected') as PromiseRejectedResult;
-  expect(failure.reason).toMatchObject({ code: 'EVENT_LIMIT_EXCEEDED' });
-  const first = (success[0] as PromiseFulfilledResult<{ id: string }>).value;
+  const results = await Promise.allSettled(Array.from({ length: 5 }, () => createEvent(db.prisma, m, eventInput())));
+  expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(5);
+  const first = (results[0] as PromiseFulfilledResult<{ id: string }>).value;
   await setEventStatus(db.prisma, m, { eventId: first.id, status: 'CANCELLED' });
   expect((await createEvent(db.prisma, m, eventInput())).status).toBe('SCHEDULED');
 });
 
-test('one long event plus successive touching short events is valid concurrency two', async () => {
+test('one long event plus successive touching short events', async () => {
   const m = await manager();
   await createEvent(db.prisma, m, eventInput('2026-01-15T08:00:00Z', '2026-01-15T18:00:00Z'));
   await createEvent(db.prisma, m, eventInput('2026-01-15T09:00:00Z', '2026-01-15T12:00:00Z'));

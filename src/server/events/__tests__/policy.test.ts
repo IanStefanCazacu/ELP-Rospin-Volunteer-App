@@ -1,17 +1,8 @@
 import { test, expect } from 'vitest';
-import { maxConcurrency } from '../policy.ts';
 import { assertTimeBudget, assertTimeInput, splitBusinessDays } from '../../volunteering/time-policy.ts';
 import { priceTime } from '../../volunteering/pricing.ts';
 
 const interval = (start: string, end: string) => ({ startsAt: new Date(start), endsAt: new Date(end) });
-
-test('half-open sweep allows staggered overlaps and boundaries, detects a true third event', () => {
-  const long = interval('2026-01-01T08:00Z', '2026-01-01T18:00Z');
-  const first = interval('2026-01-01T09:00Z', '2026-01-01T12:00Z');
-  const second = interval('2026-01-01T12:00Z', '2026-01-01T16:00Z');
-  expect(maxConcurrency([long, first, second])).toBe(2);
-  expect(maxConcurrency([long, first, interval('2026-01-01T11:59Z', '2026-01-01T16:00Z')])).toBe(3);
-});
 
 test('daily budget counts all events in Bucharest rather than UTC and rejects time overlap', () => {
   const existing = [interval('2026-01-01T06:00Z', '2026-01-01T21:00Z')];

@@ -1,5 +1,5 @@
 import type { EventSettingsDTO, EventSummaryDTO, ImportanceTierDTO, TimeEntryDTO, ActorContext } from '../../contracts/index.ts';
-import { MAX_CONCURRENT_MANAGER_EVENTS, MAX_DAILY_VOLUNTEER_MINUTES } from '../../contracts/index.ts';
+import { MAX_DAILY_VOLUNTEER_MINUTES } from '../../contracts/index.ts';
 import { canManageEvent } from './access.ts';
 
 export const tierDTO = (tier: ImportanceTierDTO): ImportanceTierDTO => ({
@@ -14,7 +14,7 @@ export const settingsDTO = (settings: {
   pointsPerHour: settings.pointsPerHour, maxBonusPoints: settings.maxBonusPoints,
   managerDailyBonusCap: settings.managerDailyBonusCap, maxMultiplierBps: settings.maxMultiplierBps,
   maxMultiplierHours: settings.maxMultiplierHours,
-  maxDailyMinutes: MAX_DAILY_VOLUNTEER_MINUTES, maxConcurrentEvents: MAX_CONCURRENT_MANAGER_EVENTS,
+  maxDailyMinutes: MAX_DAILY_VOLUNTEER_MINUTES,
 });
 
 export function timeDTO(entry: {

@@ -1,7 +1,6 @@
 import { z } from 'zod';
 
 export const MAX_DAILY_VOLUNTEER_MINUTES = 16 * 60;
-export const MAX_CONCURRENT_MANAGER_EVENTS = 2;
 export const BASIS_POINTS = 10_000;
 export const HOURLY_RULE_CODE = 'volunteering.hourly';
 export const BONUS_RULE_CODE = 'volunteering.bonus';
@@ -69,7 +68,7 @@ export interface ImportanceTierDTO {
   id: string; code: string; labelRo: string; labelEn: string;
   multiplierBps: number; enabled: boolean; version: number;
 }
-export interface EventSettingsDTO extends EventSettingsInput { maxDailyMinutes: number; maxConcurrentEvents: number }
+export interface EventSettingsDTO extends EventSettingsInput { maxDailyMinutes: number }
 export interface EventSummaryDTO {
   id: string; title: string; description: string; managerId: string; managerName: string;
   branch: string | null; startsAt: string; endsAt: string;
