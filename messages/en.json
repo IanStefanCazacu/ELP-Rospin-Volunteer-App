@@ -1,12 +1,13 @@
 {
   "meta": {
-    "title": "ROSPIN · Points and levels",
+    "title": "Space Race",
     "description": "Points, levels, badges and credentials for ROSPIN members."
   },
   "common": {
     "skipToContent": "Skip to main content",
     "brand": "ROSPIN",
-    "tagline": "Points and levels",
+    "appName": "Space Race",
+    "tagline": "ROSPIN points & levels",
     "signOut": "Sign out",
     "save": "Save",
     "saving": "Saving…",
@@ -298,7 +299,6 @@
   },
   "events": {
     "title": "Events and volunteering",
-    "intro": "Your managed events and volunteer assignments. Only approved worked time earns points.",
     "empty": "No events or assignments yet.",
     "create": "Create an event",
     "eventTitle": "Event title",
@@ -321,7 +321,6 @@
     "schedule": "{start} – {end}",
     "assignments": "Volunteers",
     "myAssignments": "Your assignments",
-    "limitNote": "Volunteers may record at most 16 hours per day across all events.",
     "tier": "Importance tier",
     "choose": "Choose…",
     "noAssignments": "No volunteers assigned yet.",

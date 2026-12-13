@@ -17,7 +17,7 @@ export default async function EventDetailPage({ params, searchParams }: { params
     <Link href="/events">← {t('events.title')}</Link><h1>{event.title}</h1><span className="tag">{t(`events.${event.status}`)}</span>
     {event.description && <p style={{ whiteSpace: 'pre-wrap' }}>{event.description}</p>}
     <dl className="details"><dt>{t('events.manager')}</dt><dd>{event.managerName}</dd><dt>{t('events.startsAt')}</dt><dd>{formatDateTime(event.startsAt, locale)}</dd><dt>{t('events.endsAt')}</dt><dd>{formatDateTime(event.endsAt, locale)}</dd></dl>
-    <p className="muted small">{t('events.timeZone')}</p><p className="alert alert--info">{t('events.limitNote')}</p>
+    <p className="muted small">{t('events.timeZone')}</p>
     {event.canManage && open && isNew && <p className="alert alert--success" role="status">{t('events.newEventVolunteers')}</p>}
     {event.canManage && open && <section className="card stack" data-testid="add-volunteer-section" aria-labelledby="add-volunteers-heading">
       <h2 id="add-volunteers-heading">{t('events.addVolunteers')}</h2>

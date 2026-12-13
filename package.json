@@ -2,7 +2,7 @@
   "name": "rospin-points-levels",
   "version": "0.1.0",
   "private": true,
-  "description": "ROSPIN Platform – Module 6: points, levels, badges and verifiable credentials",
+  "description": "ROSPIN Platform \u2013 Module 6: points, levels, badges and verifiable credentials",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -25,7 +25,8 @@
     "admin:grant": "tsx scripts/provision-admin.ts",
     "setup": "scripts/setup.sh",
     "demo": "scripts/setup.sh && next dev",
-    "test:e2e": "scripts/e2e.sh"
+    "test:e2e": "scripts/e2e.sh",
+    "test:mobile": "scripts/e2e.sh --project=phone-small --project=phone-iphone --project=phone-android"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",

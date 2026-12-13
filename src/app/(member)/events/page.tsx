@@ -13,7 +13,7 @@ export default async function EventsPage() {
   if (!result.ok) { redirectForSessionCode(result.code); return <ErrorState code={result.code} t={t} retryHref="/events" />; }
   const data = result.data;
   return <div className="stack">
-    <h1>{t('events.title')}</h1><p className="muted">{t('events.intro')}</p><p className="alert alert--info">{t('events.limitNote')}</p>
+    <h1>{t('events.title')}</h1>
     {data.canCreate && <section className="card stack"><h2>{t('events.create')}</h2><CreateEventForm /></section>}
     {data.ownAssignments.length > 0 && <section className="card stack"><h2>{t('events.myAssignments')}</h2><ul className="plain-list">{data.ownAssignments.map((a) => <li key={a.id}><Link href={`/events/${a.eventId}`}>{a.eventTitle}</Link><p className="muted small">{t('events.tierRate', { tier: pickLocalized(a.tier, 'label', locale), multiplier: a.tier.multiplierBps / 10000 })}</p></li>)}</ul></section>}
     {data.events.length === 0 ? <p>{t('events.empty')}</p> : <div className="grid">{data.events.map((event) => <article className="card stack" key={event.id}>

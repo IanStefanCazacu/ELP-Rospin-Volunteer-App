@@ -12,7 +12,13 @@ export default defineConfig({
   workers: 1,
   reporter: [['list']],
   use: { baseURL, trace: 'retain-on-failure' },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], baseURL } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], baseURL }, testIgnore: /mobile\.spec\.ts/ },
+    // Phone layouts (Chromium emulation: viewport, touch, pixel ratio, mobile user agent). `npm run test:mobile`.
+    { name: 'phone-small', use: { ...devices['iPhone SE'], browserName: 'chromium', baseURL }, testMatch: /mobile\.spec\.ts/ },
+    { name: 'phone-iphone', use: { ...devices['iPhone 13'], browserName: 'chromium', baseURL }, testMatch: /mobile\.spec\.ts/ },
+    { name: 'phone-android', use: { ...devices['Pixel 7'], baseURL }, testMatch: /mobile\.spec\.ts/ },
+  ],
   webServer: {
     command: `npx next start -p ${port}`,
     url: `${baseURL}/sign-in`,

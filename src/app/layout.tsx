@@ -6,6 +6,7 @@ import './globals.css';
 import { getT, messagesFor } from '../i18n/server.ts';
 import { IntlProvider } from '../components/IntlProvider.tsx';
 import { LanguageSwitch } from '../components/LanguageSwitch.tsx';
+import { SpaceRaceLogo } from '../components/SpaceRaceLogo.tsx';
 
 const montserrat = Montserrat({
   subsets: ['latin', 'latin-ext'],
@@ -18,11 +19,11 @@ const montserrat = Montserrat({
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getT();
   return {
-    title: { default: t('meta.title'), template: `%s · ${t('common.brand')}` },
+    title: { default: t('meta.title'), template: `%s · ${t('common.appName')}` },
     description: t('meta.description'),
     icons: {
-      icon: '/brand/rospin-mark.png',
-      apple: '/brand/rospin-mark.png',
+      icon: '/brand/space-race-mark.svg',
+      apple: '/brand/space-race-mark.svg',
     },
   };
 }
@@ -38,14 +39,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <a className="skip-link" href="#main">{t('common.skipToContent')}</a>
         <header className="site-header">
           <div className="site-header__inner">
-            <Link href="/" className="brand" aria-label={`${t('common.brand')} — ${t('common.tagline')}`}>
-              <img
-                src="/brand/rospin-logo-white.png"
-                alt="ROSPIN"
-                className="brand__logo"
-                width={150}
-                height={45}
-              />
+            <Link href="/" className="brand" aria-label={`${t('common.appName')} — ${t('common.tagline')}`}>
+              <SpaceRaceLogo />
               <span className="brand__divider" aria-hidden="true" />
               <span className="brand__tagline">{t('common.tagline')}</span>
             </Link>

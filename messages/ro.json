@@ -1,12 +1,13 @@
 {
   "meta": {
-    "title": "ROSPIN · Puncte și niveluri",
+    "title": "Space Race",
     "description": "Puncte, niveluri, insigne și credențiale pentru membrii ROSPIN."
   },
   "common": {
     "skipToContent": "Sari la conținutul principal",
     "brand": "ROSPIN",
-    "tagline": "Puncte și niveluri",
+    "appName": "Space Race",
+    "tagline": "Puncte și niveluri ROSPIN",
     "signOut": "Deconectare",
     "save": "Salvează",
     "saving": "Se salvează…",
@@ -298,7 +299,6 @@
   },
   "events": {
     "title": "Evenimente și voluntariat",
-    "intro": "Evenimentele administrate și sarcinile tale de voluntariat. Doar timpul lucrat aprobat aduce puncte.",
     "empty": "Nu există încă evenimente sau sarcini.",
     "create": "Creează un eveniment",
     "eventTitle": "Titlul evenimentului",
@@ -321,7 +321,6 @@
     "schedule": "{start} – {end}",
     "assignments": "Voluntari",
     "myAssignments": "Sarcinile tale",
-    "limitNote": "Voluntarii pot înregistra cel mult 16 ore pe zi cumulat pentru toate evenimentele.",
     "tier": "Treaptă de importanță",
     "choose": "Alege…",
     "noAssignments": "Nu există încă voluntari atribuiți.",
