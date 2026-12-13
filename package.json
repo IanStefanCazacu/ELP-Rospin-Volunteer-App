@@ -24,6 +24,7 @@
     "db:seed": "tsx --conditions=react-server prisma/seed.ts",
     "postinstall": "prisma generate",
     "admin:grant": "tsx scripts/provision-admin.ts",
+    "volunteers:demo": "tsx --conditions=react-server scripts/demo-volunteers.ts",
     "setup": "tsx scripts/setup.ts",
     "demo": "tsx scripts/setup.ts && tsx scripts/check-port.ts && next dev",
     "test:e2e": "tsx scripts/e2e.ts",

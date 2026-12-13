@@ -42,6 +42,7 @@ still work.
 | `npx playwright install chromium` | One-time download of the browser used by the browser tests |
 | `npm run typecheck` | TypeScript |
 | `npm run admin:grant -- --email <address>` | Grants global ADMIN to one existing account (see **Admin access**) |
+| `npm run volunteers:demo [-- <count>]` | Creates fictional volunteer accounts (default 5) on this machine's database and prints their **sign-in codes**. Codes exist only in the database they were made in: each computer needs its own |
 
 After pulling changes from teammates: `npm install` (if `package.json` changed), `npm run db:migrate`,
 and `npm run setup` once if `.env` has no `PERSONAL_DATA_KEY` yet (it only adds what is missing).
