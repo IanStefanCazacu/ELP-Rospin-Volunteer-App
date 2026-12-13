@@ -57,6 +57,8 @@ export type ActionResult<T> = { ok: true; data: T } | { ok: false; code: DomainE
 
 export const BUSINESS_TIMEZONE = 'Europe/Bucharest';
 export const CREDENTIAL_ISSUER = 'ROSPIN';
+/** The web app's name (header, page titles, LinkedIn badge titles). */
+export const APP_NAME = 'BlueLine';
 /** Mirrors the CHECK constraint in prisma/migrations/0002_ledger_guards. */
 export const MAX_ABS_POINTS = 10_000;
 /** 16 random bytes, base64url (128 bits). Mirrors the Credential_publicId_format CHECK. */

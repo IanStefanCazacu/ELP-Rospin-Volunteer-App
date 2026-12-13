@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Space Race",
+    "title": "BlueLine",
     "description": "Puncte, niveluri, insigne și credențiale pentru membrii ROSPIN."
   },
   "common": {
     "skipToContent": "Sari la conținutul principal",
     "brand": "ROSPIN",
-    "appName": "Space Race",
+    "appName": "BlueLine",
     "tagline": "Puncte și niveluri ROSPIN",
     "signOut": "Deconectare",
     "save": "Salvează",
@@ -486,6 +486,7 @@
     "openOnLinkedIn": "Deschide pe LinkedIn",
     "openOnLinkedInNamed": "Deschide LinkedIn pentru „{name}”",
     "opened": "Deschis",
-    "note": "LinkedIn se deschide cu detaliile completate; tu le confirmi și le salvezi pe LinkedIn. ROSPIN nu publică nimic în numele tău."
+    "note": "LinkedIn se deschide cu detaliile completate; tu le confirmi și le salvezi pe LinkedIn. ROSPIN nu publică nimic în numele tău.",
+    "localWarning": "Mod de test: această copie BlueLine rulează pe o adresă locală (de exemplu localhost), așa că linkul de confirmare adăugat pe LinkedIn se deschide doar pe acest calculator. Oricine altcineva dă clic primește o eroare. Folosește-l ca să încerci funcția, dar nu păstra aceste intrări pe un profil LinkedIn real. Linkurile funcționează după ce BlueLine este online, la o adresă https publică."
   }
 }

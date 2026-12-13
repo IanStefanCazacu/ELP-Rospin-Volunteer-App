@@ -69,6 +69,7 @@ export function BadgeLinkedInPanel({ data, returnPath }: { data: OwnShareableBad
   const singleUrl = single ? safeLinkedIn(single.addToProfileUrl) : null;
   return (
     <div className="stack" data-testid="badge-share">
+      {!data.linksArePublic && <p className="alert alert--warning" role="note" data-testid="badge-share-local">{t('localWarning')}</p>}
       {!data.profilePublic && <p className="alert" data-testid="badge-share-private">{t('privateWarning')}</p>}
 
       <div className="stack">

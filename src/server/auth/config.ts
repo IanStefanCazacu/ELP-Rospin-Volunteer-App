@@ -43,6 +43,26 @@ export function requireAppOrigin(): string {
   return o;
 }
 
+/**
+ * Whether links built from APP_ORIGIN (verification pages added to LinkedIn) can be opened by other
+ * people: https on a public host. False for localhost, loopback, *.local and private-network
+ * addresses — those only work on the machine or network running the app.
+ */
+export function linksArePublic(origin: string | null = appOrigin()): boolean {
+  if (!origin) return false;
+  const u = new URL(origin);
+  if (u.protocol !== 'https:') return false;
+  const h = u.hostname.replace(/^\[|\]$/g, '').toLowerCase();
+  if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h === '::1' || h === '0.0.0.0') return false;
+  const v4 = h.match(/^(\d+)\.(\d+)\.\d+\.\d+$/);
+  if (v4) {
+    const [a, b] = [Number(v4[1]), Number(v4[2])];
+    if (a === 127 || a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31) || (a === 169 && b === 254)) return false;
+  }
+  if (/^f[cd][0-9a-f]{2}:/.test(h) || h.startsWith('fe80:')) return false;
+  return true;
+}
+
 /** Secure cookies (and the __Host- prefix) whenever the application origin is https. */
 export function useSecureCookies(): boolean {
   return appOrigin()?.startsWith('https:') ?? false;

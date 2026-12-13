@@ -1,12 +1,12 @@
 {
   "meta": {
-    "title": "Space Race",
+    "title": "BlueLine",
     "description": "Points, levels, badges and credentials for ROSPIN members."
   },
   "common": {
     "skipToContent": "Skip to main content",
     "brand": "ROSPIN",
-    "appName": "Space Race",
+    "appName": "BlueLine",
     "tagline": "ROSPIN points & levels",
     "signOut": "Sign out",
     "save": "Save",
@@ -486,6 +486,7 @@
     "openOnLinkedIn": "Open on LinkedIn",
     "openOnLinkedInNamed": "Open LinkedIn for “{name}”",
     "opened": "Opened",
-    "note": "LinkedIn opens with the details filled in; you confirm and save them on LinkedIn. ROSPIN does not post anything for you."
+    "note": "LinkedIn opens with the details filled in; you confirm and save them on LinkedIn. ROSPIN does not post anything for you.",
+    "localWarning": "Test mode: this copy of BlueLine runs on a local address (for example localhost), so the confirmation link added to LinkedIn only opens on this computer. Anyone else who clicks it gets an error. Use this to try the feature, but don’t keep these entries on a real LinkedIn profile. The links work once BlueLine is online at a public https address."
   }
 }

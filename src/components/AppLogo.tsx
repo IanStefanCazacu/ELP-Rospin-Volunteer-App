@@ -1,10 +1,12 @@
-/** Space Race logo: the mark (planet, orbit and a racing comet) and the wordmark in the site font. */
-export function SpaceRaceLogo({ size = 40 }: { size?: number }) {
+import { APP_NAME } from '../contracts/index.ts';
+
+/** BlueLine logo: the mark (planet, blue orbit line and a comet) and the wordmark in the site font. */
+export function AppLogo({ size = 40 }: { size?: number }) {
   return (
-    <span className="space-race-logo">
-      <img src="/brand/space-race-mark.svg" alt="" aria-hidden="true" width={size} height={size} className="space-race-logo__mark" />
-      <span className="space-race-logo__word" aria-hidden="true">
-        SPACE <span className="space-race-logo__accent">RACE</span>
+    <span className="app-logo" title={APP_NAME}>
+      <img src="/brand/app-mark.svg" alt="" aria-hidden="true" width={size} height={size} className="app-logo__mark" />
+      <span className="app-logo__word" aria-hidden="true">
+        <span className="app-logo__accent">BLUE</span>LINE
       </span>
     </span>
   );

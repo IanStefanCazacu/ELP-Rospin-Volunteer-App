@@ -1984,23 +1984,23 @@ a.ranking__name:hover { text-decoration: underline; }
 .tier-form__row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
 .tier-form__row select { flex: 1 1 14rem; width: auto; }
 
-/* Space Race logo (header) */
-.space-race-logo { display: inline-flex; align-items: center; gap: .6rem; }
-.space-race-logo__mark { display: block; border-radius: 10px; box-shadow: 0 0 18px rgba(20, 180, 228, .18); }
-.space-race-logo__word { font-weight: 800; font-size: 1.15rem; letter-spacing: .14em; color: var(--c-white); white-space: nowrap; line-height: 1; }
-.space-race-logo__accent { color: var(--c-yellow); text-shadow: 0 0 14px rgba(255, 209, 45, .35); }
+/* App logo (header) */
+.app-logo { display: inline-flex; align-items: center; gap: .6rem; }
+.app-logo__mark { display: block; border-radius: 10px; box-shadow: 0 0 18px rgba(20, 180, 228, .18); }
+.app-logo__word { font-weight: 800; font-size: 1.15rem; letter-spacing: .14em; color: var(--c-white); white-space: nowrap; line-height: 1; }
+.app-logo__accent { color: var(--c-blue); text-shadow: 0 0 14px rgba(20, 180, 228, .45); }
 @media (prefers-reduced-motion: no-preference) {
-  .brand:hover .space-race-logo__mark { transform: rotate(-8deg) scale(1.05); transition: transform 300ms var(--ease-spring, ease-out); }
+  .brand:hover .app-logo__mark { transform: rotate(-8deg) scale(1.05); transition: transform 300ms var(--ease-spring, ease-out); }
 }
 /* Phones: logo and RO/EN on one row so the pinned header stays short; "Language" stays the switch's accessible name. */
 @media (max-width: 480px) {
   .site-header__inner { flex-wrap: nowrap; gap: .5rem; padding-top: .6rem; padding-bottom: .6rem; }
-  .space-race-logo { gap: .45rem; }
-  .space-race-logo__mark { width: 32px; height: 32px; border-radius: 8px; }
-  .space-race-logo__word { font-size: 1rem; letter-spacing: .1em; }
+  .app-logo { gap: .45rem; }
+  .app-logo__mark { width: 32px; height: 32px; border-radius: 8px; }
+  .app-logo__word { font-size: 1rem; letter-spacing: .1em; }
   .lang-switch__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
-@media (max-width: 340px) { .space-race-logo__word { font-size: .9rem; letter-spacing: .06em; } }
+@media (max-width: 340px) { .app-logo__word { font-size: .9rem; letter-spacing: .06em; } }
 
 /* Event page: collapsible volunteer list */
 .volunteer-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }

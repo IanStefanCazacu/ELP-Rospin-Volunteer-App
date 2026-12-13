@@ -8,17 +8,21 @@ import 'server-only';
  * verification page. That page follows the credential rules: only for ACTIVE members with a
  * public profile, and unknown/hidden/revoked look identical (null).
  */
-import { CREDENTIAL_ISSUER, DomainError, type ActorContext } from '../../contracts/index.ts';
+import { APP_NAME, CREDENTIAL_ISSUER, DomainError, type ActorContext } from '../../contracts/index.ts';
 import type { Db } from '../db.ts';
 import { assertActor } from '../auth/session-store.ts';
-import { requireAppOrigin } from '../auth/config.ts';
+import { linksArePublic, requireAppOrigin } from '../auth/config.ts';
 import { isWellFormedPublicId, newPublicId } from './credentials.ts';
 import { issueDateOf } from '../privacy/credentials.ts';
 
 export interface ShareableBadgeDTO {
   awardId: string; code: string; nameRo: string; nameEn: string; icon: string; rarity: string; awardedAt: string;
 }
-export interface OwnShareableBadgesDTO { badges: ShareableBadgeDTO[]; hasLinkedIn: boolean; profilePublic: boolean }
+export interface OwnShareableBadgesDTO {
+  badges: ShareableBadgeDTO[]; hasLinkedIn: boolean; profilePublic: boolean;
+  /** False while the app runs on localhost / a private address: the verification links only work there. */
+  linksArePublic: boolean;
+}
 export interface BadgeLinkedInDTO {
   awardId: string; name: string; organization: string; issueDate: string;
   credentialId: string; credentialUrl: string; addToProfileUrl: string;
@@ -30,8 +34,8 @@ export interface PublicBadgeDTO {
 
 export const badgeVerifyPathFor = (publicId: string) => `/verify/badge/${publicId}`;
 export const badgeTitles = (nameRo: string, nameEn: string) => ({
-  titleRo: `${CREDENTIAL_ISSUER} – Insignă: ${nameRo}`,
-  titleEn: `${CREDENTIAL_ISSUER} – Badge: ${nameEn}`,
+  titleRo: `${CREDENTIAL_ISSUER} – ${APP_NAME} Insignă: ${nameRo}`,
+  titleEn: `${CREDENTIAL_ISSUER} – ${APP_NAME} Badge: ${nameEn}`,
 });
 
 const AWARD_ID = /^[A-Za-z0-9_-]{1,64}$/;
@@ -52,6 +56,7 @@ export async function listOwnShareableBadges(db: Db, actorOrNull: ActorContext |
   return {
     hasLinkedIn: linked,
     profilePublic: settings?.profilePublic ?? false,
+    linksArePublic: linksArePublic(),
     badges: awards.map((a) => ({
       awardId: a.id, code: a.badge.code, nameRo: a.badge.nameRo, nameEn: a.badge.nameEn,
       icon: a.badge.icon, rarity: a.badge.rarity, awardedAt: a.awardedAt.toISOString(),

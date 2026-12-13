@@ -31,6 +31,7 @@ import * as rewards from './events/rewards.ts';
 import * as volunteers from './volunteers/service.ts';
 import * as leaderboard from './leaderboard/service.ts';
 import * as badgeSharing from './achievements/sharing.ts';
+import * as authConfig from './auth/config.ts';
 import type { LeaderboardDTO, MemberProfileDTO } from '../contracts/leaderboard.ts';
 import type {
   CreateEventInput, EventStatusInput, AssignVolunteerInput, SubmitTimeInput, ReviewTimeInput,
@@ -88,9 +89,12 @@ export async function prepareLinkedInCredential(id: string): Promise<LinkedInFie
   return credentials.prepareLinkedInCredential(prisma, await actor(), id);
 }
 /** Public: no session needed. Null for unknown, malformed, revoked and hidden alike. */
+/** False while APP_ORIGIN is localhost / a private address: links added to LinkedIn only work locally. */
+export function linksArePublic(): boolean { return authConfig.linksArePublic(); }
+
 // ---- sharing badges to LinkedIn (same model as level credentials)
 export async function getOwnShareableBadges(): Promise<badgeSharing.OwnShareableBadgesDTO> {
-  if (await debug.isDebugMode()) return { badges: [], hasLinkedIn: false, profilePublic: false };
+  if (await debug.isDebugMode()) return { badges: [], hasLinkedIn: false, profilePublic: false, linksArePublic: false };
   return badgeSharing.listOwnShareableBadges(prisma, await actor());
 }
 export async function prepareLinkedInBadges(input: { all?: boolean; awardIds?: string[] }): Promise<badgeSharing.BadgeLinkedInDTO[]> {

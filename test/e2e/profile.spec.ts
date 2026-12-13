@@ -17,6 +17,8 @@ test('Profile tab: add one chosen badge or all badges to LinkedIn; each links to
   await expect(page.getByRole('heading', { name: 'Privacy' })).toBeVisible();
 
   const panel = page.getByTestId('badge-share');
+  // The tests run on localhost: the page says the LinkedIn links only work on this computer.
+  await expect(panel.getByTestId('badge-share-local')).toContainText('only opens on this computer');
   await expect(panel.getByTestId('badge-share-one')).toBeDisabled(); // choose a badge first
   const select = panel.getByLabel('Badge', { exact: true });
   const firstOption = select.locator('option').nth(1);
@@ -28,7 +30,7 @@ test('Profile tab: add one chosen badge or all badges to LinkedIn; each links to
   await tab.waitForURL(/^https:\/\/www\.linkedin\.com\/profile\/add\?/);
   const added = new URL(tab.url());
   expect(`${added.origin}${added.pathname}`).toBe('https://www.linkedin.com/profile/add');
-  expect(added.searchParams.get('name')).toMatch(/^ROSPIN – Insignă: /);
+  expect(added.searchParams.get('name')).toMatch(/^ROSPIN – BlueLine Insignă: /);
   await tab.close();
   await expect(panel.getByRole('status').first()).toContainText(`LinkedIn opened in a new tab for “${badgeName}”`);
 

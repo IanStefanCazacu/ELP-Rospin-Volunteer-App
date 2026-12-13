@@ -6,7 +6,7 @@ import './globals.css';
 import { getT, messagesFor } from '../i18n/server.ts';
 import { IntlProvider } from '../components/IntlProvider.tsx';
 import { LanguageSwitch } from '../components/LanguageSwitch.tsx';
-import { SpaceRaceLogo } from '../components/SpaceRaceLogo.tsx';
+import { AppLogo } from '../components/AppLogo.tsx';
 
 const montserrat = Montserrat({
   subsets: ['latin', 'latin-ext'],
@@ -22,8 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t('meta.title'), template: `%s · ${t('common.appName')}` },
     description: t('meta.description'),
     icons: {
-      icon: '/brand/space-race-mark.svg',
-      apple: '/brand/space-race-mark.svg',
+      icon: '/brand/app-mark.svg',
+      apple: '/brand/app-mark.svg',
     },
   };
 }
@@ -40,7 +40,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <header className="site-header">
           <div className="site-header__inner">
             <Link href="/" className="brand" aria-label={`${t('common.appName')} — ${t('common.tagline')}`}>
-              <SpaceRaceLogo />
+              <AppLogo />
               <span className="brand__divider" aria-hidden="true" />
               <span className="brand__tagline">{t('common.tagline')}</span>
             </Link>

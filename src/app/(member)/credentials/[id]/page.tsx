@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getPrivateCredential } from '../../../../server/api.ts';
+import { getPrivateCredential, linksArePublic } from '../../../../server/api.ts';
 import { getT } from '../../../../i18n/server.ts';
 import { load, redirectForSessionCode } from '../../../_lib/load.ts';
 import { ErrorState } from '../../../../components/ErrorState.tsx';
@@ -69,6 +69,7 @@ export default async function CredentialPage({ params, searchParams }: {
         <section className="card stack" aria-labelledby="share-heading">
           <h2 id="share-heading">{t('credential.shareHeading')}</h2>
           <LinkResultNotice result={link} t={t} />
+          {!linksArePublic() && <p className="alert alert--warning" role="note" data-testid="credential-share-local">{t('badgeShare.localWarning')}</p>}
           <CredentialSharePanel credentialId={c.id} initialState={state} returnPath={credentialReturnPath(c.id)} />
           <p className="muted small">{t('credential.privacyNote')}</p>
         </section>

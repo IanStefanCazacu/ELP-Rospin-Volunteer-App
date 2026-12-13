@@ -29,7 +29,7 @@ async function checkFits(page: Page, name: string) {
     return { scroll: document.documentElement.scrollWidth - width, wide };
   });
   expect(overflow, `${name} must not scroll sideways`).toEqual({ scroll: 0, wide: [] });
-  await expect(page.locator('.space-race-logo')).toBeVisible();
+  await expect(page.locator('.app-logo')).toBeVisible();
   // The pinned header stays one short row on phones.
   expect((await page.locator('.site-header').boundingBox())!.height).toBeLessThanOrEqual(64);
   await expect(page.getByRole('form', { name: 'Language' })).toBeVisible();

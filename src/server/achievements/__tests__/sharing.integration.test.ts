@@ -39,7 +39,7 @@ describe('badges on LinkedIn', () => {
     const url = new URL(one.addToProfileUrl);
     expect(`${url.origin}${url.pathname}`).toBe('https://www.linkedin.com/profile/add');
     expect(url.searchParams.get('startTask')).toBe('CERTIFICATION_NAME');
-    expect(url.searchParams.get('name')).toMatch(/^ROSPIN – Insignă: /);
+    expect(url.searchParams.get('name')).toMatch(/^ROSPIN – BlueLine Insignă: /);
     expect(url.searchParams.get('certUrl')).toBe(one.credentialUrl);
 
     const all = await prepareLinkedInBadges(db.prisma, u, { all: true });
