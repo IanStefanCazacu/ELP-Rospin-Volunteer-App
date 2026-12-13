@@ -7,6 +7,50 @@ levels issue a credential with a public verification page and LinkedIn "Add to p
 
 > Test data only. Every seeded person is fictional (`@example.com`). Do not load real personal data.
 
+## Commands to run, step by step
+
+Same commands on Windows (PowerShell), macOS and Linux. Run them in the project folder.
+
+**First time on a computer** (needs Node 22+ and PostgreSQL 14+ or Docker installed, see below):
+```bash
+git clone https://github.com/IanStefanCazacu/ELP-Rospin-Volunteer-App.git
+cd ELP-Rospin-Volunteer-App
+npm install
+npm run setup                     # .env, database on port 54329, tables, fictional seed
+npm run db:import -- --replace    # the team's test accounts, events and sign-in codes
+npm run dev                       # then open http://localhost:3000
+```
+
+**Every day** (also after restarting the computer):
+```bash
+npm run dev                       # starts the database too if it is stopped
+```
+Stop the app with **Ctrl+C**.
+
+**After pulling teammates' changes:**
+```bash
+git pull origin main              # "local changes would be overwritten"? run git stash first
+npm install
+npm run db:migrate
+npm run dev
+```
+To also take the latest shared test data (this **replaces** your local database):
+`npm run db:import -- --replace`.
+
+**Sharing your test data with the team:**
+```bash
+npm run db:export                 # fictional accounts only; real accounts are left out
+git add prisma/demo-data/data.json
+git commit -m "Update shared test data"
+git push
+```
+
+**Sign in:** `http://localhost:3000/sign-in` → "Sign-in code", with a volunteer's code (from the
+manager who created the account, or `npm run volunteers:demo` for new fictional ones). Google and
+LinkedIn need OAuth apps (see **OAuth setup**).
+
+If the page does not load, see **"Connection reset"** below.
+
 ## Quick start (one command)
 
 Requirements: **Node 22+** (tested on 22.23.3, see `.nvmrc`; Node 24 also works), and either
@@ -22,22 +66,20 @@ npm run demo        # creates .env, starts Postgres, creates roles, migrates, se
 
 Open http://localhost:3000. `npm run demo` is safe to re-run: the seed never overwrites existing rows.
 
-Signing in needs Google and/or LinkedIn OAuth apps (see **OAuth setup** below). Without them the
-sign-in page shows "provider not configured"; the public verification page and all automated tests
-still work.
+Volunteers sign in with a personal code; Google and LinkedIn sign-in need OAuth apps (see **OAuth
+setup** below). Without them those two buttons show "provider not configured"; code sign-in, the
+public verification page and all automated tests still work.
 
 | Command | What it does |
 | --- | --- |
 | `npm run setup` | `.env` (if missing) → `PERSONAL_DATA_KEY` (if missing) → PostgreSQL (one already reachable at `DATABASE_ADMIN_URL`, else docker compose, else a local cluster in `./.pgdata`) → roles → migrations → seed |
 | `npm run demo` | `setup`, then `next dev` |
-| `npm run dev` | Only the Next.js dev server on http://localhost:3000 (database already set up) |
-| `npm run db:local` | Starts the project's local PostgreSQL (`./.pgdata`, port 54329) when not using Docker, e.g. after a reboot (`npm run demo` does this too). Stop it with `npx tsx scripts/pg-local.ts stop` |
+| `npm run dev` | The Next.js dev server on http://localhost:3000 (database already set up; starts it if stopped, warns if port 3000 is taken) |
+| `npm run db:local` | Only starts the project's local PostgreSQL (`./.pgdata`, port 54329); the commands above do this themselves. Stop it with `npx tsx scripts/pg-local.ts stop` |
 | `npm run db:migrate` | Applies new migrations and refreshes the runtime role's permissions. **Run it after every `git pull`** that adds a folder in `prisma/migrations/` |
 | `npm run db:seed` | Adds the fictional seed data (never overwrites existing rows) |
 | `npm run db:export` | Writes this database's **test data** to `prisma/demo-data/data.json` (commit it): every fictional account with its events, points, badges, sign-in codes and encrypted identity data. Real accounts (Google/LinkedIn sign-in or a non-test e-mail), their data, sessions and sign-in links are left out; the export fails if any would remain |
 | `npm run db:import -- --replace` | **Replaces** this machine's database with `prisma/demo-data/data.json`, so another computer has the same accounts, events and working sign-in codes. Sets `.env` to the demo `PERSONAL_DATA_KEY` if needed |
-
-`npm run dev`, `npm run setup`, `db:import` and `db:export` start the project's database themselves when it is not running (e.g. after a restart); `npm run db:local` does only that.
 | `npm test` | Unit + PostgreSQL integration tests (Vitest; isolated database per test file) |
 | `npx vitest run <path>` | Only some unit/integration tests, e.g. `npx vitest run src/server/personal-data` |
 | `npm run test:e2e` | Browser tests (Playwright): recreates an isolated `rospin_e2e` database, seeds it, builds into `.next-e2e` and serves on port 3200 — never touches the demo database |
@@ -46,7 +88,10 @@ still work.
 | `npx playwright install chromium` | One-time download of the browser used by the browser tests |
 | `npm run typecheck` | TypeScript |
 | `npm run admin:grant -- --email <address>` | Grants global ADMIN to one existing account (see **Admin access**) |
-| `npm run volunteers:demo [-- <count>]` | Creates fictional volunteer accounts (default 5) on this machine's database and prints their **sign-in codes**. Codes exist only in the database they were made in: each computer needs its own |
+| `npm run volunteers:demo [-- <count>]` | Creates fictional volunteer accounts (default 5) on this machine's database and prints their **sign-in codes**. Codes exist only in the database they were made in (or copied with `db:export`/`db:import`) |
+
+`npm run dev`, `npm run setup`, `db:import` and `db:export` start the project's database themselves
+when it is not running (e.g. after a restart); `npm run db:local` does only that.
 
 After pulling changes from teammates: `npm install` (if `package.json` changed), `npm run db:migrate`,
 and `npm run setup` once if `.env` has no `PERSONAL_DATA_KEY` yet (it only adds what is missing).
@@ -56,9 +101,9 @@ and `npm run setup` once if `.env` has no `PERSONAL_DATA_KEY` yet (it only adds 
 - **Another computer (fresh clone):** install Node 22+ and PostgreSQL 14+ (or Docker), then
   `npm install`, `npm run setup` and, to get the same test accounts, events and sign-in codes as the
   team's database, `npm run db:import -- --replace`; then `npm run dev`. Refresh the shared copy with
-  `npm run db:export` and commit `prisma/demo-data/data.json`. `npm run setup` creates that computer's own `.env` (new `AUTH_SECRET` and
-  `PERSONAL_DATA_KEY`), database and fictional seed. Nothing in the repository is tied to one
-  computer. Google/LinkedIn sign-in needs the OAuth client ids/secrets in that `.env` (never commit
+  `npm run db:export` and commit `prisma/demo-data/data.json`. `npm run setup` creates that
+  computer's own `.env` (new `AUTH_SECRET`; the demo `PERSONAL_DATA_KEY` from `.env.example`),
+  database and fictional seed. Nothing in the repository is tied to one computer. Google/LinkedIn sign-in needs the OAuth client ids/secrets in that `.env` (never commit
   them; copy them privately or create your own apps, see **OAuth setup**).
 - **Phones and other computers on the same Wi-Fi/LAN:** open `http://<this computer's address>:3000`
   (for example `http://192.168.1.20:3000`; on Linux `hostname -I`, on macOS `ipconfig getifaddr en0`,
