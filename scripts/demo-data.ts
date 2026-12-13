@@ -148,8 +148,9 @@ async function importData(): Promise<void> {
   await admin.connect();
   try {
     await admin.query(`DROP DATABASE IF EXISTS "${owner.database}" WITH (FORCE)`);
-    await admin.query(`CREATE DATABASE "${owner.database}" OWNER "${owner.user}"`);
   } finally { await admin.end(); }
+  // Recreate it exactly as setup does (roles, schema ownership, revoked defaults), then the tables.
+  runTool('tsx', ['scripts/db-bootstrap.ts'], { stdio: ['ignore', 'ignore', 'inherit'] });
   runTool('tsx', ['scripts/db-migrate.ts'], { stdio: ['ignore', 'ignore', 'inherit'] });
 
   const c = new pg.Client({ connectionString: owner.url.toString() });

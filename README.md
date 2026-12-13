@@ -9,32 +9,27 @@ levels issue a credential with a public verification page and LinkedIn "Add to p
 
 ## Commands to run, step by step
 
-Same commands on Windows (PowerShell), macOS and Linux. Run them in the project folder.
+Same commands on Windows (PowerShell), macOS and Linux. Run them in the project folder. Needs Node 22+
+and PostgreSQL 14+ (or Docker) installed, see below.
 
-**First time on a computer** (needs Node 22+ and PostgreSQL 14+ or Docker installed, see below):
+**First time on a computer:**
 ```bash
 git clone https://github.com/IanStefanCazacu/ELP-Rospin-Volunteer-App.git
 cd ELP-Rospin-Volunteer-App
-npm install
-npm run setup                     # .env, database on port 54329, tables, fictional seed
-npm run db:import -- --replace    # the team's test accounts, events and sign-in codes
-npm run dev                       # then open http://localhost:3000
+npm run demo                      # then open http://localhost:3000
 ```
 
-**Every day** (also after restarting the computer):
+**Every day, and after `git pull origin main`:**
 ```bash
-npm run dev                       # starts the database too if it is stopped
+npm run demo
 ```
 Stop the app with **Ctrl+C**.
 
-**After pulling teammates' changes:**
-```bash
-git pull origin main              # "local changes would be overwritten"? run git stash first
-npm install
-npm run db:migrate
-npm run dev
-```
-To also take the latest shared test data (this **replaces** your local database):
+`npm run demo` = `npm run setup`, then the app. Setup does everything that is needed, and only what
+is needed: installs the packages (when missing or `package-lock.json` changed), creates `.env`,
+starts the database, applies new migrations, and fills a **brand-new** database with the team's
+shared test accounts, events and sign-in codes (`prisma/demo-data`). A database that already has
+accounts is never replaced. To take newer shared data later (this **replaces** your local data):
 `npm run db:import -- --replace`.
 
 **Sharing your test data with the team:**
@@ -60,8 +55,7 @@ on `PATH` (Windows: `C:\Program Files\PostgreSQL\<version>\bin`; set `PG_BIN` fo
 and creates a private database for this project in `./.pgdata` on port 54329.
 
 ```bash
-npm install
-npm run demo        # creates .env, starts Postgres, creates roles, migrates, seeds, starts Next.js
+npm run demo        # installs packages, creates .env, starts Postgres, migrates, adds test data, starts Next.js
 ```
 
 Open http://localhost:3000. `npm run demo` is safe to re-run: the seed never overwrites existing rows.
@@ -72,8 +66,8 @@ public verification page and all automated tests still work.
 
 | Command | What it does |
 | --- | --- |
-| `npm run setup` | `.env` (if missing) → `PERSONAL_DATA_KEY` (if missing) → PostgreSQL (one already reachable at `DATABASE_ADMIN_URL`, else docker compose, else a local cluster in `./.pgdata`) → roles → migrations → seed |
-| `npm run demo` | `setup`, then `next dev` |
+| `npm run setup` | Packages (`npm ci`, only when missing or `package-lock.json` changed) → `.env` (if missing) → `PERSONAL_DATA_KEY` (if missing) → PostgreSQL (one already reachable at `DATABASE_ADMIN_URL`, else docker compose, else a local cluster in `./.pgdata`) → roles → migrations → seed; a brand-new database gets the shared test data (`prisma/demo-data`) instead |
+| `npm run demo` | `setup`, then `next dev`. The one command to use every day |
 | `npm run dev` | The Next.js dev server on http://localhost:3000 (database already set up; starts it if stopped, warns if port 3000 is taken) |
 | `npm run db:local` | Only starts the project's local PostgreSQL (`./.pgdata`, port 54329); the commands above do this themselves. Stop it with `npx tsx scripts/pg-local.ts stop` |
 | `npm run db:migrate` | Applies new migrations and refreshes the runtime role's permissions. **Run it after every `git pull`** that adds a folder in `prisma/migrations/` |
@@ -93,14 +87,14 @@ public verification page and all automated tests still work.
 `npm run dev`, `npm run setup`, `db:import` and `db:export` start the project's database themselves
 when it is not running (e.g. after a restart); `npm run db:local` does only that.
 
-After pulling changes from teammates: `npm install` (if `package.json` changed), `npm run db:migrate`,
-and `npm run setup` once if `.env` has no `PERSONAL_DATA_KEY` yet (it only adds what is missing).
+After pulling changes from teammates: `npm run demo` (or `npm run setup`) installs, migrates and
+adds whatever is missing.
 
 ### On another computer, and from other devices on the same network
 
 - **Another computer (fresh clone):** install Node 22+ and PostgreSQL 14+ (or Docker), then
-  `npm install`, `npm run setup` and, to get the same test accounts, events and sign-in codes as the
-  team's database, `npm run db:import -- --replace`; then `npm run dev`. Refresh the shared copy with
+  `npm run demo`: the new database gets the same test accounts, events and sign-in codes as the
+  team's shared copy. Refresh the shared copy with
   `npm run db:export` and commit `prisma/demo-data/data.json`. `npm run setup` creates that
   computer's own `.env` (new `AUTH_SECRET`; the demo `PERSONAL_DATA_KEY` from `.env.example`),
   database and fictional seed. Nothing in the repository is tied to one computer. Google/LinkedIn sign-in needs the OAuth client ids/secrets in that `.env` (never commit
