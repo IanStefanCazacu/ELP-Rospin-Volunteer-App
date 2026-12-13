@@ -13,7 +13,7 @@ fi
 # Encryption key for volunteers' identity/payment details (CNP, ID card, address, IBAN). Added once
 # to an existing .env too; never replaced, because data encrypted with it would become unreadable.
 if ! grep -qE '^PERSONAL_DATA_KEY="?[0-9a-fA-F]{64}"?$' .env; then
-  if grep -qE '^PERSONAL_DATA_KEY=..' .env; then
+  if grep -qE '^PERSONAL_DATA_KEY="?[^"[:space:]]' .env; then  # a non-empty value that is not a valid key
     echo "PERSONAL_DATA_KEY in .env is not 64 hex characters; fix it by hand (do not replace a key already in use)." >&2
   else
     pdkey="$(node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))')"
