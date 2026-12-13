@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { simulateActivityAction } from '../../server/actions/index.ts';
 import { ID_PATTERN, type AwardResult, type DomainErrorCode } from '../../contracts/index.ts';
 import { useErrorMessage } from '../useErrorMessage.ts';
+import { SearchSelect } from '../SearchSelect.tsx';
 import { formatPoints, formatSignedPoints, pickLocalized } from '../../view-models/format.ts';
 
 export function SimulatorForm({ targets, rules }: {
@@ -48,13 +49,8 @@ export function SimulatorForm({ targets, rules }: {
   return (
     <form onSubmit={onSubmit} noValidate data-testid="simulator-form">
       <div className="grid">
-        <div className="field">
-          <label htmlFor="sim-target">{t('simTarget')}</label>
-          <select id="sim-target" required value={targetUserId} onChange={(e) => setTarget(e.target.value)}>
-            <option value="">{t('choose')}</option>
-            {targets.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
-          </select>
-        </div>
+        <SearchSelect label={t('simTarget')} searchLabel={t('searchUsers')} testId="sim-target"
+          options={targets.map((u) => ({ value: u.id, label: u.name }))} value={targetUserId} onChange={setTarget} />
         <div className="field">
           <label htmlFor="sim-rule">{t('simRule')}</label>
           <select id="sim-rule" required value={ruleCode} onChange={(e) => setRule(e.target.value)}>

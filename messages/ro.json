@@ -28,7 +28,9 @@
     "confirmCodeLabel": "Codul tău de autentificare",
     "confirmCodeHint": "Pentru siguranța contului, confirmă cu codul tău personal înainte de a conecta LinkedIn.",
     "confirmCodeSubmit": "Confirmă și conectează LinkedIn",
-    "confirmCodeInvalid": "Acesta nu este codul tău actual de autentificare. Verifică-l sau întreabă managerul evenimentului."
+    "confirmCodeInvalid": "Acesta nu este codul tău actual de autentificare. Verifică-l sau întreabă managerul evenimentului.",
+    "choose": "Alege…",
+    "searchMatches": "{count, plural, =0 {Niciun rezultat.} one {# rezultat.} few {# rezultate.} other {# de rezultate.}}"
   },
   "nav": {
     "label": "Navigare principală",
@@ -280,7 +282,9 @@
     "levelsPage": "Nivelurile {start}–{end} din {total}",
     "levelsPrevious": "Nivelurile anterioare",
     "levelsNext": "Nivelurile următoare",
-    "levelStepCost": "Cost de la nivelul anterior: {points} puncte"
+    "levelStepCost": "Cost de la nivelul anterior: {points} puncte",
+    "searchUsers": "Caută utilizatori",
+    "reversalSearch": "Caută acordări (nume, activitate sau dată)"
   },
   "verify": {
     "title": "Verificare credențial",

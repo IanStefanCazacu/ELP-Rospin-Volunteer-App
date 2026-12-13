@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { SearchSelect } from '../SearchSelect.tsx';
 import {
   createCustomBadgeAction,
   grantManualBadgeAction,
@@ -34,8 +35,9 @@ export function BadgeManager({
   locale: 'ro' | 'en';
 }) {
   const [badges, setBadges] = useState<BadgeDefinition[]>(initialBadges);
-  const [userSearch, setUserSearch] = useState('');
-  const [selectedUserId, setSelectedUserId] = useState(users[0]?.id ?? '');
+  // Nothing preselected: the admin must pick the person explicitly (see SearchSelect).
+  const [selectedUserId, setSelectedUserId] = useState('');
+  const selectedUser = users.find((u) => u.id === selectedUserId) ?? null;
   const [userBadges, setUserBadges] = useState<UserBadgeItem[]>([]);
   const [awardBadgeId, setAwardBadgeId] = useState(
     initialBadges.find((b) => b.awardType === 'manual')?.id ?? '',
@@ -57,13 +59,9 @@ export function BadgeManager({
   const [editingBadge, setEditingBadge] = useState<BadgeDefinition | null>(null);
 
   const manualBadges = badges.filter((b) => b.awardType === 'manual');
-  const filteredUsers = users.filter((u) =>
-    u.name.toLowerCase().includes(userSearch.trim().toLowerCase()) ||
-    u.id.toLowerCase().includes(userSearch.trim().toLowerCase()),
-  );
 
   async function refreshUserBadges(uid: string) {
-    if (!uid) return;
+    if (!uid) { setUserBadges([]); return; }
     const res = await listUserBadgesForAdminAction({ targetUserId: uid });
     if (res.ok) {
       setUserBadges(res.data as UserBadgeItem[]);
@@ -90,7 +88,7 @@ export function BadgeManager({
       return;
     }
     setAwardReason('');
-    setFeedback(locale === 'ro' ? 'Insigna a fost acordată!' : 'Badge awarded!');
+    setFeedback(locale === 'ro' ? `Insigna a fost acordată lui ${selectedUser?.name ?? ''}.` : `Badge awarded to ${selectedUser?.name ?? ''}.`);
     await refreshUserBadges(selectedUserId);
   }
 
@@ -168,36 +166,14 @@ export function BadgeManager({
       <div className="admin-badge-panel stack">
         <h3>{locale === 'ro' ? 'Acordă & Inspectează Insigne Utilizator' : 'Award & Inspect User Badges'}</h3>
 
-        <div className="grid">
-          <div className="field">
-            <label htmlFor="badge-user-search">
-              {locale === 'ro' ? 'Caută utilizator' : 'Search user'}
-            </label>
-            <input
-              id="badge-user-search"
-              type="text"
-              placeholder={locale === 'ro' ? 'Nume sau ID...' : 'Name or ID...'}
-              value={userSearch}
-              onChange={(e) => setUserSearch(e.target.value)}
-            />
-          </div>
-          <div className="field">
-            <label htmlFor="badge-user-select">
-              {locale === 'ro' ? 'Utilizator selectat' : 'Selected user'}
-            </label>
-            <select
-              id="badge-user-select"
-              value={selectedUserId}
-              onChange={(e) => setSelectedUserId(e.target.value)}
-            >
-              {filteredUsers.map((u) => (
-                <option key={u.id} value={u.id}>
-                  {u.name} ({u.id})
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
+        <SearchSelect
+          testId="badge-user"
+          searchLabel={locale === 'ro' ? 'Caută utilizator' : 'Search users'}
+          label={locale === 'ro' ? 'Utilizator selectat' : 'Selected user'}
+          options={users.map((u) => ({ value: u.id, label: u.name }))}
+          value={selectedUserId}
+          onChange={setSelectedUserId}
+        />
 
         <form onSubmit={handleGrant} className="stack">
           <div className="grid">
@@ -239,8 +215,10 @@ export function BadgeManager({
           </div>
 
           <div className="button-row">
-            <button type="submit" className="button button--primary" disabled={busy || !selectedUserId}>
-              {locale === 'ro' ? 'Acordă Insigna' : 'Award Badge'}
+            <button type="submit" className="button button--primary" disabled={busy || !selectedUser}>
+              {selectedUser
+                ? (locale === 'ro' ? `Acordă insigna lui ${selectedUser.name}` : `Award badge to ${selectedUser.name}`)
+                : (locale === 'ro' ? 'Alege mai întâi un utilizator' : 'Choose a user first')}
             </button>
           </div>
         </form>
@@ -248,11 +226,13 @@ export function BadgeManager({
         {/* User's current badges */}
         <div>
           <p className="small muted" style={{ marginBottom: '0.5rem' }}>
-            {locale === 'ro'
-              ? `Insigne deținute de utilizator (${userBadges.length}):`
-              : `User's earned badges (${userBadges.length}):`}
+            {!selectedUser
+              ? (locale === 'ro' ? 'Alege un utilizator ca să-i vezi insignele.' : 'Choose a user to see their badges.')
+              : locale === 'ro'
+                ? `Insignele lui ${selectedUser.name} (${userBadges.length}):`
+                : `${selectedUser.name}’s badges (${userBadges.length}):`}
           </p>
-          {userBadges.length === 0 ? (
+          {!selectedUser ? null : userBadges.length === 0 ? (
             <p className="small muted">{locale === 'ro' ? 'Nicio insignă încă.' : 'No badges yet.'}</p>
           ) : (
             <ul className="plain-list">

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { reverseAwardAction } from '../../server/actions/index.ts';
 import type { DomainErrorCode, ReversalResult } from '../../contracts/index.ts';
 import { useErrorMessage } from '../useErrorMessage.ts';
+import { SearchSelect } from '../SearchSelect.tsx';
 import { formatSignedPoints } from '../../view-models/format.ts';
 
 export function ReversalForm({ awards }: { awards: Array<{ id: string; label: string; reversed: boolean }> }) {
@@ -42,13 +43,8 @@ export function ReversalForm({ awards }: { awards: Array<{ id: string; label: st
 
   return (
     <form onSubmit={onSubmit} noValidate data-testid="reversal-form">
-      <div className="field">
-        <label htmlFor="rev-award">{t('reversalAward')}</label>
-        <select id="rev-award" required value={originalId} onChange={(e) => setOriginalId(e.target.value)}>
-          <option value="">{t('choose')}</option>
-          {awards.map((a) => <option key={a.id} value={a.id} disabled={a.reversed}>{a.label}</option>)}
-        </select>
-      </div>
+      <SearchSelect label={t('reversalAward')} searchLabel={t('reversalSearch')} testId="rev-award"
+        options={awards.map((a) => ({ value: a.id, label: a.label, disabled: a.reversed }))} value={originalId} onChange={setOriginalId} />
       <div className="field">
         <label htmlFor="rev-reason">{t('reversalReason')}</label>
         <p id="rev-reason-hint" className="field__hint">{t('reversalReasonHint')}</p>

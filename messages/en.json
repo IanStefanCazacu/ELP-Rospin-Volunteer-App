@@ -28,7 +28,9 @@
     "confirmCodeLabel": "Your sign-in code",
     "confirmCodeHint": "To protect your account, confirm with your personal code before connecting LinkedIn.",
     "confirmCodeSubmit": "Confirm and connect LinkedIn",
-    "confirmCodeInvalid": "This is not your current sign-in code. Check it, or ask your event manager."
+    "confirmCodeInvalid": "This is not your current sign-in code. Check it, or ask your event manager.",
+    "choose": "Choose…",
+    "searchMatches": "{count, plural, =0 {No matches.} one {# match.} other {# matches.}}"
   },
   "nav": {
     "label": "Main navigation",
@@ -280,7 +282,9 @@
     "levelsPage": "Levels {start}–{end} of {total}",
     "levelsPrevious": "Previous levels",
     "levelsNext": "Next levels",
-    "levelStepCost": "Cost from previous level: {points} points"
+    "levelStepCost": "Cost from previous level: {points} points",
+    "searchUsers": "Search users",
+    "reversalSearch": "Search awards (name, activity or date)"
   },
   "verify": {
     "title": "Credential verification",
