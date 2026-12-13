@@ -36,6 +36,8 @@ still work.
 | `npm run db:seed` | Adds the fictional seed data (never overwrites existing rows) |
 | `npm run db:export` | Writes this database's **test data** to `prisma/demo-data/data.json` (commit it): every fictional account with its events, points, badges, sign-in codes and encrypted identity data. Real accounts (Google/LinkedIn sign-in or a non-test e-mail), their data, sessions and sign-in links are left out; the export fails if any would remain |
 | `npm run db:import -- --replace` | **Replaces** this machine's database with `prisma/demo-data/data.json`, so another computer has the same accounts, events and working sign-in codes. Sets `.env` to the demo `PERSONAL_DATA_KEY` if needed |
+
+`npm run dev`, `npm run setup`, `db:import` and `db:export` start the project's database themselves when it is not running (e.g. after a restart); `npm run db:local` does only that.
 | `npm test` | Unit + PostgreSQL integration tests (Vitest; isolated database per test file) |
 | `npx vitest run <path>` | Only some unit/integration tests, e.g. `npx vitest run src/server/personal-data` |
 | `npm run test:e2e` | Browser tests (Playwright): recreates an isolated `rospin_e2e` database, seeds it, builds into `.next-e2e` and serves on port 3200 — never touches the demo database |

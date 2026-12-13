@@ -11,7 +11,7 @@
   },
   "packageManager": "npm@10.9.9",
   "scripts": {
-    "predev": "tsx scripts/check-port.ts",
+    "predev": "tsx scripts/check-port.ts && tsx scripts/db-server.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

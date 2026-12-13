@@ -20,6 +20,7 @@ import pg from 'pg';
 import { keyFingerprint } from '../src/server/personal-data/key-id.ts';
 import { parseDbUrl, withDatabase } from './env.ts';
 import { ROOT, runTool } from './tools.ts';
+import { ensureDatabase } from './db-server.ts';
 
 const FILE = join(ROOT, 'prisma', 'demo-data', 'data.json');
 const PLACEHOLDER = 'seed_admin';
@@ -175,6 +176,7 @@ async function importData(): Promise<void> {
 }
 
 const cmd = process.argv[2];
+if (cmd === 'export' || (cmd === 'import' && process.argv.includes('--replace'))) await ensureDatabase();
 if (cmd === 'export') await exportData();
 else if (cmd === 'import') await importData();
 else { console.error('usage: tsx scripts/demo-data.ts export | import --replace'); process.exit(2); }
