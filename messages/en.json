@@ -68,7 +68,9 @@
     "BONUS_LIMIT_EXCEEDED": "This bonus exceeds the configured award or daily manager limit.",
     "MULTIPLIER_OVERLAP": "This multiplier overlaps another multiplier for this volunteer.",
     "ACCOUNT_EXISTS": "An account with this email address already exists. Choose the person from the volunteer list instead.",
-    "CODE_NOT_ALLOWED": "Sign-in codes are only for volunteers added by a manager who have not connected Google or LinkedIn yet."
+    "CODE_NOT_ALLOWED": "Sign-in codes are only for volunteers added by a manager who have not connected Google or LinkedIn yet.",
+    "TIME_IN_FUTURE": "Worked time must already have ended. Use an end time that is not later than now.",
+    "TIME_OUTSIDE_EVENT": "Worked time must be within the event’s start and end times."
   },
   "signIn": {
     "title": "Sign in",
@@ -411,7 +413,11 @@
     "addToEvent": "Add to event",
     "addToEventNamed": "Add {name} to this event",
     "addedExisting": "{name} was added to the event on the standard tier.",
-    "tierHint": "Higher tiers earn more points per hour for time submitted from now on."
+    "tierHint": "Higher tiers earn more points per hour for time submitted from now on.",
+    "workedWindow": "You can submit time between {start} and {end}.",
+    "workedNotStarted": "This event has not started yet. Come back to submit your time once you have worked.",
+    "searchVolunteers": "Search volunteers",
+    "volunteersShown": "{shown, plural, one {# volunteer} other {# volunteers}} shown of {total}."
   },
   "leaderboard": {
     "title": "Leaderboard",

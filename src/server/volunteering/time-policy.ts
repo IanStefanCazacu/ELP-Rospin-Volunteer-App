@@ -28,12 +28,12 @@ export function assertTimeInput(interval: Interval, event: Interval, now: Date):
     throw new DomainError('VALIDATION_FAILED', 'time entries must use whole minutes');
   }
   if (interval.startsAt < event.startsAt || interval.endsAt > event.endsAt) {
-    throw new DomainError('VALIDATION_FAILED', 'time entry must fall inside the event');
+    throw new DomainError('TIME_OUTSIDE_EVENT', 'time entry must fall inside the event');
   }
-  if (interval.endsAt > now) throw new DomainError('VALIDATION_FAILED', 'future work cannot be submitted');
+  if (interval.endsAt > now) throw new DomainError('TIME_IN_FUTURE', 'future work cannot be submitted');
   // An individual entry is intentionally bounded; a long event is recorded using daily entries.
   if (interval.endsAt.getTime() - interval.startsAt.getTime() > MAX_DAILY_MINUTES * MINUTE_MS) {
-    throw new DomainError('VALIDATION_FAILED', 'a time entry cannot exceed sixteen hours');
+    throw new DomainError('HOURS_LIMIT_EXCEEDED', 'a time entry cannot exceed sixteen hours');
   }
 }
 

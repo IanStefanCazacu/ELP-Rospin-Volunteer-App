@@ -14,6 +14,12 @@ function localInput(date: Date) {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
+/** Volunteer rows on the event page start collapsed (name only): open one by name. */
+async function openVolunteer(page: Page, name: string) {
+  const row = page.getByTestId('event-assignment').filter({ hasText: name });
+  if (!(await row.evaluate((el) => (el as HTMLDetailsElement).open))) await row.locator('summary').first().click();
+  return row;
+}
 async function choose(page: Page | Locator, label: string, text: string) {
   const select = page.getByLabel(label, { exact: true });
   const value = await select.locator('option').evaluateAll((options, text) => (options.find((o) => o.textContent?.includes(text)) as HTMLOptionElement | undefined)?.value, text);
@@ -50,7 +56,16 @@ test('manager assignment, volunteer time submission, approval, bonus and multipl
   // Once on the event, the account no longer shows up in the search.
   await search.getByLabel('Search existing accounts', { exact: true }).fill('victo');
   await expect(search.getByText('No matching accounts.')).toBeVisible();
-  const victorTier = manager.getByTestId('event-assignment').filter({ hasText: 'Victor Voluntar' }).getByTestId('tier-form');
+  // The volunteer list: collapsed rows with just the name, filtered by the search bar.
+  const victorRow = manager.getByTestId('event-assignment').filter({ hasText: 'Victor Voluntar' });
+  await expect(victorRow.getByTestId('tier-form')).toBeHidden();
+  const listSearch = manager.getByTestId('volunteer-list-search');
+  await listSearch.fill('zzz');
+  await expect(victorRow).toBeHidden();
+  await listSearch.fill('victor');
+  await expect(victorRow).toBeVisible();
+  await listSearch.fill('');
+  const victorTier = (await openVolunteer(manager, 'Victor Voluntar')).getByTestId('tier-form');
   await expect(victorTier.getByLabel('Importance tier', { exact: true })).toHaveValue('tier_standard');
 
   await other.goto(url);
@@ -61,6 +76,13 @@ test('manager assignment, volunteer time submission, approval, bonus and multipl
   await expect(volunteer.getByTestId('bonus-form')).toHaveCount(0);
   await volunteer.getByText('Submit worked time', { exact: true }).click();
   const submit = volunteer.getByTestId('submit-time-form');
+  // The form opens with a valid range already filled in and says which range is allowed.
+  await expect(submit.getByTestId('worked-window')).toContainText('You can submit time between');
+  await expect(submit.getByLabel('End', { exact: true })).not.toHaveValue('');
+  // Time that has not happened yet is refused with the exact reason.
+  await submit.getByLabel('End', { exact: true }).fill(localInput(new Date(now.getTime() + 2 * 3600000)));
+  await submit.getByRole('button', { name: 'Submit for approval' }).click();
+  await expect(submit.getByRole('alert')).toContainText('Worked time must already have ended');
   await submit.getByLabel('Start', { exact: true }).fill(localInput(workedStart));
   await submit.getByLabel('End', { exact: true }).fill(localInput(workedEnd));
   await submit.getByRole('button', { name: 'Submit for approval' }).click();
@@ -68,6 +90,7 @@ test('manager assignment, volunteer time submission, approval, bonus and multipl
   expect(await balance(volunteer)).toBe(before);
 
   await manager.reload();
+  await openVolunteer(manager, 'Victor Voluntar');
   await manager.getByText('Review worked time', { exact: true }).click();
   const review = manager.getByTestId('review-time-form');
   await review.getByLabel('Reason', { exact: true }).fill('Confirmed fictional volunteer attendance');
@@ -151,7 +174,7 @@ test('manager adds a new volunteer with a personal code; the code is reusable un
 
   // The manager sees contact details on the assignment card.
   await manager.reload();
-  const card = manager.getByTestId('event-assignment').filter({ hasText: 'Corina Cod (fictiv)' });
+  const card = await openVolunteer(manager, 'Corina Cod (fictiv)');
   await expect(card.getByTestId('volunteer-contact')).toContainText(email);
   await expect(card.getByTestId('volunteer-contact')).toContainText('+40700000123');
 
@@ -161,6 +184,7 @@ test('manager adds a new volunteer with a personal code; the code is reusable un
   await tierForm.getByRole('button', { name: 'Save tier' }).click();
   await expect(tierForm.getByText('Saved')).toBeVisible();
   await manager.reload();
+  await openVolunteer(manager, 'Corina Cod (fictiv)');
   await expect(card.getByTestId('tier-form').getByLabel('Importance tier', { exact: true })).toHaveValue('tier_critical');
 
   // A fresh browser signs in with the code (typed in lower case with a space): straight to the dashboard.

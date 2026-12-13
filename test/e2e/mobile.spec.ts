@@ -73,6 +73,29 @@ test('admin page fits a phone screen', async ({ page }) => {
   await checkFits(page, 'admin');
 });
 
+test('badge pop-ups and badge cards are compact on phones', async ({ page }) => {
+  await pageAs(page, 'voluntar');
+  await page.goto('/dashboard');
+  const width = page.viewportSize()!.width;
+  // Pop-ups appear once per person (the first phone project to run sees them); wait for them if they come.
+  await page.locator('.badge-toast').first().waitFor({ timeout: 8000 }).catch(() => {});
+  await page.waitForTimeout(600); // entry animation
+  await page.screenshot({ path: test.info().outputPath('badges-viewport.png') });
+  const toasts = page.locator('.badge-toast');
+  for (const box of await Promise.all((await toasts.all()).map((t) => t.boundingBox()))) {
+    if (box) expect(box.height, 'pop-up height').toBeLessThanOrEqual(72);
+  }
+  const cards = page.locator('.badges-grid > .badge-card');
+  if (await cards.count()) {
+    const box = (await cards.first().boundingBox())!;
+    expect(box.width, 'two badge cards per row').toBeLessThanOrEqual(width / 2);
+  }
+  if (await cards.count()) {
+    await cards.first().scrollIntoViewIfNeeded();
+    await page.screenshot({ path: test.info().outputPath('badges-grid.png') });
+  }
+});
+
 test('volunteer views fit a phone screen', async ({ page }) => {
   await pageAs(page, 'voluntar');
   for (const [path, name] of [['/dashboard', 'volunteer-dashboard'], ['/leaderboard', 'volunteer-leaderboard']] as const) {

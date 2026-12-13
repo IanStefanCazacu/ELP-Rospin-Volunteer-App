@@ -68,7 +68,9 @@
     "BONUS_LIMIT_EXCEEDED": "Acest bonus depășește limita configurată per acordare sau limita zilnică a managerului.",
     "MULTIPLIER_OVERLAP": "Acest multiplicator se suprapune cu alt multiplicator pentru voluntar.",
     "ACCOUNT_EXISTS": "Există deja un cont cu această adresă de email. Alege persoana din lista de voluntari.",
-    "CODE_NOT_ALLOWED": "Codurile de autentificare sunt doar pentru voluntarii adăugați de un manager care nu și-au conectat încă Google sau LinkedIn."
+    "CODE_NOT_ALLOWED": "Codurile de autentificare sunt doar pentru voluntarii adăugați de un manager care nu și-au conectat încă Google sau LinkedIn.",
+    "TIME_IN_FUTURE": "Timpul lucrat trebuie să se fi încheiat deja. Alege o oră de final care nu este după ora actuală.",
+    "TIME_OUTSIDE_EVENT": "Timpul lucrat trebuie să fie între ora de început și ora de final a evenimentului."
   },
   "signIn": {
     "title": "Autentificare",
@@ -411,7 +413,11 @@
     "addToEvent": "Adaugă la eveniment",
     "addToEventNamed": "Adaugă-l pe {name} la acest eveniment",
     "addedExisting": "{name} a fost adăugat la eveniment, pe nivelul standard.",
-    "tierHint": "Nivelurile mai mari aduc mai multe puncte pe oră pentru timpul trimis de acum înainte."
+    "tierHint": "Nivelurile mai mari aduc mai multe puncte pe oră pentru timpul trimis de acum înainte.",
+    "workedWindow": "Poți trimite timp lucrat între {start} și {end}.",
+    "workedNotStarted": "Evenimentul nu a început încă. Revino ca să trimiți timpul după ce ai lucrat.",
+    "searchVolunteers": "Caută voluntari",
+    "volunteersShown": "{shown, plural, one {# voluntar afișat} few {# voluntari afișați} other {# de voluntari afișați}} din {total}."
   },
   "leaderboard": {
     "title": "Clasament",

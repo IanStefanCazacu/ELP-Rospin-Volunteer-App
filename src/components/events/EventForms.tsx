@@ -1,5 +1,5 @@
 'use client';
-import { useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import type { ActionResult, EventSettingsDTO, EventUserOptionDTO, ImportanceTierDTO } from '../../contracts/index.ts';
@@ -7,8 +7,8 @@ import {
   createEventAction, setEventStatusAction, assignVolunteerAction, submitTimeAction,
   reviewTimeAction, awardManagerBonusAction, createTimedMultiplierAction,
 } from '../../server/actions/index.ts';
-import { validTimeWindow } from '../../view-models/events.ts';
-import { pickLocalized } from '../../view-models/format.ts';
+import { checkWorkedTime, isoToLocalInput, submittableWindow, validTimeWindow } from '../../view-models/events.ts';
+import { formatDateTime, pickLocalized } from '../../view-models/format.ts';
 import { useErrorMessage } from '../useErrorMessage.ts';
 
 /** Each retry of an unchanged failed request keeps its key; an intentional new award gets a new key. */
@@ -34,7 +34,7 @@ export function useEventMutation() {
       } catch { setError(errorMessage('TEMPORARY_FAILURE')); }
     });
   }
-  return { pending, run, invalid: () => { setSaved(false); setError(t('windowInvalid')); }, feedback: <>
+  return { pending, run, invalid: (message?: string) => { setSaved(false); setError(message ?? t('windowInvalid')); }, feedback: <>
     <div role="status" aria-live="polite">{saved && <p className="alert alert--success">{t('saved')}</p>}</div>
     <div role="alert">{error && <p className="alert alert--error">{error}</p>}</div>
   </> };
@@ -75,10 +75,41 @@ export function CreateEventForm() {
     <button className="button--primary" disabled={mutation.pending}>{mutation.pending ? tc('working') : t('create')}</button>{mutation.feedback}
   </form>;
 }
-export function SubmitTimeForm({ assignmentId }: { assignmentId: string }) {
-  const t = useTranslations('events'); const m = useEventMutation();
-  return <form onSubmit={(e) => { e.preventDefault(); const window = windowFrom(new FormData(e.currentTarget), true); if (!window) { m.invalid(); return; } m.run(submitTimeAction, { assignmentId, ...window }, true); }} data-testid="submit-time-form">
-    <p className="muted">{t('workedNote')}</p><TimeWindowFields /><button disabled={m.pending}>{t('submitTime')}</button>{m.feedback}
+/**
+ * Volunteer: submit time already worked during the event. The fields start filled in with a valid
+ * range and are limited to it (event start → now, or the event end), and every refusal says why.
+ */
+export function SubmitTimeForm({ assignmentId, eventStartsAt, eventEndsAt }: { assignmentId: string; eventStartsAt: string; eventEndsAt: string }) {
+  const t = useTranslations('events'); const locale = useLocale(); const m = useEventMutation(); const errorMessage = useErrorMessage();
+  const startId = useId(); const endId = useId();
+  // Computed after mount: "now" belongs to the volunteer's device, not the server render.
+  const [range, setRange] = useState<ReturnType<typeof submittableWindow> | 'pending'>('pending');
+  useEffect(() => {
+    const update = () => setRange(submittableWindow(eventStartsAt, eventEndsAt));
+    update();
+    const id = window.setInterval(update, 60_000);
+    return () => window.clearInterval(id);
+  }, [eventStartsAt, eventEndsAt]);
+  if (range === 'pending') return <p className="muted small">{t('timeZone')}</p>;
+  if (range === null) return <p className="alert" data-testid="worked-not-started">{t('workedNotStarted')}</p>;
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault(); const f = new FormData(e.currentTarget);
+    const check = checkWorkedTime(String(f.get('startsAt')), String(f.get('endsAt')), eventStartsAt, eventEndsAt);
+    if (!check.ok) { m.invalid(check.problem === 'INVALID' ? undefined : errorMessage(check.problem)); return; }
+    m.run(submitTimeAction, { assignmentId, ...check.window }, true);
+  }
+  const min = isoToLocalInput(range.min); const max = isoToLocalInput(range.max);
+  return <form onSubmit={submit} data-testid="submit-time-form" className="stack" noValidate>
+    <p className="muted">{t('workedNote')}</p>
+    <p className="field__hint" data-testid="worked-window">{t('workedWindow', { start: formatDateTime(new Date(range.min).toISOString(), locale), end: formatDateTime(new Date(range.max).toISOString(), locale) })}</p>
+    <p className="field__hint">{t('timeZone')}</p>
+    <div className="grid">
+      <div className="field"><label htmlFor={startId}>{t('startsAt')}</label>
+        <input id={startId} name="startsAt" type="datetime-local" required min={min} max={max} defaultValue={isoToLocalInput(range.defaultStart)} /></div>
+      <div className="field"><label htmlFor={endId}>{t('endsAt')}</label>
+        <input id={endId} name="endsAt" type="datetime-local" required min={min} max={max} defaultValue={isoToLocalInput(range.defaultEnd)} /></div>
+    </div>
+    <button disabled={m.pending}>{t('submitTime')}</button>{m.feedback}
   </form>;
 }
 export function ReviewTimeForm({ timeEntryId }: { timeEntryId: string }) {

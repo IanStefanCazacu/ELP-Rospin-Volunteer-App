@@ -24,6 +24,9 @@ test('DST day splitting measures elapsed time and respects business midnight', (
 test('time input rejects future work, fractional minutes and work outside the event', () => {
   const event = interval('2026-01-01T08:00Z', '2026-01-01T18:00Z');
   const now = new Date('2026-01-01T12:00Z');
+  // Each refusal has its own code, so the volunteer is told exactly why.
+  expect(() => assertTimeInput(interval('2026-01-01T10:00Z', '2026-01-01T12:01Z'), event, now)).toThrow(expect.objectContaining({ code: 'TIME_IN_FUTURE' }));
+  expect(() => assertTimeInput(interval('2026-01-01T07:00Z', '2026-01-01T08:00Z'), event, now)).toThrow(expect.objectContaining({ code: 'TIME_OUTSIDE_EVENT' }));
   expect(() => assertTimeInput(interval('2026-01-01T10:00Z', '2026-01-01T12:01Z'), event, now)).toThrow('future');
   expect(() => assertTimeInput(interval('2026-01-01T07:00Z', '2026-01-01T08:00Z'), event, now)).toThrow('inside');
   expect(() => assertTimeInput(interval('2026-01-01T10:00:01Z', '2026-01-01T11:00Z'), event, now)).toThrow('whole minutes');
