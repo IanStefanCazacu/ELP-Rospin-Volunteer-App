@@ -34,6 +34,15 @@ export async function setVisibilityAction(input: unknown): Promise<ActionResult<
   return run('setVisibility', () => api.setOwnProfileVisibility(v.visible));
 }
 
+const awardIdSchema = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/);
+/** One or more of the member's own badges ({ awardIds }), or all of them ({ all: true }). */
+export async function prepareLinkedInBadgesAction(input: unknown) {
+  const v = parse(z.union([
+    z.object({ all: z.literal(true) }).strict(),
+    z.object({ awardIds: z.array(awardIdSchema).min(1).max(100) }).strict(),
+  ]), input); if (!v) return invalid;
+  return run('prepareLinkedInBadges', () => api.prepareLinkedInBadges(v));
+}
 export async function prepareLinkedInAction(input: unknown): Promise<ActionResult<LinkedInFieldsDTO>> {
   const v = parse(z.object({ credentialId: z.string().min(1).max(64) }).strict(), input); if (!v) return invalid;
   return run('prepareLinkedIn', () => api.prepareLinkedInCredential(v.credentialId));

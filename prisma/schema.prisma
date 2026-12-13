@@ -435,6 +435,8 @@ model AchievementAward {
   notifiedAt  DateTime?        @db.Timestamptz(3)
   revokedAt   DateTime?        @db.Timestamptz(3)
   revokedById String?
+  /// Random public id for the badge's verification page (/verify/badge/<publicId>); set when first shared.
+  publicId    String?          @unique
   user        User             @relation("AchievementRecipient", fields: [userId], references: [id])
   badge       AchievementBadge @relation(fields: [badgeId], references: [id])
   awardedBy   User?            @relation("AchievementGranter", fields: [awardedById], references: [id])

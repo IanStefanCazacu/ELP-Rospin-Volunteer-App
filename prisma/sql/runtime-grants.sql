@@ -28,7 +28,7 @@ GRANT UPDATE ("status", "transactionId", "reviewerId", "reviewedAt", "reviewReas
 -- by setting revokedAt, never deleted; login days only ever gain morning/evening flags.
 GRANT SELECT, INSERT, UPDATE ON "AchievementBadge" TO :runtime_role;
 GRANT SELECT, INSERT ON "AchievementAward" TO :runtime_role;
-GRANT UPDATE ("notifiedAt", "revokedAt", "revokedById", "reason", "awardedById") ON "AchievementAward" TO :runtime_role;
+GRANT UPDATE ("notifiedAt", "revokedAt", "revokedById", "reason", "awardedById", "publicId") ON "AchievementAward" TO :runtime_role;
 GRANT SELECT, INSERT ON "UserLoginDay" TO :runtime_role;
 GRANT UPDATE ("morning", "evening") ON "UserLoginDay" TO :runtime_role;
 

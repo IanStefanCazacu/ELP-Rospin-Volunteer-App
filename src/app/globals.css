@@ -2035,3 +2035,12 @@ a.ranking__name:hover { text-decoration: underline; }
   .badge-card__desc { font-size: .68rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .badge-card__custom-note, .badge-card__footer { font-size: .64rem; }
 }
+
+/* Profile page: badges on LinkedIn */
+.badge-share-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.badge-share-list__item { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; padding: .6rem .8rem;
+  border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--glass-bg); }
+.badge-share-list__item .badge-svg { width: 1.4rem; height: 1.4rem; color: var(--c-yellow); }
+.badge-share-list__name { flex: 1 1 10rem; font-weight: 600; }
+.verify-badge__head { display: flex; align-items: center; gap: .75rem; }
+.verify-badge__head .badge-svg { width: 2.5rem; height: 2.5rem; color: var(--c-yellow); flex: none; }

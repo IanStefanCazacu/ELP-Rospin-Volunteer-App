@@ -36,7 +36,7 @@
     "label": "Navigare principală",
     "dashboard": "Panoul meu",
     "accounts": "Conturi conectate",
-    "privacy": "Confidențialitate",
+    "privacy": "Profil",
     "admin": "Administrare",
     "events": "Evenimente",
     "leaderboard": "Clasament"
@@ -296,7 +296,8 @@
     "issuer": "Emitent",
     "publicId": "ID credențial",
     "unavailableTitle": "Credențial indisponibil",
-    "unavailableBody": "Acest credențial nu poate fi afișat. Linkul poate fi greșit sau informațiile nu sunt publice."
+    "unavailableBody": "Acest credențial nu poate fi afișat. Linkul poate fi greșit sau informațiile nu sunt publice.",
+    "badge": "Insignă"
   },
   "notFound": {
     "title": "Pagina nu a fost găsită",
@@ -467,5 +468,24 @@
     "badgesNote": "Insignele sunt separate de clasament și nu schimbă niciodată pozițiile.",
     "back": "Clasament",
     "you": "Acesta ești tu"
+  },
+  "badgeShare": {
+    "title": "Insigne pe LinkedIn",
+    "intro": "Adaugă insignele câștigate în secțiunea „Licențe și certificări” a profilului tău LinkedIn. Fiecare are o pagină ROSPIN care o confirmă.",
+    "none": "Nu ai încă insigne. Apar aici imediat ce câștigi una.",
+    "connectFirst": "Conectează mai întâi contul LinkedIn: este necesar doar pentru a adăuga insigne și niveluri pe LinkedIn.",
+    "privateWarning": "Profilul tău este privat, așa că linkurile de confirmare de pe LinkedIn nu se vor deschide până nu îți faci profilul public mai sus.",
+    "chooseBadge": "Insignă",
+    "choose": "Alege o insignă…",
+    "addOne": "Adaugă pe LinkedIn",
+    "addOneNamed": "Adaugă „{name}” pe LinkedIn",
+    "addAll": "{count, plural, one {Adaugă insigna mea pe LinkedIn} few {Adaugă toate cele # insigne pe LinkedIn} other {Adaugă toate cele # de insigne pe LinkedIn}}",
+    "openedOne": "LinkedIn s-a deschis într-o filă nouă pentru „{name}”. Verifică detaliile acolo și salvează.",
+    "openAgain": "Deschide din nou",
+    "allIntro": "LinkedIn adaugă câte o certificare pe rând, așa că fiecare insignă are propriul formular LinkedIn. Deschide-le pe rând ({count} în total) și salvează fiecare pe LinkedIn.",
+    "openOnLinkedIn": "Deschide pe LinkedIn",
+    "openOnLinkedInNamed": "Deschide LinkedIn pentru „{name}”",
+    "opened": "Deschis",
+    "note": "LinkedIn se deschide cu detaliile completate; tu le confirmi și le salvezi pe LinkedIn. ROSPIN nu publică nimic în numele tău."
   }
 }

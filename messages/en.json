@@ -36,7 +36,7 @@
     "label": "Main navigation",
     "dashboard": "Dashboard",
     "accounts": "Linked accounts",
-    "privacy": "Privacy",
+    "privacy": "Profile",
     "admin": "Administration",
     "events": "Events",
     "leaderboard": "Leaderboard"
@@ -296,7 +296,8 @@
     "issuer": "Issuer",
     "publicId": "Credential ID",
     "unavailableTitle": "Credential unavailable",
-    "unavailableBody": "This credential cannot be shown. The link may be wrong, or the information is not public."
+    "unavailableBody": "This credential cannot be shown. The link may be wrong, or the information is not public.",
+    "badge": "Badge"
   },
   "notFound": {
     "title": "Page not found",
@@ -467,5 +468,24 @@
     "badgesNote": "Badges are separate from the leaderboard and never change rankings.",
     "back": "Leaderboard",
     "you": "This is you"
+  },
+  "badgeShare": {
+    "title": "Badges on LinkedIn",
+    "intro": "Add the badges you earned to the “Licenses & certifications” section of your LinkedIn profile. Each one links to a ROSPIN page that confirms it.",
+    "none": "You have no badges yet. They appear here as soon as you earn one.",
+    "connectFirst": "Connect your LinkedIn account first: it is only needed to add badges and levels to LinkedIn.",
+    "privateWarning": "Your profile is private, so the confirmation links on LinkedIn will not open until you make your profile public above.",
+    "chooseBadge": "Badge",
+    "choose": "Choose a badge…",
+    "addOne": "Add to LinkedIn",
+    "addOneNamed": "Add “{name}” to LinkedIn",
+    "addAll": "{count, plural, one {Add my badge to LinkedIn} other {Add all # badges to LinkedIn}}",
+    "openedOne": "LinkedIn opened in a new tab for “{name}”. Check the details there and save.",
+    "openAgain": "Open it again",
+    "allIntro": "LinkedIn adds one certification at a time, so each badge has its own LinkedIn form. Open them one by one ({count} in total) and save each on LinkedIn.",
+    "openOnLinkedIn": "Open on LinkedIn",
+    "openOnLinkedInNamed": "Open LinkedIn for “{name}”",
+    "opened": "Opened",
+    "note": "LinkedIn opens with the details filled in; you confirm and save them on LinkedIn. ROSPIN does not post anything for you."
   }
 }

@@ -30,6 +30,7 @@ import * as work from './volunteering/time.ts';
 import * as rewards from './events/rewards.ts';
 import * as volunteers from './volunteers/service.ts';
 import * as leaderboard from './leaderboard/service.ts';
+import * as badgeSharing from './achievements/sharing.ts';
 import type { LeaderboardDTO, MemberProfileDTO } from '../contracts/leaderboard.ts';
 import type {
   CreateEventInput, EventStatusInput, AssignVolunteerInput, SubmitTimeInput, ReviewTimeInput,
@@ -87,6 +88,19 @@ export async function prepareLinkedInCredential(id: string): Promise<LinkedInFie
   return credentials.prepareLinkedInCredential(prisma, await actor(), id);
 }
 /** Public: no session needed. Null for unknown, malformed, revoked and hidden alike. */
+// ---- sharing badges to LinkedIn (same model as level credentials)
+export async function getOwnShareableBadges(): Promise<badgeSharing.OwnShareableBadgesDTO> {
+  if (await debug.isDebugMode()) return { badges: [], hasLinkedIn: false, profilePublic: false };
+  return badgeSharing.listOwnShareableBadges(prisma, await actor());
+}
+export async function prepareLinkedInBadges(input: { all?: boolean; awardIds?: string[] }): Promise<badgeSharing.BadgeLinkedInDTO[]> {
+  if (await debug.isDebugMode()) throw new DomainError('PROVIDER_LINK_REQUIRED', 'not available in offline debug mode');
+  return badgeSharing.prepareLinkedInBadges(prisma, await actor(), input);
+}
+export async function getPublicBadge(publicId: string): Promise<badgeSharing.PublicBadgeDTO | null> {
+  return badgeSharing.getPublicBadge(prisma, publicId);
+}
+
 export async function getPublicCredential(publicId: string): Promise<PublicCredentialDTO | null> {
   if (await debug.isDebugMode()) return debug.debugPublicCredential(publicId);
   return credentials.getPublicCredential(prisma, publicId);
