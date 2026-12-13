@@ -182,3 +182,21 @@ test('audit failure rolls back approval, ledger, metadata and milestone issuance
   expect(await count(db, 'AwardMetadata', `"activityId"=$1`, [entry.id])).toBe(0);
   expect(await count(db, 'Credential', `"userId"=$1`, [volunteer.userId])).toBe(0);
 });
+
+test('"Current & upcoming events": only scheduled, not-ended events you volunteer at, soonest first; past ones stay in the list', async () => {
+  const m = await manager(); const v = await createUser(db);
+  const make = async (start: string, end: string) => {
+    const e = await createEvent(db.prisma, m, eventInput(start, end));
+    await assignVolunteer(db.prisma, m, { eventId: e.id, userId: v.userId });
+    return e;
+  };
+  const past = await make('2026-01-10T08:00:00Z', '2026-01-10T12:00:00Z');
+  const later = await make('2026-03-01T08:00:00Z', '2026-03-01T12:00:00Z');
+  const live = await make('2026-02-01T08:00:00Z', '2026-02-01T18:00:00Z');
+  const soon = await make('2026-02-05T08:00:00Z', '2026-02-05T12:00:00Z');
+  const cancelled = await make('2026-02-10T08:00:00Z', '2026-02-10T12:00:00Z');
+  await setEventStatus(db.prisma, m, { eventId: cancelled.id, status: 'CANCELLED' });
+  const page = await listEvents(db.prisma, v, new Date('2026-02-01T10:00:00Z'));
+  expect(page.ownAssignments.map((a) => [a.eventId, a.live])).toEqual([[live.id, true], [soon.id, false], [later.id, false]]);
+  expect(page.events.map((e) => e.id)).toEqual(expect.arrayContaining([past.id, cancelled.id, live.id]));
+});

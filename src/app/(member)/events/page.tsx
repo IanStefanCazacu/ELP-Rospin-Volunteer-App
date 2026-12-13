@@ -15,7 +15,10 @@ export default async function EventsPage() {
   return <div className="stack">
     <h1>{t('events.title')}</h1>
     {data.canCreate && <section className="card stack"><h2>{t('events.create')}</h2><CreateEventForm /></section>}
-    {data.ownAssignments.length > 0 && <section className="card stack"><h2>{t('events.myAssignments')}</h2><ul className="plain-list">{data.ownAssignments.map((a) => <li key={a.id}><Link href={`/events/${a.eventId}`}>{a.eventTitle}</Link><p className="muted small">{t('events.tierRate', { tier: pickLocalized(a.tier, 'label', locale), multiplier: a.tier.multiplierBps / 10000 })}</p></li>)}</ul></section>}
+    {data.ownAssignments.length > 0 && <section className="card stack" data-testid="current-events"><h2>{t('events.myAssignments')}</h2><ul className="plain-list">{data.ownAssignments.map((a) => <li key={a.id}>
+      <Link href={`/events/${a.eventId}`}>{a.eventTitle}</Link>{a.live && <> <span className="tag tag--live">{t('events.liveNow')}</span></>}
+      <p className="muted small">{t('events.schedule', { start: formatDateTime(a.startsAt, locale), end: formatDateTime(a.endsAt, locale) })} · {t('events.tierRate', { tier: pickLocalized(a.tier, 'label', locale), multiplier: a.tier.multiplierBps / 10000 })}</p>
+    </li>)}</ul></section>}
     {data.events.length === 0 ? <p>{t('events.empty')}</p> : <div className="grid">{data.events.map((event) => <article className="card stack" key={event.id}>
       <h2><Link href={`/events/${event.id}`}>{event.title}</Link></h2><span className="tag">{t(`events.${event.status}`)}</span><p>{t('events.schedule', { start: formatDateTime(event.startsAt, locale), end: formatDateTime(event.endsAt, locale) })}</p><p className="muted">{t('events.manager')}: {event.managerName}</p>
     </article>)}</div>}

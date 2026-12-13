@@ -15,19 +15,25 @@ import { readEventSettings } from './settings.ts';
 
 const summaryInclude = { manager: { select: { name: true } }, _count: { select: { assignments: true } } } as const;
 
-export async function listEvents(db: Db, actorOrNull: ActorContext | null): Promise<EventsPageDTO> {
+export async function listEvents(db: Db, actorOrNull: ActorContext | null, now = new Date()): Promise<EventsPageDTO> {
   const actor = activeActor(actorOrNull);
   const [events, own] = await Promise.all([
     db.event.findMany({ where: isGlobalAdmin(actor) ? {} : { OR: [
       { managerId: actor.userId }, { assignments: { some: { userId: actor.userId } } },
-    ] }, include: summaryInclude, orderBy: { startsAt: 'desc' }, take: 200 }),
-    db.eventAssignment.findMany({ where: { userId: actor.userId }, include: { tier: true, event: { select: { id: true, title: true } } },
-      orderBy: { createdAt: 'desc' }, take: 200 }),
+    ] }, include: { ...summaryInclude, assignments: { where: { userId: actor.userId }, select: { id: true } } },
+      orderBy: { startsAt: 'desc' }, take: 200 }),
+    // "Current & upcoming": scheduled events you volunteer at that have not ended yet, soonest first.
+    // Past ones stay reachable in the event cards below (worked time can still be recorded there).
+    db.eventAssignment.findMany({
+      where: { userId: actor.userId, event: { status: 'SCHEDULED', endsAt: { gt: now } } },
+      include: { tier: true, event: { select: { id: true, title: true, startsAt: true, endsAt: true } } },
+      orderBy: { event: { startsAt: 'asc' } }, take: 200 }),
   ]);
   // A removed/scoped manager grant must not continue exposing unassigned events.
-  const visible = events.filter((event) => canManageEvent(actor, event) || own.some((a) => a.eventId === event.id));
+  const visible = events.filter((event) => canManageEvent(actor, event) || event.assignments.length > 0);
   return { canCreate: canCreateEvent(actor), events: visible.map((event) => summaryDTO(event, actor)),
-    ownAssignments: own.map((a) => ({ id: a.id, eventId: a.event.id, eventTitle: a.event.title, tier: tierDTO(a.tier) })) };
+    ownAssignments: own.map((a) => ({ id: a.id, eventId: a.event.id, eventTitle: a.event.title, tier: tierDTO(a.tier),
+      startsAt: a.event.startsAt.toISOString(), endsAt: a.event.endsAt.toISOString(), live: a.event.startsAt <= now })) };
 }
 
 /** Contact details and code eligibility: for managers/admins of the event only. */

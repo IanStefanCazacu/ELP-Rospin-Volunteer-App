@@ -327,7 +327,7 @@
     "open": "Deschide evenimentul",
     "schedule": "{start} – {end}",
     "assignments": "Voluntari",
-    "myAssignments": "Sarcinile tale",
+    "myAssignments": "Evenimente în desfășurare și viitoare",
     "tier": "Treaptă de importanță",
     "choose": "Alege…",
     "noAssignments": "Nu există încă voluntari atribuiți.",
@@ -422,7 +422,8 @@
     "workedWindow": "Poți trimite timp lucrat între {start} și {end}.",
     "workedNotStarted": "Evenimentul nu a început încă. Revino ca să trimiți timpul după ce ai lucrat.",
     "searchVolunteers": "Caută voluntari",
-    "volunteersShown": "{shown, plural, one {# voluntar afișat} few {# voluntari afișați} other {# de voluntari afișați}} din {total}."
+    "volunteersShown": "{shown, plural, one {# voluntar afișat} few {# voluntari afișați} other {# de voluntari afișați}} din {total}.",
+    "liveNow": "În desfășurare"
   },
   "leaderboard": {
     "title": "Clasament",

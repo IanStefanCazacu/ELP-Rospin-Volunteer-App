@@ -327,7 +327,7 @@
     "open": "Open event",
     "schedule": "{start} – {end}",
     "assignments": "Volunteers",
-    "myAssignments": "Your assignments",
+    "myAssignments": "Current & upcoming events",
     "tier": "Importance tier",
     "choose": "Choose…",
     "noAssignments": "No volunteers assigned yet.",
@@ -422,7 +422,8 @@
     "workedWindow": "You can submit time between {start} and {end}.",
     "workedNotStarted": "This event has not started yet. Come back to submit your time once you have worked.",
     "searchVolunteers": "Search volunteers",
-    "volunteersShown": "{shown, plural, one {# volunteer} other {# volunteers}} shown of {total}."
+    "volunteersShown": "{shown, plural, one {# volunteer} other {# volunteers}} shown of {total}.",
+    "liveNow": "Happening now"
   },
   "leaderboard": {
     "title": "Leaderboard",

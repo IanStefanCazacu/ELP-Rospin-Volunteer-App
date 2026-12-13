@@ -2044,3 +2044,5 @@ a.ranking__name:hover { text-decoration: underline; }
 .badge-share-list__name { flex: 1 1 10rem; font-weight: 600; }
 .verify-badge__head { display: flex; align-items: center; gap: .75rem; }
 .verify-badge__head .badge-svg { width: 2.5rem; height: 2.5rem; color: var(--c-yellow); flex: none; }
+
+.tag--live { border-color: var(--c-green, #3ddc97); color: var(--c-green, #3ddc97); }

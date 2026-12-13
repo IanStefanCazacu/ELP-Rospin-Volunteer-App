@@ -99,7 +99,8 @@ export interface EventDetailDTO extends EventSummaryDTO {
 }
 export interface EventsPageDTO {
   canCreate: boolean; events: EventSummaryDTO[];
-  ownAssignments: Array<{ id: string; eventId: string; eventTitle: string; tier: ImportanceTierDTO }>;
+  /** Scheduled events the viewer volunteers at that have not ended, soonest first; `live` = happening now. */
+  ownAssignments: Array<{ id: string; eventId: string; eventTitle: string; tier: ImportanceTierDTO; startsAt: string; endsAt: string; live: boolean }>;
 }
 export interface EventUserOptionDTO { id: string; name: string; branch: string | null }
 export interface EventAdminDTO {
