@@ -1,12 +1,30 @@
 import type { NextConfig } from 'next';
 import { fileURLToPath } from 'node:url';
+import { hostname, networkInterfaces } from 'node:os';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
+
+/**
+ * `npm run dev` only: host names other devices on the same network may use to open the dev server
+ * (Next.js otherwise blocks its JavaScript for any host but localhost, so pages show but buttons do
+ * nothing). Detected on whatever machine runs it: its own IPv4 addresses and computer name (plus
+ * `<name>.local`), and any extra hosts in DEV_ALLOWED_HOSTS (comma-separated). Production builds
+ * (`npm run build` / `npm start`) ignore this setting. Restart the dev server if the address changes.
+ */
+function localNetworkHosts(): string[] {
+  const addresses = Object.values(networkInterfaces()).flat()
+    .filter((a) => a !== undefined && !a.internal && a.family === 'IPv4')
+    .map((a) => a!.address);
+  const name = hostname().toLowerCase();
+  const extra = (process.env.DEV_ALLOWED_HOSTS ?? '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean);
+  return [...new Set([...addresses, name, `${name}.local`, ...extra])];
+}
 
 const nextConfig: NextConfig = {
   // Browser tests build into their own directory (scripts/e2e.sh) so they never disturb `next dev`.
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
   poweredByHeader: false,
+  allowedDevOrigins: localNetworkHosts(),
   // Pin the workspace root to this repository (ignore lockfiles in parent folders).
   turbopack: { root },
   outputFileTracingRoot: root,

@@ -51,16 +51,25 @@ export function requireAppOrigin(): string {
 export function linksArePublic(origin: string | null = appOrigin()): boolean {
   if (!origin) return false;
   const u = new URL(origin);
-  if (u.protocol !== 'https:') return false;
-  const h = u.hostname.replace(/^\[|\]$/g, '').toLowerCase();
-  if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h === '::1' || h === '0.0.0.0') return false;
+  return u.protocol === 'https:' && !isLocalNetworkHostname(u.hostname);
+}
+
+/**
+ * Host names that only make sense on this computer or its local network: localhost, loopback and
+ * private IPv4/IPv6 addresses, `*.local` / `*.localhost`, and single-label computer names. Nobody
+ * on the internet can register these, so they cannot be pointed at this app from a public site.
+ */
+export function isLocalNetworkHostname(hostname: string): boolean {
+  const h = hostname.replace(/^\[|\]$/g, '').replace(/\.$/, '').toLowerCase();
+  if (!h) return false;
+  if (h === 'localhost' || h.endsWith('.localhost') || h.endsWith('.local') || h === '::1' || h === '0.0.0.0') return true;
   const v4 = h.match(/^(\d+)\.(\d+)\.\d+\.\d+$/);
   if (v4) {
     const [a, b] = [Number(v4[1]), Number(v4[2])];
-    if (a === 127 || a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31) || (a === 169 && b === 254)) return false;
+    return a === 127 || a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31) || (a === 169 && b === 254);
   }
-  if (/^f[cd][0-9a-f]{2}:/.test(h) || h.startsWith('fe80:')) return false;
-  return true;
+  if (/^f[cd][0-9a-f]{2}:/.test(h) || h.startsWith('fe80:')) return true;
+  return /^[a-z0-9-]+$/.test(h); // single label (a computer name), never a public domain
 }
 
 /** Secure cookies (and the __Host- prefix) whenever the application origin is https. */

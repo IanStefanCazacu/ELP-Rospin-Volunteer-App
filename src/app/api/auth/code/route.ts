@@ -7,15 +7,17 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { prisma } from '@/server/db';
 import { DEFAULT_SIGN_IN_RETURN_PATH, SIGN_IN_PAGE, appOrigin } from '@/server/auth/config';
-import { isSameOriginRequest } from '@/server/auth/same-origin';
+import { allowedRequestOrigin } from '@/server/auth/same-origin';
 import { sessionCookie } from '@/server/auth/session';
 import { redeemSignInCode } from '@/server/volunteers/service';
 
 const noStore = { 'Cache-Control': 'no-store' };
 
 export async function POST(req: NextRequest) {
-  const origin = appOrigin();
-  if (!origin || !isSameOriginRequest(req.headers, origin)) {
+  const configured = appOrigin();
+  // APP_ORIGIN, or this computer's local-network address the person opened the app on.
+  const origin = configured ? allowedRequestOrigin(req.headers, configured) : null;
+  if (!origin) {
     return new NextResponse('Forbidden', { status: 403, headers: noStore });
   }
   const fail = (code: string) => NextResponse.redirect(`${origin}${SIGN_IN_PAGE}?authError=${code}`, { status: 303, headers: noStore });

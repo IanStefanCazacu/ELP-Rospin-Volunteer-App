@@ -5,13 +5,15 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { prisma } from '@/server/db';
 import { SIGN_IN_PAGE, appOrigin, baseCookieOptions, sessionCookieName } from '@/server/auth/config';
-import { isSameOriginRequest } from '@/server/auth/same-origin';
+import { allowedRequestOrigin } from '@/server/auth/same-origin';
 import { deleteSessionByToken } from '@/server/auth/session-store';
 import { DEBUG_MODE_COOKIE } from '@/server/auth/debug-mode';
 
 export async function POST(req: NextRequest) {
-  const origin = appOrigin();
-  if (!origin || !isSameOriginRequest(req.headers, origin)) {
+  const configured = appOrigin();
+  // APP_ORIGIN, or this computer's local-network address the person opened the app on.
+  const origin = configured ? allowedRequestOrigin(req.headers, configured) : null;
+  if (!origin) {
     return new NextResponse('Forbidden', { status: 403, headers: { 'Cache-Control': 'no-store' } });
   }
   try {
