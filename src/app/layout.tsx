@@ -22,8 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t('meta.title'), template: `%s · ${t('common.appName')}` },
     description: t('meta.description'),
     icons: {
-      icon: '/brand/app-mark.svg',
-      apple: '/brand/app-mark.svg',
+      icon: '/brand/rospin-mark.png',
+      apple: '/brand/rospin-mark.png',
     },
   };
 }
