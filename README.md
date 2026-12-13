@@ -63,6 +63,11 @@ and `npm run setup` once if `.env` has no `PERSONAL_DATA_KEY` yet (it only adds 
   `https` address as return addresses, never a home-network address. On other devices, sign in with a
   personal code (volunteers), or host the app on a public `https` address (see **Known limitations**).
 
+**"Connection reset" / page never loads:** another program (usually an older `npm run dev` still
+running in another window) holds port 3000; `npm run dev` warns about this. Find and stop it: Windows
+`netstat -ano | findstr :3000` then `Stop-Process -Id <number>`; macOS/Linux `lsof -i :3000` then
+`kill <PID>`. Or use another port: `npm run dev -- -p 3001`.
+
 ## Environment (`.env.example`)
 
 | Variable | Purpose |
